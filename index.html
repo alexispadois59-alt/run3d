@@ -406,18 +406,197 @@ body.race-route-active #toast:not(.show){transform:translate(-50%,140px)}
 /* =========================
    GÉNÉRATION AUTOMATIQUE
 ========================= */
-.gen-choices{display:flex;flex-direction:column;gap:10px;margin:12px 0}
-.gen-choice{display:flex;flex-direction:column;gap:4px;text-align:left;padding:14px 16px;border-radius:16px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;cursor:pointer;transition:border-color .15s,transform .15s}
-.gen-choice:hover{border-color:var(--accent);transform:translateY(-1px)}
-.gen-choice strong{font-size:15px;font-weight:800}.gen-choice span{font-size:13px;color:var(--muted);font-weight:600}
-.gen-form{display:flex;flex-direction:column;gap:6px;margin-top:8px;overflow-y:auto;max-height:70vh;padding-right:2px}
-.gen-form label{margin-top:6px;font-size:12px;font-weight:800;color:var(--muted)}.gen-form label em{font-weight:600}
-.gen-form input,.gen-form select{width:100%;padding:12px 13px;border-radius:13px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;font-size:15px}
-.gen-form input:focus,.gen-form select:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px rgba(122,77,255,.2)}
+.dialog:has(.gen-form){
+  width:min(430px,calc(100vw - 24px));
+  max-height:min(760px,calc(100vh - 28px));
+  padding:0;
+  border-radius:28px;
+  overflow:hidden;
+}
+.dialog:has(.gen-form) > h3{
+  margin:0;
+  padding:24px 24px 4px;
+  font-size:23px;
+  letter-spacing:-.03em;
+}
+.dialog:has(.gen-form) > p{
+  margin:0;
+  padding:0 24px 18px;
+  font-size:13px;
+  line-height:1.45;
+}
+.gen-form{
+  display:flex;
+  flex-direction:column;
+  gap:0;
+  margin:0;
+  padding:0 24px 22px;
+  overflow-y:auto;
+  max-height:calc(100vh - 170px);
+}
+.gen-form label{
+  margin:12px 0 7px;
+  font-size:11px;
+  font-weight:800;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:.08em;
+}
+.gen-form input,.gen-form select{
+  width:100%;
+  height:50px;
+  padding:0 14px;
+  border-radius:15px;
+  border:1px solid var(--line);
+  background:var(--soft);
+  color:var(--ink);
+  font:inherit;
+  font-size:15px;
+  font-weight:700;
+  transition:border-color .15s,box-shadow .15s,background .15s;
+}
+.gen-form input:focus,.gen-form select:focus{
+  outline:0;
+  border-color:var(--accent);
+  background:var(--solid);
+  box-shadow:0 0 0 4px rgba(122,77,255,.12);
+}
 .gen-form small{font-size:12px;font-weight:700;color:var(--muted)}
 .gen-form [hidden]{display:none}
-.gen-target{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:13px;background:var(--soft);font-size:13px;color:var(--muted);font-weight:700}
-.gen-target strong{color:var(--ink)}
+.gen-target{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-top:12px;
+  padding:13px 15px;
+  border-radius:15px;
+  background:linear-gradient(135deg,rgba(122,77,255,.12),rgba(122,77,255,.05));
+  border:1px solid rgba(122,77,255,.16);
+  font-size:13px;
+  color:var(--muted);
+  font-weight:700;
+}
+.gen-target strong{color:var(--ink);font-size:12px}
+.gen-target span{color:var(--accent);font-weight:850}
+.gen-form .row{
+  display:grid;
+  grid-template-columns:1fr 1.5fr;
+  gap:8px;
+  margin-top:18px;
+}
+.gen-form .row .btn{
+  height:48px;
+  border-radius:15px;
+}
+.gen-choices{display:flex;flex-direction:column;gap:10px;margin:12px 0 18px}
+.gen-choice{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  text-align:left;
+  padding:16px 18px 16px 48px;
+  border-radius:17px;
+  border:1px solid var(--line);
+  background:var(--soft);
+  color:var(--ink);
+  font:inherit;
+  cursor:pointer;
+  transition:.18s;
+}
+.gen-choice:before{
+  content:'';
+  position:absolute;
+  left:17px;
+  top:18px;
+  width:20px;
+  height:20px;
+  border-radius:7px;
+  background:var(--accent);
+  box-shadow:0 5px 14px rgba(122,77,255,.25);
+}
+.gen-choice:after{
+  content:'›';
+  position:absolute;
+  right:17px;
+  top:14px;
+  font-size:23px;
+  color:var(--muted);
+}
+.gen-choice:hover{border-color:rgba(122,77,255,.55);background:rgba(122,77,255,.06);transform:translateY(-1px)}
+.gen-choice strong{font-size:15px;font-weight:850}
+.gen-choice span{font-size:12px;color:var(--muted);font-weight:600;line-height:1.35}
+.gen-results{
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+  max-height:min(510px,62vh);
+  overflow:auto;
+  margin:4px 0 16px;
+  padding:0 2px 2px;
+}
+.gen-result{
+  width:100%;
+  padding:14px;
+  border:1px solid var(--line);
+  border-radius:18px;
+  background:var(--soft);
+  text-align:left;
+  cursor:pointer;
+  transition:.18s;
+}
+.gen-result:hover{
+  border-color:rgba(122,77,255,.6);
+  background:rgba(122,77,255,.055);
+  transform:translateY(-1px);
+}
+.gen-result-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.gen-result-title{font-size:14px;font-weight:850}
+.gen-result-dir{font-size:10px;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:.07em}
+.gen-result-stats{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+.gen-result-stat{padding:9px 10px;border-radius:11px;background:var(--solid);border:1px solid var(--line)}
+.gen-result-stat span{display:block;font-size:10px;color:var(--muted);font-weight:700;margin-bottom:2px}
+.gen-result-stat strong{font-size:15px;font-weight:850}
+.gen-result-note{margin-top:9px;font-size:10px;color:var(--muted);line-height:1.35}
+.gen-results-foot{display:flex;align-items:center;gap:8px;margin-bottom:2px}
+.gen-results-foot .btn{flex:1}
+.gen-pin{display:flex;flex-direction:column;gap:6px;margin:-4px 0 14px}
+.gen-pin .btn{width:100%}
+.gen-pin small{font-size:12px;font-weight:700;color:var(--muted)}
+.gen-pin-dot{width:22px;height:22px;border-radius:50%;background:var(--accent);border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.4);cursor:grab}
+#genPinBanner{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:75;width:min(420px,calc(100vw - 20px));display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--solid);padding:12px 14px;border-radius:20px;box-shadow:var(--shadow);font-size:14px;font-weight:750}
+.gen-result-hint{margin-top:6px;font-size:10px;font-weight:800;color:var(--accent);letter-spacing:.04em}
+#genPreviewBar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:75;width:min(420px,calc(100vw - 20px));background:var(--solid);border-radius:22px;padding:12px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
+#genPreviewBar .gp-top{display:flex;align-items:center;gap:8px}
+#genPreviewBar .gp-nav{width:38px;height:38px;border-radius:12px;background:var(--soft);font-size:18px;font-weight:800;flex:none}
+#genPreviewBar .gp-info{flex:1;min-width:0;text-align:center}
+#genPreviewBar .gp-info strong{display:block;font-size:14px;font-weight:850}
+#genPreviewBar .gp-info span{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-top:1px}
+#genPreviewBar .gp-acts{display:flex;gap:8px}
+#genPreviewBar .gp-acts .btn{flex:1}
+
+.gen-loading{
+  margin:2px 0 18px;
+  padding:18px;
+  border-radius:18px;
+  background:var(--soft);
+  text-align:center;
+}
+.gen-loading-spinner{
+  width:26px;height:26px;margin:0 auto 10px;
+  border:3px solid rgba(122,77,255,.18);
+  border-top-color:var(--accent);
+  border-radius:50%;
+  animation:genSpin .7s linear infinite;
+}
+@keyframes genSpin{to{transform:rotate(360deg)}}
+@media(max-width:520px){
+  .dialog:has(.gen-form){width:calc(100vw - 18px);border-radius:24px}
+  .dialog:has(.gen-form)>h3{padding:20px 19px 3px;font-size:21px}
+  .dialog:has(.gen-form)>p{padding:0 19px 15px}
+  .gen-form{padding:0 19px 18px}
+}
 
 </style>
 </head>
@@ -496,11 +675,17 @@ body.race-route-active #toast:not(.show){transform:translate(-50%,140px)}
 /* =========================
    CARTE
 ========================= */
+const LAST_POS_KEY='run3d_lastpos';
+function readLastPos(){
+  try{const v=JSON.parse(localStorage.getItem(LAST_POS_KEY));if(Array.isArray(v)&&v.length===2&&v.every(Number.isFinite))return v}catch{}
+  return null;
+}
+const _lastPos=readLastPos();
 const map=new maplibregl.Map({
   container:'map',
   style:'https://tiles.openfreemap.org/styles/liberty',
-  center:[2.3522,48.8566],
-  zoom:12,pitch:0,bearing:0,maxPitch:85,
+  center:_lastPos||[2.3522,48.8566],
+  zoom:_lastPos?14:12,pitch:0,bearing:0,maxPitch:85,
   attributionControl:{customAttribution:'Altitude : Open-Meteo · Copernicus DEM'}
 });
 map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'bottom-left');
@@ -554,28 +739,49 @@ function setupTerrain(){
     paint:{'hillshade-method':'standard','hillshade-illumination-direction':315,'hillshade-exaggeration':.55},
     layout:{visibility:'none'}},firstSymbol?firstSymbol.id:undefined);
   map.addSource('satellite',{type:'raster',tiles:[SAT_TILES],tileSize:256,maxzoom:19,attribution:SAT_ATTRIBUTION});
-  map.addLayer({id:'satellite',type:'raster',source:'satellite',layout:{visibility:'none'},paint:SAT_LOOK},map.getStyle().layers.find(l=>l.type!=='background')?.id);
+  const satBefore=map.getStyle().layers.find(l=>l.type!=='background')?.id;
+  map.addSource('satellite-world',{type:'raster',tiles:[SAT_WORLD_TILES],tileSize:256,maxzoom:19,attribution:SAT_WORLD_ATTRIBUTION});
+  map.addLayer({id:'satellite-world',type:'raster',source:'satellite-world',layout:{visibility:'none'},paint:SAT_LOOK},satBefore);
+  map.addLayer({id:'satellite',type:'raster',source:'satellite',layout:{visibility:'none'},paint:SAT_LOOK},satBefore);
   terrainReady=true;updateTerrainButton();updateSatButton();
 }
 const SAT_TILES='https://data.geopf.fr/wmts?SERVICE=WMTS&VERSION=1.0.0&REQUEST=GetTile&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&FORMAT=image/jpeg&TILEMATRIXSET=PM&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}';
 const SAT_ATTRIBUTION='© IGN Géoportail';
-const SAT_LOOK={'raster-saturation':.25,'raster-contrast':.15,'raster-brightness-min':.04,'raster-brightness-max':1};
+const SAT_LOOK={'raster-saturation':.12,'raster-contrast':.1,'raster-brightness-min':.09,'raster-brightness-max':1,'raster-resampling':'linear','raster-fade-duration':250};
+const SAT_WORLD_TILES='https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
+const SAT_WORLD_ATTRIBUTION='Esri, Maxar, Earthstar Geographics';
 const ICON_SAT='<svg class="i" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg>';
-let satHidden=[],satRoads={};
+let satHidden=[],satRoads={},satLabels={};
 const SAT_ROADS_OPACITY={major:.6,minor:.4};
 function applyHillshade(){if(map.getLayer('terrain-hillshade'))map.setLayoutProperty('terrain-hillshade','visibility',terrainEnabled&&!satelliteEnabled?'visible':'none')}
 function toggleSatellite(){
   if(!terrainReady){toast('La carte est encore en cours de chargement.');return}
-  satelliteEnabled=!satelliteEnabled;map.setLayoutProperty('satellite','visibility',satelliteEnabled?'visible':'none');
+  satelliteEnabled=!satelliteEnabled;['satellite-world','satellite'].forEach(id=>map.setLayoutProperty(id,'visibility',satelliteEnabled?'visible':'none'));
   const isRoad=l=>l.type==='line'&&l['source-layer']==='transportation';
   if(satelliteEnabled){
     const vis=map.getStyle().layers.filter(l=>l.layout?.visibility!=='none'&&!/^(route|saved-route|race-route)-/.test(l.id));
     satHidden=vis.filter(l=>['fill','line','fill-extrusion','circle'].includes(l.type)&&!isRoad(l)).map(l=>l.id);
     satHidden.forEach(id=>map.setLayoutProperty(id,'visibility','none'));satRoads={};
+    satLabels={};
+    map.getStyle().layers.filter(l=>l.type==='symbol'&&map.getLayoutProperty(l.id,'text-field')!==undefined&&!/^(route|saved-route|race-route|gen-preview)/.test(l.id)).forEach(l=>{
+      satLabels[l.id]={color:map.getPaintProperty(l.id,'text-color'),halo:map.getPaintProperty(l.id,'text-halo-color'),width:map.getPaintProperty(l.id,'text-halo-width')};
+      map.setPaintProperty(l.id,'text-color','#ffffff');
+      map.setPaintProperty(l.id,'text-halo-color','rgba(8,14,20,.85)');
+      map.setPaintProperty(l.id,'text-halo-width',1.6);
+      map.setPaintProperty(l.id,'text-halo-blur',.4);
+    });
     vis.filter(isRoad).forEach(l=>{satRoads[l.id]=map.getPaintProperty(l.id,'line-opacity');map.setPaintProperty(l.id,'line-opacity',/motorway|trunk|primary|secondary/i.test(l.id)?SAT_ROADS_OPACITY.major:SAT_ROADS_OPACITY.minor)});
   }else{
     satHidden.forEach(id=>{if(map.getLayer(id))map.setLayoutProperty(id,'visibility','visible')});satHidden=[];
     Object.keys(satRoads).forEach(id=>{if(map.getLayer(id))map.setPaintProperty(id,'line-opacity',satRoads[id]===undefined?1:satRoads[id])});satRoads={};
+    Object.keys(satLabels).forEach(id=>{
+      if(!map.getLayer(id))return;
+      const o=satLabels[id];
+      map.setPaintProperty(id,'text-color',o.color===undefined?null:o.color);
+      map.setPaintProperty(id,'text-halo-color',o.halo===undefined?null:o.halo);
+      map.setPaintProperty(id,'text-halo-width',o.width===undefined?null:o.width);
+      map.setPaintProperty(id,'text-halo-blur',null);
+    });satLabels={};
   }
   applyHillshade();updateSatButton();
 }
@@ -1540,6 +1746,21 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('racesPage').clas
 /* =========================
    DEMARRAGE
 ========================= */
+/* Centrage automatique sur la position de l'utilisateur au lancement */
+let userMovedMap=false;
+['mousedown','touchstart','wheel'].forEach(ev=>map.getCanvas().addEventListener(ev,()=>{userMovedMap=true},{once:true,passive:true}));
+(function locateAtStart(){
+  if(!navigator.geolocation)return;
+  navigator.geolocation.getCurrentPosition(pos=>{
+    const p=[pos.coords.longitude,pos.coords.latitude];
+    try{localStorage.setItem(LAST_POS_KEY,JSON.stringify(p))}catch{}
+    if(userMarker)userMarker.remove();
+    const el=document.createElement('div');el.className='user-location';
+    userMarker=new maplibregl.Marker({element:el}).setLngLat(p).addTo(map);
+    if(!userMovedMap&&!routeActive&&!window.displayedRaceRoute&&!displayedSavedRoute)map.flyTo({center:p,zoom:14,duration:900});
+  },()=>{},{enableHighAccuracy:false,timeout:8000,maximumAge:300000});
+})();
+
 map.on('load',()=>{
   map.getStyle().layers.forEach(l=>{if(/poi|transit|housenumber/i.test(l.id))map.setLayoutProperty(l.id,'visibility','none')});
   setupTerrain();updateRouteControls();
@@ -1556,7 +1777,8 @@ loadRacesJson();
    - D+ cible
    - surface souhaitée
 ========================= */
-const GEN_MAX=12,GEN_TOL=.08,GEN_KEY='run3d_gen';
+const GEN_MAX=12,GEN_TOL=.12,GEN_KEY='run3d_gen';
+const GEN_CANDIDATES=12,GEN_ATTEMPTS=2,GEN_MAX_RESULTS=10,GEN_SIMILAR=.6,GEN_CONCURRENCY=4,GEN_TIME_BUDGET=25000;
 
 function genDest(p,km,bearing){
   const R=6371,d=km/R,t=bearing*Math.PI/180,f1=p[1]*Math.PI/180,l1=p[0]*Math.PI/180;
@@ -1569,14 +1791,62 @@ function genAscent(el){
   for(let i=1;i<el.length;i++){const d=el[i]-el[i-1];if(d>=3)up+=d}
   return Math.round(up);
 }
-function genOverlap(samples){
-  const seen=new Map();let rep=0;
-  samples.forEach((p,i)=>{
-    const k=Math.round(p[0]/.001)+','+Math.round(p[1]/.001),j=seen.get(k);
-    if(j===undefined)seen.set(k,i);else if(i-j>5)rep++;
-  });
-  return samples.length?rep/samples.length:0;
+function genOverlap(coords){
+  // Part du tracé (hors raccord départ/arrivée) qui emprunte deux fois la même portion de rue.
+  if(!coords||coords.length<3)return 0;
+  const cum=[0];
+  for(let i=1;i<coords.length;i++)cum[i]=cum[i-1]+distanceBetweenCoordinates(coords[i-1],coords[i]);
+  const total=cum.at(-1)||0;
+  if(!total)return 0;
+  const joinM=Math.min(650,Math.max(250,total*.09));
+  const key=p=>Math.round(p[0]*1e5)+','+Math.round(p[1]*1e5);
+  const seen=new Set();
+  let repeated=0,eligible=0;
+  for(let i=1;i<coords.length;i++){
+    const len=cum[i]-cum[i-1],mid=(cum[i]+cum[i-1])/2;
+    if(Math.min(mid,total-mid)<=joinM)continue;
+    eligible+=len;
+    const a=key(coords[i-1]),b=key(coords[i]);
+    if(a===b)continue;
+    const e=a<b?a+'|'+b:b+'|'+a;
+    if(seen.has(e))repeated+=len;else seen.add(e);
+  }
+  return eligible?repeated/eligible:0;
 }
+
+function genLegKm(c){
+  let d=0;
+  for(let i=1;i<c.length;i++)d+=distanceBetweenCoordinates(c[i-1],c[i]);
+  return d/1000;
+}
+
+/*
+  Supprime les aller-retours (« antennes ») aux points de passage :
+  quand la fin d'un tronçon est le tracé inverse du début du suivant,
+  on ramène le point de passage à la base de l'antenne et on coupe l'excédent.
+*/
+function genTrimSpurs(pts,legs){
+  const P=pts.map(p=>[...p]);
+  const L=legs.map(l=>({coordinates:l.coordinates.slice(),distance:l.distance}));
+  let spurs=0;
+  for(let k=1;k<L.length;k++){
+    const A=L[k-1].coordinates,B=L[k].coordinates;
+    let m=1;
+    while(m<A.length-1&&m<B.length-1&&distanceBetweenCoordinates(A[A.length-1-m],B[m])<=3)m++;
+    if(m<2)continue;
+    let len=0;
+    for(let i=1;i<m;i++)len+=distanceBetweenCoordinates(B[i-1],B[i]);
+    if(len<30)continue;
+    L[k-1].coordinates=A.slice(0,A.length-m+1);
+    L[k].coordinates=B.slice(m-1);
+    L[k-1].distance=genLegKm(L[k-1].coordinates);
+    L[k].distance=genLegKm(L[k].coordinates);
+    P[k]=[...B[m-1]];
+    spurs++;
+  }
+  return{pts:P,legs:L,spurs};
+}
+
 function genInitialHills(o){
   const pk=o.ascent/Math.max(o.distance,.1);
   return pk<8?0:pk<20?.25:pk<35?.5:pk<55?.8:1;
@@ -1588,87 +1858,175 @@ function genCosting(o,hills){
   return{use_hills:h,use_tracks:.5};
 }
 
-/* Recherche de plusieurs boucles puis sélection de la meilleure.
-   Le D+ est un objectif : le relief réel des chemins peut empêcher
-   d'obtenir exactement la valeur demandée. */
-async function genSearch(o,deps,progress,aborted){
+/*
+  Recherche de 3 boucles réellement différentes.
+  Chaque proposition part dans une orientation différente (120°)
+  et utilise 3 points de passage autour du départ. Le scoring
+  pénalise fortement les rues réempruntées dans la boucle.
+*/
+async function genSearchOne(o,deps,baseTheta,progress,aborted,index){
   const L=o.distance,S=o.start;
-  let k=1.35,theta=deps.rand()*360,hills=genInitialHills(o),fails=0,lastErr=null,attempts=0;
-  const good=[],near=[];
-  const jitter=()=>(deps.rand()-.5)*30;
+  let k=1.0,hills=genInitialHills(o),lastErr=null,best=null;
+  const attempts=GEN_ATTEMPTS;
 
-  while(attempts<GEN_MAX&&!aborted()){
-    attempts++;progress(attempts,GEN_MAX);
-    const side=L/(3*k);
-    const pts=[S,genDest(S,side,theta),genDest(S,side,theta+60),S];
+  for(let a=0;a<attempts&&!aborted();a++){
+    progress(index,a+1,attempts);
+
+    const radius=L/(4.72*k);
+    const jitter=(deps.rand()-.5)*18;
+    const theta=baseTheta+jitter;
+    const pts=[
+      S,
+      genDest(S,radius,theta),
+      genDest(S,radius,theta+120),
+      genDest(S,radius,theta+240),
+      S
+    ];
 
     let legs;
     try{
       legs=await deps.route(pts,genCosting(o,hills));
-      fails=0;
     }catch(e){
-      lastErr=e;fails++;
-      if(fails>=4&&!good.length&&!near.length)throw e;
-      theta+=90+jitter();continue;
+      lastErr=e;
+      continue;
     }
+
+    if(legs.length!==pts.length-1)continue;
+
+    const fx=genTrimSpurs(pts,legs);
+    const P=fx.pts;
+    legs=fx.legs;
 
     const segments=legs.map((l,i)=>({
-      start:[...pts[i]],end:[...pts[i+1]],mode:'routes',
+      start:[...P[i]],end:[...P[i+1]],mode:'routes',
       coordinates:l.coordinates,distance:l.distance
     }));
-    const Lr=segments.reduce((s,x)=>s+x.distance,0);
-    const err=Math.abs(Lr-L)/L;
+    const Lr=segments.reduce((sum,x)=>sum+x.distance,0);
+    const err=Math.abs(Lr-L)/Math.max(L,.1);
     const coords=[segments[0].coordinates[0]];
-    segments.forEach(s=>coords.push(...s.coordinates.slice(1)));
+    segments.forEach(seg=>coords.push(...seg.coordinates.slice(1)));
 
+    let ascent=null;
+    try{ascent=genAscent(await deps.elev(deps.sample(coords)))}catch{}
+
+    const overlap=genOverlap(coords);
     const cand={
-      points:pts.map(p=>[...p]),segments,distance:Lr,err,coords,
-      ascent:null,overlap:genOverlap(deps.sample(coords)),hills
+      points:P.map(p=>[...p]),
+      spurs:fx.spurs,
+      edges:genEdgeSet(coords),
+      segments,
+      distance:Lr,
+      err,
+      coords,
+      ascent,
+      overlap,
+      bearing:((baseTheta%360)+360)%360,
+      hills
     };
 
-    const measured=Lr/(3*side);
-    k=Math.max(1.05,Math.min(2.4,measured));
+    best=best?genCandidateScore(cand,o)<genCandidateScore(best,o)?cand:best:cand;
 
-    if(err<=GEN_TOL){
-      try{cand.ascent=genAscent(await deps.elev(deps.sample(coords)))}catch{cand.ascent=null}
-      good.push(cand);
+    const measured=Lr/(4.72*radius);
+    k=Math.max(.78,Math.min(1.35,measured));
 
-      if(cand.ascent!=null){
-        const ratio=cand.ascent/Math.max(o.ascent,1);
-        if(ratio<.8)hills=Math.min(1,hills+.3);
-        else if(ratio>1.25)hills=Math.max(0,hills-.3);
-        if(Math.abs(cand.ascent-o.ascent)<=.12*Math.max(o.ascent,50))break;
-      }
-
-      theta+=137.5+jitter();
-      if(good.length>=3)break;
-    }else{
-      near.push(cand);
-      theta+=refineTheta(err,theta,jitter);
+    if(ascent!=null){
+      const ratio=ascent/Math.max(o.ascent,1);
+      if(ratio<.8)hills=Math.min(1,hills+.25);
+      else if(ratio>1.25)hills=Math.max(0,hills-.25);
     }
+
+    // Distance proche + boucle sans répétition : suffisamment bonne.
+    if(err<=GEN_TOL && overlap<=.06)break;
   }
 
-  let pool=good;
-  if(!pool.length){
-    if(!near.length)throw lastErr||new Error('Aucun parcours trouvé ici.');
-    const b=near.sort((x,y)=>x.err-y.err)[0];
-    if(b.err>.25)throw new Error('Aucun parcours suffisamment proche de la distance demandée.');
-    try{b.ascent=genAscent(await deps.elev(deps.sample(b.coords)))}catch{b.ascent=null}
-    pool=[b];
-  }
-
-  const score=c=>
-    c.err*100+
-    (c.ascent!=null?Math.abs(c.ascent-o.ascent)/Math.max(o.ascent,60)*70:100)+
-    c.overlap*60;
-
-  pool.sort((a,b)=>score(a)-score(b));
-  return pool[0];
+  if(!best)throw lastErr||new Error('Aucun parcours trouvé ici.');
+  return best;
 }
 
-/* Petite variation d'angle lorsque la distance ne colle pas encore. */
-function refineTheta(err,theta,jitter){
-  return (err>.20?70:137.5)+jitter();
+function genCandidateScore(c,o){
+  return c.err*100+
+    (c.ascent!=null?Math.abs(c.ascent-o.ascent)/Math.max(o.ascent,60)*70:120)+
+    c.overlap*180;
+}
+
+function genEdgeSet(coords){
+  const key=p=>Math.round(p[0]*1e5)+','+Math.round(p[1]*1e5);
+  const set=new Set();
+  for(let i=1;i<coords.length;i++){
+    const a=key(coords[i-1]),b=key(coords[i]);
+    if(a!==b)set.add(a<b?a+'|'+b:b+'|'+a);
+  }
+  return set;
+}
+function genSimilarity(a,b){
+  if(!a.edges.size||!b.edges.size)return 0;
+  let shared=0;
+  for(const e of a.edges)if(b.edges.has(e))shared++;
+  return shared/Math.min(a.edges.size,b.edges.size);
+}
+
+/* Garde jusqu'à `max` boucles correctes et réellement différentes les unes des autres. */
+function genPickDistinct(pool,o,max){
+  const sorted=[...pool].sort((a,b)=>genCandidateScore(a,o)-genCandidateScore(b,o));
+  const decent=c=>c.err<=.25&&c.overlap<=.12;
+  const picked=[];
+  for(const c of sorted){
+    if(picked.length>=max)break;
+    if(decent(c)&&picked.every(p=>genSimilarity(c,p)<=GEN_SIMILAR))picked.push(c);
+  }
+  // Moins de 3 boucles correctes : complète avec les meilleures restantes, les moins similaires d'abord.
+  if(picked.length<3){
+    const rest=sorted.filter(c=>!picked.includes(c));
+    const sim=c=>picked.length?Math.max(...picked.map(p=>genSimilarity(c,p))):0;
+    rest.sort((a,b)=>sim(a)-sim(b)||genCandidateScore(a,o)-genCandidateScore(b,o));
+    for(const c of rest){if(picked.length>=3)break;picked.push(c)}
+    picked.sort((a,b)=>genCandidateScore(a,o)-genCandidateScore(b,o));
+  }
+  return picked;
+}
+
+/*
+  Explore GEN_CANDIDATES orientations réparties autour du départ (tous les 22,5°),
+  puis garde jusqu'à GEN_MAX_RESULTS boucles différentes. S'arrête dès que le maximum est atteint.
+*/
+async function genSearch(o,deps,progress,aborted){
+  const base=((deps.rand()*360)%360);
+  const order=[0,180,90,270,45,225,135,315,22.5,202.5,112.5,292.5,67.5,247.5,157.5,337.5].slice(0,GEN_CANDIDATES);
+  const headings=order.map(d=>base+d);
+  const pool=[];
+  const t0=Date.now();
+  let next=0,done=0;
+
+  // Les appels d'altitude passent un par un (limite de débit), les itinéraires en parallèle.
+  let elevChain=Promise.resolve();
+  const d2={...deps,elev:coords=>{const r=elevChain.then(()=>deps.elev(coords));elevChain=r.catch(()=>{});return r}};
+
+  const enough=()=>genPickDistinct(pool,o,GEN_MAX_RESULTS).length>=GEN_MAX_RESULTS;
+  const worker=async()=>{
+    while(!aborted()){
+      const elapsed=Date.now()-t0;
+      if(next>=headings.length||enough())return;
+      if(elapsed>GEN_TIME_BUDGET&&pool.length>=3)return;
+      if(elapsed>GEN_TIME_BUDGET*2)return;
+      const i=next++;
+      try{
+        pool.push(await genSearchOne(o,d2,headings[i],()=>{},aborted,i));
+      }catch(e){
+        console.warn('Candidat',i+1,'impossible',e);
+      }
+      done++;
+      progress(done,headings.length,genPickDistinct(pool,o,GEN_MAX_RESULTS).length);
+    }
+  };
+  await Promise.all(Array.from({length:GEN_CONCURRENCY},worker));
+
+  if(!pool.length)throw new Error('Aucun parcours suffisamment praticable trouvé ici.');
+  return genPickDistinct(pool,o,GEN_MAX_RESULTS);
+}
+
+function genDirectionLabel(bearing){
+  const dirs=['Nord','Nord-Est','Est','Sud-Est','Sud','Sud-Ouest','Ouest','Nord-Ouest'];
+  return dirs[Math.round((((bearing%360)+360)%360)/45)%8];
 }
 
 async function genRoute(points,costing){
@@ -1699,10 +2057,33 @@ async function genRoute(points,costing){
 }
 const GEN_DEPS={route:genRoute,elev:getElevations,sample:sampleRouteCoordinates,rand:Math.random};
 
-let genAbort=false;
+let genAbort=false,genPin=null,genPinMarker=null;
+function genSetPin(p,save=true){
+  genPin=[...p];
+  if(genPinMarker)genPinMarker.setLngLat(genPin);
+  else{
+    const el=document.createElement('div');el.className='gen-pin-dot';
+    genPinMarker=new maplibregl.Marker({element:el,draggable:true}).setLngLat(genPin).addTo(map);
+    genPinMarker.on('dragend',()=>{const l=genPinMarker.getLngLat();genPin=[l.lng,l.lat];genSave({...genLoad(),pin:genPin})});
+  }
+  if(save)genSave({...genLoad(),pin:genPin});
+}
+function genClearPinMarker(){if(genPinMarker){genPinMarker.remove();genPinMarker=null}}
+function genStartPinPlacement(){
+  genClose();
+  if(genPin)map.easeTo({center:genPin,duration:500});
+  const bar=document.createElement('div');bar.id='genPinBanner';
+  bar.innerHTML='<span>Touche la carte pour placer le départ</span><button type="button" class="btn" id="genPinCancel">Annuler</button>';
+  document.body.appendChild(bar);
+  map.getCanvas().style.cursor='crosshair';
+  const end=()=>{map.off('click',onClick);bar.remove();map.getCanvas().style.cursor=''};
+  const onClick=e=>{genSetPin([e.lngLat.lng,e.lngLat.lat]);end();openGenerator()};
+  map.on('click',onClick);
+  $('genPinCancel').onclick=()=>{end();openGenerator()};
+}
 function genLoad(){try{return JSON.parse(localStorage.getItem(GEN_KEY)||'{}')}catch{return{}}}
 function genSave(v){try{localStorage.setItem(GEN_KEY,JSON.stringify(v))}catch{}}
-function genModal(html){$('dialog').innerHTML=html;$('modal').classList.add('show')}
+function genModal(html){genPreviewClear();$('dialog').innerHTML=html;$('modal').classList.add('show')}
 function genClose(){$('modal').classList.remove('show')}
 
 function openCreateChooser(){
@@ -1717,7 +2098,7 @@ function openCreateChooser(){
     </button>
     <button type="button" class="gen-choice" id="chAuto">
       <strong>Générer automatiquement</strong>
-      <span>Choisis une distance et un D+ : RUN3D crée une boucle autour du départ.</span>
+      <span>Jusqu’à 10 boucles différentes autour du départ, avec distance et D+ comparables.</span>
     </button>
   </div>
   <div class="row"><button type="button" class="btn" id="chCancel">Annuler</button></div>`);
@@ -1728,19 +2109,21 @@ function openCreateChooser(){
 }
 
 function openGenerator(msg){
-  const s={dist:'10',ascent:'100',surface:'chemins',from:'map',...genLoad()};
+  const s={dist:'10',ascent:'100',surface:'chemins',from:'me',...genLoad()};
+  if(s.from!=='pin')s.from='me';
+  if(!genPin&&Array.isArray(s.pin))genPin=s.pin;
 
   genModal(`<h3>Générer une boucle</h3>
-  <p>RUN3D va rechercher un parcours qui revient exactement au point de départ.</p>
+  <p>RUN3D recherche jusqu’à 10 propositions distinctes et évite les rues déjà réempruntées dans la boucle quand une alternative existe.</p>
   <form id="genForm" class="gen-form" novalidate>
-    <label for="genDist">Distance cible (km)</label>
+    <label for="genDist">Distance cible</label>
     <input id="genDist" type="number" inputmode="decimal" min="1" max="60" step="0.5" required>
 
-    <label for="genAscent">D+ cible (m)</label>
+    <label for="genAscent">D+ cible</label>
     <input id="genAscent" type="number" inputmode="numeric" min="0" max="3000" step="10" required>
 
     <div class="gen-target">
-      <strong>Objectif :</strong>
+      <strong>OBJECTIF</strong>
       <span id="genTargetText">—</span>
     </div>
 
@@ -1753,14 +2136,19 @@ function openGenerator(msg){
 
     <label for="genFrom">Point de départ</label>
     <select id="genFrom">
-      <option value="map">Centre de la carte</option>
       <option value="me">Ma position</option>
+      <option value="pin">Point placé sur la carte</option>
     </select>
+
+    <div class="gen-pin" id="genPinBox" hidden>
+      <button type="button" class="btn" id="genPinBtn">Placer le point sur la carte</button>
+      <small id="genPinInfo"></small>
+    </div>
 
     <div class="auth-msg" id="genMsg" role="alert" aria-live="polite"></div>
     <div class="row">
       <button type="button" class="btn" id="genBack">Retour</button>
-      <button type="submit" class="btn solid">Générer la boucle</button>
+      <button type="submit" class="btn solid">Trouver des parcours</button>
     </div>
   </form>`);
 
@@ -1777,7 +2165,21 @@ function openGenerator(msg){
   $('genAscent').addEventListener('input',syncTarget);
   syncTarget();
 
-  $('genBack').onclick=openCreateChooser;
+  const syncPin=()=>{
+    const pin=$('genFrom').value==='pin';
+    $('genPinBox').hidden=!pin;
+    $('genPinBtn').textContent=genPin?'Déplacer le point':'Placer le point sur la carte';
+    $('genPinInfo').textContent=genPin?`Point placé · ${genPin[1].toFixed(5)}, ${genPin[0].toFixed(5)}`:'Aucun point placé';
+    if(pin&&genPin)genSetPin(genPin,false);else genClearPinMarker();
+  };
+  $('genFrom').addEventListener('change',syncPin);
+  syncPin();
+  $('genPinBtn').onclick=()=>{
+    genSave({dist:$('genDist').value,ascent:$('genAscent').value,surface:$('genSurf').value,from:'pin',pin:genPin});
+    genStartPinPlacement();
+  };
+
+  $('genBack').onclick=()=>{genClearPinMarker();openCreateChooser()};
   $('genForm').onsubmit=ev=>{
     ev.preventDefault();
     const bad=t=>{$('genMsg').textContent=t};
@@ -1790,30 +2192,35 @@ function openGenerator(msg){
     if(!(km>=1&&km<=60))return bad('La distance doit être comprise entre 1 et 60 km.');
     if(!(ascent>=0&&ascent<=3000))return bad('Le D+ doit être compris entre 0 et 3000 m.');
 
-    genSave({dist:$('genDist').value,ascent:$('genAscent').value,surface,from});
+    if(from==='pin'&&!genPin)return bad('Place d’abord le point de départ sur la carte.');
+    genSave({dist:$('genDist').value,ascent:$('genAscent').value,surface,from,pin:genPin});
     runGeneration({kind:'loop',distance:+km.toFixed(2),ascent,surface},from);
   };
 }
 
 async function genStartPoint(from){
-  if(from==='me'&&navigator.geolocation){
-    try{
-      const p=await new Promise((ok,ko)=>navigator.geolocation.getCurrentPosition(
-        ok,ko,{enableHighAccuracy:true,timeout:8000,maximumAge:60000}
-      ));
-      return[p.coords.longitude,p.coords.latitude];
-    }catch{
-      toast('Position indisponible : départ au centre de la carte.');
-    }
+  if(from==='pin'){
+    if(!genPin)throw new Error('Place d’abord le point de départ sur la carte.');
+    return[...genPin];
   }
-  const c=map.getCenter();
-  return[c.lng,c.lat];
+  if(!navigator.geolocation)throw new Error('Géolocalisation indisponible. Place un point sur la carte.');
+  try{
+    const p=await new Promise((ok,ko)=>navigator.geolocation.getCurrentPosition(
+      ok,ko,{enableHighAccuracy:true,timeout:8000,maximumAge:60000}
+    ));
+    return[p.coords.longitude,p.coords.latitude];
+  }catch{
+    throw new Error('Position indisponible. Autorise la localisation ou place un point sur la carte.');
+  }
 }
 
 async function runGeneration(o,from){
   genAbort=false;
-  genModal(`<h3>Génération en cours…</h3>
-    <p id="genProg" aria-live="polite">Recherche d’une boucle autour du départ…</p>
+  genModal(`<h3>Recherche de parcours…</h3>
+    <div class="gen-loading">
+      <div class="gen-loading-spinner"></div>
+      <p id="genProg" aria-live="polite">Recherche de la première boucle…</p>
+    </div>
     <div class="row"><button type="button" class="btn" id="genCancel">Annuler</button></div>`);
 
   $('genCancel').onclick=()=>{
@@ -1824,22 +2231,27 @@ async function runGeneration(o,from){
 
   try{
     o.start=await genStartPoint(from);
-    const best=await genSearch(
+    o.from=from;
+    const proposals=await genSearch(
       o,GEN_DEPS,
-      (i,n)=>{const p=$('genProg');if(p)p.textContent=`Recherche ${i}/${n}…`},
+      (i,a,n)=>{
+        const p=$('genProg');
+        if(p)p.textContent=`Exploration ${i}/${a} · ${n} boucle${n>1?'s':''} trouvée${n>1?'s':''}`;
+      },
       ()=>genAbort
     );
     if(genAbort){genClose();toast('Génération annulée');return}
-    await genApply(best);
-    genResult(o,best);
+    genPreview(o,proposals,0);
   }catch(e){
     console.error(e);
     if(genAbort){genClose();toast('Génération annulée');return}
     openGenerator((e&&e.message)||'Génération impossible. Réessaie avec d’autres paramètres.');
+    $('genMsg').textContent=(e&&e.message)||'Génération impossible.';
   }
 }
 
 async function genApply(best){
+  genClearPinMarker();
   startRoute();
   routePoints=best.points.map(p=>[...p]);
   routeMarkers=routePoints.map((p,i)=>createRouteMarker(p,i===0));
@@ -1854,31 +2266,110 @@ async function genApply(best){
   await updateElevation();
 }
 
-function genResult(o,best){
-  const km=best.distance.toFixed(2).replace('.',',');
-  const actualDplus=best.ascent==null?'D+ indisponible':`D+ ${best.ascent} m`;
-  const gap=Math.round(best.err*100);
-
-  let note=`Objectif : ${o.distance.toString().replace('.',',')} km · D+ ${o.ascent} m`;
-  if(gap>=5)note+=` · écart de distance : ${gap} %`;
-  if(best.ascent!=null&&Math.abs(best.ascent-o.ascent)>.25*Math.max(o.ascent,50)){
-    note+=' · le relief local ne permet pas de coller exactement au D+ demandé';
+let genPrevBar=null;
+function genPreviewClear(){
+  if(genPrevBar){genPrevBar.remove();genPrevBar=null}
+  try{
+    ['gen-preview-start','gen-preview-line','gen-preview-shadow'].forEach(id=>{if(map.getLayer(id))map.removeLayer(id)});
+    if(map.getSource('gen-preview'))map.removeSource('gen-preview');
+  }catch(e){console.warn(e)}
+}
+function genPreviewDraw(p){
+  const data={type:'FeatureCollection',features:[
+    {type:'Feature',properties:{},geometry:{type:'LineString',coordinates:p.coords}},
+    {type:'Feature',properties:{},geometry:{type:'Point',coordinates:p.points[0]}}
+  ]};
+  const src=map.getSource('gen-preview');
+  if(src)src.setData(data);
+  else{
+    const accent=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||'#7a4dff';
+    const isLine=['==',['geometry-type'],'LineString'],isPt=['==',['geometry-type'],'Point'];
+    const round={'line-cap':'round','line-join':'round'};
+    map.addSource('gen-preview',{type:'geojson',data});
+    map.addLayer({id:'gen-preview-shadow',type:'line',source:'gen-preview',filter:isLine,layout:round,paint:{'line-color':'#fff','line-width':9,'line-opacity':.95}});
+    map.addLayer({id:'gen-preview-line',type:'line',source:'gen-preview',filter:isLine,layout:round,paint:{'line-color':accent,'line-width':5}});
+    map.addLayer({id:'gen-preview-start',type:'circle',source:'gen-preview',filter:isPt,paint:{'circle-radius':7,'circle-color':'#fff','circle-stroke-color':accent,'circle-stroke-width':3}});
   }
+  const b=new maplibregl.LngLatBounds();
+  p.coords.forEach(c=>b.extend(c));
+  map.fitBounds(b,{padding:{top:80,bottom:200,left:40,right:40},duration:600,maxZoom:16});
+}
+function genPreview(o,proposals,i){
+  const n=proposals.length,p=proposals[i];
+  if(!p)return;
+  genClose();
+  if(genPrevBar){genPrevBar.remove();genPrevBar=null}
+  genPreviewDraw(p);
 
-  genModal(`<h3>Parcours proposé</h3>
-    <p><strong>${escapeHtml(km)} km · ${escapeHtml(actualDplus)}</strong></p>
-    <p>${escapeHtml(note)}</p>
-    <p>La boucle est déjà tracée sur la carte. Tu peux encore la modifier manuellement puis la sauvegarder.</p>
-    <div class="row">
-      <button type="button" class="btn" id="genAgain">Autre proposition</button>
-      <button type="button" class="btn solid" id="genOk">Garder</button>
+  const km=p.distance.toFixed(2).replace('.',',');
+  const dplus=p.ascent==null?'D+ —':`D+ ${Math.round(p.ascent)} m`;
+  const bar=document.createElement('div');
+  bar.id='genPreviewBar';
+  bar.innerHTML=`<div class="gp-top">
+      <button type="button" class="gp-nav" id="gpPrev" aria-label="Parcours précédent">‹</button>
+      <div class="gp-info"><strong>Parcours ${i+1}/${n}</strong><span>${escapeHtml(km)} km · ${escapeHtml(dplus)}</span></div>
+      <button type="button" class="gp-nav" id="gpNext" aria-label="Parcours suivant">›</button>
+    </div>
+    <div class="gp-acts">
+      <button type="button" class="btn" id="gpBack">Liste</button>
+      <button type="button" class="btn solid" id="gpPick">Choisir ce parcours</button>
+    </div>`;
+  document.body.appendChild(bar);
+  genPrevBar=bar;
+
+  if(n<2){$('gpPrev').style.visibility='hidden';$('gpNext').style.visibility='hidden'}
+  $('gpPrev').onclick=()=>genPreview(o,proposals,(i-1+n)%n);
+  $('gpNext').onclick=()=>genPreview(o,proposals,(i+1)%n);
+  $('gpBack').onclick=()=>{genPreviewClear();genResults(o,proposals)};
+  $('gpPick').onclick=async()=>{
+    const pick=$('gpPick');
+    bar.querySelectorAll('button').forEach(b=>b.disabled=true);
+    pick.textContent='Chargement…';
+    genPreviewClear();
+    await genApply(p);
+    genClose();
+  };
+}
+
+function genResults(o,proposals){
+  const cards=proposals.map((p,i)=>{
+    const km=p.distance.toFixed(2).replace('.',',');
+    const dplus=p.ascent==null?'—':`${Math.round(p.ascent)} m`;
+    const distanceGap=Math.round(p.err*100);
+    const dplusGap=p.ascent==null?null:Math.round(Math.abs(p.ascent-o.ascent));
+    const quality=p.overlap<=.045?'Boucle fluide · peu de rues reprises':'Quelques reprises nécessaires';
+    return `<button type="button" class="gen-result" data-index="${i}">
+      <div class="gen-result-head">
+        <span class="gen-result-title">Parcours ${i+1}</span>
+        <span class="gen-result-dir">${escapeHtml(genDirectionLabel(p.bearing))}</span>
+      </div>
+      <div class="gen-result-stats">
+        <div class="gen-result-stat"><span>Distance</span><strong>${escapeHtml(km)} km</strong></div>
+        <div class="gen-result-stat"><span>D+</span><strong>${escapeHtml(dplus)}</strong></div>
+      </div>
+      <div class="gen-result-hint">Voir le tracé sur la carte</div>
+      <div class="gen-result-note">${escapeHtml(quality)}${distanceGap>=5?` · écart ${distanceGap}%`:''}${dplusGap!=null&&dplusGap>Math.max(20,o.ascent*.25)?` · D+ à ${dplusGap} m de l’objectif`:''}</div>
+    </button>`;
+  }).join('');
+
+  const noPerfect=proposals.length<3;
+  genModal(`<h3>Choisis ton parcours</h3>
+    <p>${proposals.length} boucle${proposals.length>1?'s':''} distincte${proposals.length>1?'s':''} trouvée${proposals.length>1?'s':''} autour du départ. Le retour au départ peut réutiliser un court tronçon si nécessaire. Touche une boucle pour la visualiser avant de la choisir.</p>
+    <div class="gen-results">${cards}</div>
+    <div class="gen-results-foot">
+      <button type="button" class="btn" id="genAgain">Regénérer</button>
+      <button type="button" class="btn solid" id="genCloseResults">Annuler</button>
     </div>`);
 
-  $('genOk').onclick=genClose;
+  document.querySelectorAll('.gen-result').forEach(btn=>{
+    btn.onclick=()=>genPreview(o,proposals,Number(btn.dataset.index));
+  });
+
   $('genAgain').onclick=()=>runGeneration(
     {kind:'loop',distance:o.distance,ascent:o.ascent,surface:o.surface},
-    'map'
+    o.from||'me'
   );
+  $('genCloseResults').onclick=()=>{genClearPinMarker();genClose()};
 }
 </script>
 
