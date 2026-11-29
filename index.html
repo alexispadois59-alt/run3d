@@ -20,7 +20,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 #logo{display:flex;align-items:center;gap:9px;padding:9px 15px 9px 11px;border-radius:999px;font-weight:800;font-size:17px}
 #logo span.dot{width:22px;height:22px;border-radius:50%;background:var(--accent);display:grid;place-items:center;color:#fff}
 #logo svg{width:13px;height:13px;stroke-width:2.6}
-#top{position:absolute;top:calc(16px + env(safe-area-inset-top,0px));left:16px;right:16px;z-index:25;display:flex;gap:10px;align-items:flex-start;pointer-events:none}
+#top{position:absolute;top:calc(16px + env(safe-area-inset-top,0px));left:16px;right:78px;z-index:25;display:flex;gap:10px;align-items:flex-start;pointer-events:none}
 #top>*{pointer-events:auto}
 #search{position:relative;flex:1;max-width:400px}
 .field{display:flex;align-items:center;gap:9px;height:42px;padding:0 6px 0 14px;border-radius:999px;color:var(--muted)}
@@ -38,6 +38,8 @@ body.routing #controls{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .fab{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;transition:transform .15s}
 .fab:hover{transform:translateY(-1px)}.fab.primary{background:var(--accent);color:#fff}.fab.on{background:var(--ink);color:var(--solid)}
 body.routing .fab.primary svg{transform:rotate(45deg)}
+#accountBtn{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:16px;z-index:30}
+@media(max-width:760px){body.race-route-active #accountBtn{display:none}}
 .user-location{width:18px;height:18px;border-radius:50%;background:var(--accent);border:3px solid #fff;box-shadow:0 0 0 6px rgba(122,77,255,.25)}
 .route-point{width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.3)}
 .route-point.start{border-color:var(--accent)}
@@ -638,6 +640,11 @@ body.race-route-active #toast:not(.show){transform:translate(-50%,140px)}
 
 <div id="map"></div>
 
+  <button id="accountBtn" class="fab glass acct-top" onclick="openAccount()" title="Se connecter" aria-label="Se connecter">
+    <svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+  </button>
+
+
 <div id="routePanel" class="glass">
   <div class="stats"><div id="distance">0.00<small>km</small></div><div id="elevation">D+ 0 m · D− 0 m</div></div>
   <div class="modes">
@@ -656,9 +663,6 @@ body.race-route-active #toast:not(.show){transform:translate(-50%,140px)}
   <button id="satToggle" class="fab glass" onclick="toggleSatellite()" title="Vue satellite"></button>
   <button class="fab glass" onclick="getLocation()" title="Ma position"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg></button>
   <button class="fab glass" onclick="openRaces('cal')" title="Courses"><svg class="i" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></button>
-  <button id="accountBtn" class="fab glass" onclick="openAccount()" title="Se connecter" aria-label="Se connecter">
-    <svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
-  </button>
   <button id="routeToggle" class="fab primary" onclick="openCreateChooser()" title="Créer un parcours"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
 </div>
 
