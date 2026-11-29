@@ -680,6 +680,16 @@ body.race-route-active #toast:not(.show){transform:translate(-50%,140px)}
 const ROUTE_URL='https://api.stadiamaps.com/route/v1';
 const STADIA_API_KEY='';
 function routeUrl(){return STADIA_API_KEY?ROUTE_URL+'?api_key='+encodeURIComponent(STADIA_API_KEY):ROUTE_URL}
+async function routeHttpError(res){
+  let detail='';
+  try{const j=await res.json();detail=String(j.error||j.message||j.detail||'')}catch{}
+  const s=res.status;
+  const msg=s===401||s===403?`Accès au service d’itinéraires refusé (HTTP ${s}). Vérifie le domaine déclaré dans Stadia Maps.`
+    :s===429?'Quota du service d’itinéraires atteint (HTTP 429).'
+    :s===400?(/no path|442/i.test(detail)?'Aucun chemin trouvé ici.':`Requête refusée (HTTP 400)${detail?' : '+detail:''}`)
+    :`Service d’itinéraires indisponible (HTTP ${s}).`;
+  const e=new Error(msg);e.http=s;return e;
+}
 const LAST_POS_KEY='run3d_lastpos';
 function readLastPos(){
   try{const v=JSON.parse(localStorage.getItem(LAST_POS_KEY));if(Array.isArray(v)&&v.length===2&&v.every(Number.isFinite))return v}catch{}
@@ -850,9 +860,9 @@ function createRouteMarker(point,isStart){
 }
 async function calculateSegment(start,end,mode){
   if(mode==='free')return{start:[...start],end:[...end],mode,coordinates:[[...start],[...end]],distance:distanceBetweenCoordinates(start,end)/1000};
-  const request={locations:[{lat:start[1],lon:start[0],type:'break'},{lat:end[1],lon:end[0],type:'break'}],costing:'pedestrian',units:'kilometers',shape_format:'geojson'};
+  const request={locations:[{lat:start[1],lon:start[0],type:'break'},{lat:end[1],lon:end[0],type:'break'}],costing:'pedestrian',units:'km'};
   const response=await fetch(routeUrl(),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(request)});
-  if(!response.ok)throw new Error('Erreur du service d’itinéraires (HTTP '+response.status+')');
+  if(!response.ok)throw await routeHttpError(response);
   const data=await response.json();
   if(!data.trip?.legs?.[0])throw new Error('Aucun itinéraire trouvé');
   return{start:[...start],end:[...end],mode:'routes',coordinates:getSegmentCoordinates(data.trip.legs[0].shape),distance:Number(data.trip.summary.length)};
@@ -887,7 +897,7 @@ map.on('click',async e=>{
     routeSegments.push(seg);rebuildRouteGeometry();updateRouteLine();refreshLiveEnd();await updateElevation();
   }catch(err){
     console.error(err);routePoints.pop();routeMarkers.pop()?.remove();rebuildRouteGeometry();updateRouteLine();refreshLiveEnd();
-    toast(mode==='routes'?'Aucun chemin trouvé. Passez en tracé libre ou choisissez un autre point.':'Impossible de créer ce segment.');
+    toast(err.http&&err.http!==400?err.message:(mode==='routes'?'Aucun chemin trouvé. Passez en tracé libre ou choisissez un autre point.':'Impossible de créer ce segment.'));
   }finally{segmentCalculationInProgress=false;updateRouteControls();}
 });
 
@@ -2014,7 +2024,7 @@ async function genSearch(o,deps,progress,aborted){
   const headings=order.map(d=>base+d);
   const pool=[];
   const t0=Date.now();
-  let next=0,done=0;
+  let next=0,done=0,poolErr=null;
 
   // Les appels d'altitude passent un par un (limite de débit), les itinéraires en parallèle.
   let elevChain=Promise.resolve();
@@ -2032,6 +2042,7 @@ async function genSearch(o,deps,progress,aborted){
         pool.push(await genSearchOne(o,d2,headings[i],()=>{},aborted,i));
       }catch(e){
         console.warn('Candidat',i+1,'impossible',e);
+        poolErr=e;
       }
       done++;
       progress(done,headings.length,genPickDistinct(pool,o,GEN_MAX_RESULTS).length);
@@ -2039,7 +2050,7 @@ async function genSearch(o,deps,progress,aborted){
   };
   await Promise.all(Array.from({length:GEN_CONCURRENCY},worker));
 
-  if(!pool.length)throw new Error('Aucun parcours suffisamment praticable trouvé ici.');
+  if(!pool.length)throw (poolErr&&poolErr.http&&poolErr.http!==400?poolErr:new Error('Aucun parcours suffisamment praticable trouvé ici.'));
   return genPickDistinct(pool,o,GEN_MAX_RESULTS);
 }
 
@@ -2053,8 +2064,7 @@ async function genRoute(points,costing){
     locations:points.map(p=>({lat:p[1],lon:p[0],type:'break'})),
     costing:'pedestrian',
     costing_options:{pedestrian:costing},
-    units:'kilometers',
-    shape_format:'geojson'
+    units:'km'
   });
   let res;
   for(let a=0;a<2;a++){
@@ -2066,7 +2076,7 @@ async function genRoute(points,costing){
     if(res.ok||![429,502,503,504].includes(res.status))break;
     await sleep(1500);
   }
-  if(!res.ok)throw new Error(res.status===400?'Aucun chemin trouvé ici.':'Service d’itinéraires indisponible.');
+  if(!res.ok)throw await routeHttpError(res);
   const data=await res.json();
   if(!data.trip?.legs?.length)throw new Error('Aucun itinéraire trouvé ici.');
   return data.trip.legs.map(l=>({
