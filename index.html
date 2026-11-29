@@ -1036,7 +1036,7 @@ function renderMyRaces(){
 function showSavedRoute(r){
   cancelRoute();clearDisplayedSavedRoute();
   if(!r.coordinates?.length){toast('Tracé invalide.');return}
-  const race={id:r.id,custom:true,name:r.name,city:'—',event:'Parcours perso',date:null,start:'À confirmer',distance:+r.distance||0,ascent:r.ascent||0,descent:r.descent||0,minAlt:null,maxAlt:null,coordinates:r.coordinates,points:r.points,noEstimate:true};
+  const race={id:r.id,custom:true,name:r.name,city:'—',event:'Parcours perso',date:null,start:'À confirmer',distance:+r.distance||0,ascent:r.ascent||0,descent:r.descent||0,minAlt:null,maxAlt:null,coordinates:r.coordinates,points:r.points};
   showCustomRaceRoute(race);
   $('raceMapStatsSub').textContent='Créé le '+(r.date||'')+(r.time?' à '+r.time:'');
 }
@@ -1126,7 +1126,7 @@ function addRaceEndpoints(coords){
   else raceEndMarkers.push(mk('start','Départ',a),mk('end','Arrivée',b));
 }
 async function showRaceRoute(r){if(r?.custom)return showCustomRaceRoute(r);
-  $('estBtn').style.display='';
+  showRaceActions();
   if(!gpxOf(r)){
     map.flyTo({center:[r.lon,r.lat],zoom:13,speed:1.2});
     return;
@@ -1460,8 +1460,10 @@ async function saveCustomRace(){
   try{localStorage.setItem(CUSTOM_KEY,JSON.stringify(list))}catch{toast('Stockage indisponible.');return}
   cancelRoute();raceFilter='all';raceQuery='';openRaces('mine');toast('Course créée');
 }
+/* Boutons Estimer chrono / allure / Export GPX : toujours visibles, courses du calendrier comme mes courses */
+function showRaceActions(){['estBtn','paceBtn','gpxBtn'].forEach(id=>{const b=$(id);if(b)b.style.display=''})}
 function showCustomRaceRoute(r){
-  $('estBtn').style.display=r.noEstimate?'none':'';if($('paceBtn'))$('paceBtn').style.display=r.noEstimate?'none':'';
+  showRaceActions();
   closeRaces();clearDisplayedRaceRoute();clearDisplayedSavedRoute();
   document.body.classList.add('race-route-active');
   $('raceMapStats').hidden=false;
