@@ -675,6 +675,11 @@ body.race-route-active #toast:not(.show){transform:translate(-50%,140px)}
 /* =========================
    CARTE
 ========================= */
+/* Routage : Stadia Maps (Valhalla hébergé). En production, authentification par domaine (dashboard Stadia) : laisser la clé vide.
+   Pour tester hors domaine déclaré (ex. fichier ouvert en local), renseigner une clé API ci-dessous. */
+const ROUTE_URL='https://api.stadiamaps.com/route/v1';
+const STADIA_API_KEY='';
+function routeUrl(){return STADIA_API_KEY?ROUTE_URL+'?api_key='+encodeURIComponent(STADIA_API_KEY):ROUTE_URL}
 const LAST_POS_KEY='run3d_lastpos';
 function readLastPos(){
   try{const v=JSON.parse(localStorage.getItem(LAST_POS_KEY));if(Array.isArray(v)&&v.length===2&&v.every(Number.isFinite))return v}catch{}
@@ -686,7 +691,7 @@ const map=new maplibregl.Map({
   style:'https://tiles.openfreemap.org/styles/liberty',
   center:_lastPos||[2.3522,48.8566],
   zoom:_lastPos?14:12,pitch:0,bearing:0,maxPitch:85,
-  attributionControl:{customAttribution:'Altitude : Open-Meteo · Copernicus DEM'}
+  attributionControl:{customAttribution:'Itinéraires : Stadia Maps · Altitude et adresses : IGN · © OpenStreetMap contributors'}
 });
 map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'bottom-left');
 
@@ -740,23 +745,19 @@ function setupTerrain(){
     layout:{visibility:'none'}},firstSymbol?firstSymbol.id:undefined);
   map.addSource('satellite',{type:'raster',tiles:[SAT_TILES],tileSize:256,maxzoom:19,attribution:SAT_ATTRIBUTION});
   const satBefore=map.getStyle().layers.find(l=>l.type!=='background')?.id;
-  map.addSource('satellite-world',{type:'raster',tiles:[SAT_WORLD_TILES],tileSize:256,maxzoom:19,attribution:SAT_WORLD_ATTRIBUTION});
-  map.addLayer({id:'satellite-world',type:'raster',source:'satellite-world',layout:{visibility:'none'},paint:SAT_LOOK},satBefore);
   map.addLayer({id:'satellite',type:'raster',source:'satellite',layout:{visibility:'none'},paint:SAT_LOOK},satBefore);
   terrainReady=true;updateTerrainButton();updateSatButton();
 }
 const SAT_TILES='https://data.geopf.fr/wmts?SERVICE=WMTS&VERSION=1.0.0&REQUEST=GetTile&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&FORMAT=image/jpeg&TILEMATRIXSET=PM&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}';
 const SAT_ATTRIBUTION='© IGN Géoportail';
 const SAT_LOOK={'raster-saturation':.12,'raster-contrast':.1,'raster-brightness-min':.09,'raster-brightness-max':1,'raster-resampling':'linear','raster-fade-duration':250};
-const SAT_WORLD_TILES='https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
-const SAT_WORLD_ATTRIBUTION='Esri, Maxar, Earthstar Geographics';
 const ICON_SAT='<svg class="i" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg>';
 let satHidden=[],satRoads={},satLabels={};
 const SAT_ROADS_OPACITY={major:.6,minor:.4};
 function applyHillshade(){if(map.getLayer('terrain-hillshade'))map.setLayoutProperty('terrain-hillshade','visibility',terrainEnabled&&!satelliteEnabled?'visible':'none')}
 function toggleSatellite(){
   if(!terrainReady){toast('La carte est encore en cours de chargement.');return}
-  satelliteEnabled=!satelliteEnabled;['satellite-world','satellite'].forEach(id=>map.setLayoutProperty(id,'visibility',satelliteEnabled?'visible':'none'));
+  satelliteEnabled=!satelliteEnabled;map.setLayoutProperty('satellite','visibility',satelliteEnabled?'visible':'none');
   const isRoad=l=>l.type==='line'&&l['source-layer']==='transportation';
   if(satelliteEnabled){
     const vis=map.getStyle().layers.filter(l=>l.layout?.visibility!=='none'&&!/^(route|saved-route|race-route)-/.test(l.id));
@@ -850,8 +851,8 @@ function createRouteMarker(point,isStart){
 async function calculateSegment(start,end,mode){
   if(mode==='free')return{start:[...start],end:[...end],mode,coordinates:[[...start],[...end]],distance:distanceBetweenCoordinates(start,end)/1000};
   const request={locations:[{lat:start[1],lon:start[0],type:'break'},{lat:end[1],lon:end[0],type:'break'}],costing:'pedestrian',units:'kilometers',shape_format:'geojson'};
-  const response=await fetch('https://valhalla1.openstreetmap.de/route',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(request)});
-  if(!response.ok)throw new Error('Erreur Valhalla');
+  const response=await fetch(routeUrl(),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(request)});
+  if(!response.ok)throw new Error('Erreur du service d’itinéraires (HTTP '+response.status+')');
   const data=await response.json();
   if(!data.trip?.legs?.[0])throw new Error('Aucun itinéraire trouvé');
   return{start:[...start],end:[...end],mode:'routes',coordinates:getSegmentCoordinates(data.trip.legs[0].shape),distance:Number(data.trip.summary.length)};
@@ -912,12 +913,19 @@ function sampleRouteCoordinates(coords){
   return samples;
 }
 async function fetchElevationBatch(batch){
-  const url='https://api.open-meteo.com/v1/elevation?latitude='+encodeURIComponent(batch.map(p=>p[1]).join(','))+'&longitude='+encodeURIComponent(batch.map(p=>p[0]).join(','));
+  /* IGN Géoplateforme (RGE ALTI en France), 5 requêtes/s par IP maximum. */
+  const enc=encodeURIComponent;
+  const url='https://data.geopf.fr/altimetrie/1.0/calcul/alti/rest/elevation.json?lon='+enc(batch.map(p=>p[0].toFixed(6)).join('|'))+'&lat='+enc(batch.map(p=>p[1].toFixed(6)).join('|'))+'&resource=ign_rge_alti_wld&delimiter='+enc('|')+'&indent=false&measures=false&zonly=true';
   for(let attempt=0;attempt<3;attempt++){
     try{
       const res=await fetch(url);if(!res.ok)throw new Error('HTTP '+res.status);
-      const data=await res.json();if(!Array.isArray(data.elevation)||data.elevation.length!==batch.length)throw new Error('Altitude invalide');
-      return data.elevation;
+      const data=await res.json();
+      if(!Array.isArray(data.elevations)||data.elevations.length!==batch.length)throw new Error('Altitude invalide');
+      // Valeurs « sans donnée » (ex. -99999) : remplacées par le point valide le plus proche.
+      const z=data.elevations.map(v=>typeof v==='number'&&v>-500?v:null);
+      if(z.every(v=>v===null))throw new Error('Aucune altitude disponible');
+      let last=z.find(v=>v!==null);
+      return z.map(v=>{if(v===null)return last;last=v;return v});
     }catch(e){if(attempt===2)throw e;await sleep(800*(attempt+1));}
   }
 }
@@ -927,6 +935,7 @@ async function getElevations(coords){
   for(let i=0;i<missing.length;i+=100){
     const batch=missing.slice(i,i+100),values=await fetchElevationBatch(batch);
     batch.forEach((p,j)=>elevCache.set(elevKey(p),values[j]));
+    if(i+100<missing.length)await sleep(220);
   }
   return coords.map(p=>elevCache.get(elevKey(p)));
 }
@@ -1226,11 +1235,21 @@ function renderResults(items,head,empty){
 }
 async function searchPlaces(q){
   searchCtl?.abort();searchCtl=new AbortController();const c=map.getCenter();
-  const url=`https://photon.komoot.io/api/?limit=6&lang=fr&lat=${c.lat.toFixed(3)}&lon=${c.lng.toFixed(3)}&q=${encodeURIComponent(q)}`;
+  const base=`https://data.geopf.fr/geocodage/search?limit=5&lat=${c.lat.toFixed(3)}&lon=${c.lng.toFixed(3)}&q=${encodeURIComponent(q)}`;
   try{
-    const res=await fetch(url,{signal:searchCtl.signal});const data=await res.json();if(qEl.value.trim()!==q)return;
+    const [poi,addr]=await Promise.all(['poi','address'].map(ix=>
+      fetch(base+'&index='+ix,{signal:searchCtl.signal}).then(r=>r.ok?r.json():{features:[]}).catch(e=>{if(e.name==='AbortError')throw e;return{features:[]}})
+    ));
+    if(qEl.value.trim()!==q)return;
     const seen=new Set(),items=[];
-    for(const f of data.features||[]){const p=f.properties||{},name=p.name||p.city;if(!name||!f.geometry)continue;const sub=[p.district,p.city,p.state,p.country].filter(Boolean).filter((v,i,a)=>v!==name&&a.indexOf(v)===i).join(', '),key=name+'|'+sub;if(seen.has(key))continue;seen.add(key);items.push({name,sub,lon:f.geometry.coordinates[0],lat:f.geometry.coordinates[1],extent:p.extent||null})}
+    for(const f of [...(poi.features||[]),...(addr.features||[])]){
+      const p=f.properties||{},name=p.name||p.label||p.city;
+      if(!name||!f.geometry?.coordinates)continue;
+      const sub=[p.postcode&&p.city?p.postcode+' '+p.city:p.city,p.context].filter(Boolean).filter((v,i,a)=>v!==name&&a.indexOf(v)===i).join(', ');
+      const key=name+'|'+sub;if(seen.has(key))continue;seen.add(key);
+      items.push({name,sub,lon:f.geometry.coordinates[0],lat:f.geometry.coordinates[1],extent:null});
+      if(items.length>=7)break;
+    }
     renderResults(items,null,'Aucun résultat');
   }catch(e){if(e.name!=='AbortError')renderResults([],null,'Recherche indisponible')}
 }
@@ -2039,7 +2058,7 @@ async function genRoute(points,costing){
   });
   let res;
   for(let a=0;a<2;a++){
-    res=await fetch('https://valhalla1.openstreetmap.de/route',{
+    res=await fetch(routeUrl(),{
       method:'POST',
       headers:{'Content-Type':'application/json'},
       body
