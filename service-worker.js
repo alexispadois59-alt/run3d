@@ -1,4 +1,4 @@
-const CACHE_NAME = "run3d-v11";
+const CACHE_NAME = "run3d-v10";
 
 const CORE_FILES = [
   "./",
