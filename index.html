@@ -604,6 +604,10 @@ body.race-route-active #toast:not(.show){transform:translate(-50%,140px)}
   .gen-form{padding:0 19px 18px}
 }
 
+
+/* Module Strava optionnel */
+.strava-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:12px;border:1px solid rgba(252,76,2,.35);border-radius:13px;background:rgba(252,76,2,.11);font-size:13px;font-weight:800;color:var(--ink)}
+.strava-btn:disabled{opacity:.5}.strava-card{margin:10px 0;padding:12px;border-radius:14px;background:var(--soft);border:1px solid var(--line)}.strava-card p{margin:6px 0;font-size:12px;color:var(--muted);line-height:1.5}.strava-card .btn{margin-top:7px}.strava-status{font-size:12px;line-height:1.5;color:var(--muted);overflow-wrap:anywhere}.strava-switch{display:flex;gap:9px;align-items:center;font-size:12px;font-weight:750;margin:10px 0}.strava-switch input{width:auto!important;margin:0!important;accent-color:var(--accent)}.strava-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0}.strava-stats div{background:var(--solid);border-radius:9px;padding:9px;font-size:11px}.strava-stats strong{display:block;font-size:15px}.strava-actions{display:flex;gap:7px;flex-wrap:wrap}.strava-actions button{flex:1;font-size:12px}.strava-note{font-size:11px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -679,6 +683,7 @@ body.race-route-active #toast:not(.show){transform:translate(-50%,140px)}
 <div id="toast"></div>
 
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
 <script>
 /* =========================
    CARTE
@@ -1528,6 +1533,206 @@ async function deleteCustomRace(id){
   if(!await dialog({title:'Supprimer cette course ?',text:'Elle sera retirée définitivement.',ok:'Supprimer',danger:true}))return;
   localStorage.setItem(CUSTOM_KEY,JSON.stringify(getCustomRaces().filter(r=>r.id!==id)));showRaceList();
 }
+  /* =========================
+     STRAVA : import facultatif local
+     Archive ZIP : lit activities.csv sans transfert réseau.
+     La calibration est conservatrice : seuls volume et fréquence
+     peuvent être alimentés par l'historique récent, sans modifier
+     les coefficients de pente, de Riegel ou le modèle de base.
+  ========================= */
+  const STRAVA_PROFILE_KEY='run3d_strava_profile_v1';
+  const STRAVA_ENABLED_KEY='run3d_strava_enabled_v1';
+  let stravaProfile=null,stravaEnabled=false;
+  try{const stored=JSON.parse(localStorage.getItem(STRAVA_PROFILE_KEY)||'null');if(stored&&(stored.version>=1&&stored.version<=4)&&Array.isArray(stored.weeks))stravaProfile=stored;stravaEnabled=localStorage.getItem(STRAVA_ENABLED_KEY)==='true'}catch{}
+  function stravaCsvRows(text){
+    const rows=[];let row=[],field='',quoted=false;
+    text=String(text).replace(/^\uFEFF/,'');
+    for(let i=0;i<text.length;i++){
+      const c=text[i];if(quoted){if(c==='"'&&text[i+1]==='"'){field+='"';i++}else if(c==='"')quoted=false;else field+=c}
+      else if(c==='"')quoted=true;else if(c===','){row.push(field);field=''}else if(c==='\n'){row.push(field.replace(/\r$/,''));rows.push(row);row=[];field=''}else field+=c;
+    }if(row.length||field){row.push(field);rows.push(row)}return rows;
+  }
+  function stravaDate(value){
+    if(!value)return null;const t=String(value).trim();
+    const iso=t.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if(iso)return new Date(Date.UTC(+iso[1],+iso[2]-1,+iso[3]));
+    const fr=t.match(/^(\d{1,2})\s+([\p{L}.]+)\s+(\d{4})/iu);
+    if(fr){const token=fr[2].normalize('NFD').replace(/[\u0300-\u036f.]/g,'').toLowerCase();const months=['janvier','fevrier','mars','avril','mai','juin','juillet','aout','septembre','octobre','novembre','decembre'];const n=months.findIndex(m=>m===token||m.startsWith(token));if(n>=0)return new Date(Date.UTC(+fr[3],n,+fr[1]));}
+    const numeric=t.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})/);if(numeric)return new Date(Date.UTC(+numeric[3],+numeric[2]-1,+numeric[1]));const d=new Date(t);return Number.isNaN(d.getTime())?null:d;
+  }
+  function stravaNumber(value){const raw=String(value??'').trim();if(!raw)return NaN;const n=Number(raw.replace(',','.'));return Number.isFinite(n)?n:NaN}
+  function stravaProfileFromCsv(text){
+    const rows=stravaCsvRows(text);if(rows.length<2)throw Error('activities.csv vide.');
+    const h=rows.shift().map(x=>x.trim().replace(/^\uFEFF/,'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase());const idx=k=>h.indexOf(k.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase());
+    const fileCol=idx('Nom du fichier'),gainCol=idx('Dénivelé positif'),lossCol=idx('Dénivelé négatif');const date=idx("Date de l'activité"),type=idx("Type d'activité"),distances=h.map((v,i)=>v==='distance'?i:-1).filter(i=>i>=0),id=idx("ID de l'activité"),competition=idx('Compétition'),elapsedIndexes=h.map((v,i)=>v==='temps ecoule'?i:-1).filter(i=>i>=0);const distance=distances.at(-1)??-1;
+    if(date<0||type<0||distance<0)throw Error('Colonnes Strava manquantes : date='+date+', type='+type+', distance='+distance+'.');
+    const unique=new Set(),runs=[];const diag={total:rows.length,running:0,dates:0,distances:0,valid:0,examples:[]};
+    for(const row of rows){const kind=(row[type]||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();if(!/course a pied|running|\brun\b|trail|jogging/.test(kind))continue;diag.running++;
+      const d=stravaDate(row[date]),meters=(()=>{const ds=distances.map(i=>stravaNumber(row[i])).filter(v=>Number.isFinite(v)&&v>0);if(!ds.length)return NaN;const m=Math.max(...ds);return m<500?m*1000:m})(),key=id>=0?row[id]:row[date]+'_'+meters;if(d)diag.dates++;if(Number.isFinite(meters)&&meters>0)diag.distances++;if(diag.examples.length<3)diag.examples.push({date:row[date],distance:distances.map(i=>row[i]),type:row[type]});
+      if(!d||!Number.isFinite(meters)||meters<500||meters>250000||unique.has(key))continue;
+      unique.add(key);const seconds=elapsedIndexes.map(i=>stravaNumber(row[i])).find(v=>Number.isFinite(v)&&v>0);const isRace=competition>=0&&/^(true|vrai|1|oui)$/i.test((row[competition]||'').trim());runs.push({id:String(key),file:fileCol>=0?(row[fileCol]||''):'',date:d.toISOString().slice(0,10),km:meters/1000,seconds,isRace,up:gainCol>=0?stravaNumber(row[gainCol]):NaN,down:lossCol>=0?stravaNumber(row[lossCol]):NaN});
+    }
+    if(!runs.length){console.warn('Diagnostic import Strava',diag,h);throw Error('Aucune course exploitable : '+diag.running+' courses reconnues sur '+diag.total+' lignes, '+diag.dates+' dates lisibles, '+diag.distances+' distances positives. Détails dans la console (F12).');}
+    runs.sort((a,b)=>a.date.localeCompare(b.date));
+    const last=new Date(runs.at(-1).date+'T00:00:00Z');
+    const end=Date.now(),start=end-12*7*86400000;
+    // Une archive ancienne ne doit pas créer un niveau actuel artificiel.
+    const recent=runs.filter(r=>{const t=Date.parse(r.date+'T00:00:00Z');return t>=start&&t<=end+86400000});
+    const weeks=Array.from({length:12},()=>({km:0,sessions:0}));
+    for(const r of recent){const age=Math.floor((end-Date.parse(r.date+'T00:00:00Z'))/(7*86400000));if(age>=0&&age<12){weeks[age].km+=r.km;weeks[age].sessions++}}
+    const active=weeks.filter(w=>w.sessions>0).length;
+    const avgKm=weeks.reduce((s,w)=>s+w.km,0)/12,avgSessions=weeks.reduce((s,w)=>s+w.sessions,0)/12;
+    const fresh=(end-last.getTime())/(86400000)<=21; // information seulement, sans exclusion
+    const reliable=runs.length>0; // Import possible même pour un débutant peu régulier
+    // Priorité aux compétitions, sinon meilleure sortie récente proche d'une distance standard.
+    // Une sortie d'entraînement n'est pas assimilée à un record : la prédiction est indicative.
+    const candidates=runs.filter(x=>Number.isFinite(x.seconds)&&x.seconds>600&&x.seconds/x.km>150&&x.seconds/x.km<900&&Date.now()-Date.parse(x.date)<365*86400000)
+      .map(x=>{const a=[['5',5],['10',10],['semi',21.0975],['marathon',42.195]].find(([,km])=>Math.abs(x.km-km)/km<.04);return a?{...x,refD:a[0],standardKm:a[1]}:null}).filter(Boolean);
+    const races=candidates.filter(x=>x.isRace).sort((a,b)=>b.date.localeCompare(a.date));
+    const training=candidates.filter(x=>!x.isRace).sort((a,b)=>(a.seconds/Math.pow(a.km,1.06))-(b.seconds/Math.pow(b.km,1.06)));
+    const best=races[0]||training[0];
+    const age=best?(Date.now()-Date.parse(best.date))/86400000:999;
+    const reference=best?{id:best.id,time:Math.round(best.seconds),refD:best.refD,age:age<30?'m1':age<90?'m3':age<180?'m6':'old',date:best.date,source:best.isRace?'competition':'entrainement',distanceKm:best.km}:null;
+    return{version:4,runs:runs.map(x=>({date:x.date,km:x.km,seconds:Number.isFinite(x.seconds)?x.seconds:null})),reference,candidates:candidates.map(x=>({id:x.id,file:x.file,up:Number.isFinite(x.up)?x.up:null,down:Number.isFinite(x.down)?x.down:null,time:Math.round(x.seconds),refD:x.refD,date:x.date,source:x.isRace?'competition':'entrainement',distanceKm:x.km})),count:runs.length,latest:last.toISOString().slice(0,10),recentCount:recent.length,activeWeeks:active,weeklyKm:+avgKm.toFixed(1),sessions:+avgSessions.toFixed(1),reliable,weeks,imported:new Date().toISOString()};
+  }
+  // Référence choisie pour le parcours demandé, pas au moment de l'import.
+  function stravaReferenceForDistance(km){
+    const p=stravaProfile;if(!p)return null;
+    const refs=Array.isArray(p.candidates)?p.candidates:[];
+    if(!refs.length)return p.reference||null;
+    const standards=[['5',5],['10',10],['semi',21.0975],['marathon',42.195]];
+    const target=standards.reduce((a,b)=>Math.abs(b[1]-km)<Math.abs(a[1]-km)?b:a);
+    const eligible=refs.filter(x=>Number.isFinite(x.time)&&x.time>0);
+    const same=eligible.filter(x=>x.refD===target[0]);
+    const pool=same.length?same:eligible;
+    // Coefficient d'ancienneté personnalisé selon l'entraînement maintenu.
+    const now=Date.now(),day=86400000;
+    const allRuns=Array.isArray(p.runs)?p.runs:[];
+    const recentProof=refs.filter(x=>Number.isFinite(x.time)&&x.time>0&&now-Date.parse(x.date+'T00:00:00Z')<=120*day);
+    const comparable=pool.filter(x=>{const days=(now-Date.parse(x.date+'T00:00:00Z'))/day;return days>=0&&days<=365;}).map(x=>{
+      const days=(now-Date.parse(x.date+'T00:00:00Z'))/day;
+      const since=allRuns.filter(r=>r.date>x.date&&Date.parse(r.date+'T00:00:00Z')<=now);
+      const weeks=Math.max(1,Math.ceil(days/7));
+      const activeWeeks=new Set(since.map(r=>Math.floor((Date.parse(r.date+'T00:00:00Z')-Date.parse(x.date+'T00:00:00Z'))/(7*day)))).size;
+      const sessionsPerWeek=since.length/weeks;
+      const coverage=Math.min(1,activeWeeks/weeks),frequency=Math.min(1,sessionsPerWeek/3);
+      const continuity=0.65*coverage+0.35*frequency;
+      const distance=x.distanceKm||({5:5,10:10,semi:21.0975,marathon:42.195}[x.refD]||10);
+      const normalized=x.time/Math.pow(distance,1.06);
+      const corroborated=recentProof.some(r=>r.date>x.date&&r.refD!==x.refD&&r.time/Math.pow(r.distanceKm||({5:5,10:10,semi:21.0975,marathon:42.195}[r.refD]||10),1.06)<=normalized*1.03);
+      const basePenalty=0.025*Math.min(1,days/365);
+      const ageCoefficient=1+basePenalty*(1-0.85*continuity)*(corroborated?0.5:1);
+      return {...x,days,ageCoefficient,continuity,trainingCount:since.length,activeWeeks,weeks,corroborated,score:normalized*ageCoefficient};
+    });
+    comparable.sort((a,b)=>a.score-b.score||b.date.localeCompare(a.date));
+    const chosen=comparable[0];if(!chosen)return null;
+    const age=(Date.now()-Date.parse(chosen.date+'T00:00:00Z'))/86400000;
+    return {...chosen,age:age<30?'m1':age<90?'m3':age<180?'m6':'old'};
+  }
+  // FIT/GPX/TCX: résumé compact des traces, sans conserver les points bruts.
+  function stravaFitPoints(buffer){
+    const u=new Uint8Array(buffer),v=new DataView(buffer);if(u.length<14||String.fromCharCode(...u.slice(8,12))!=='.FIT')throw Error('FIT invalide');
+    let p=u[0],end=p+v.getUint32(4,true);if(end>u.length)throw Error('FIT tronqué');const defs=new Map(),pts=[];
+    while(p<end){const h=u[p++],compressed=!!(h&128),local=compressed?(h>>5)&3:h&15;
+      if(!compressed&&(h&64)){p++;const little=u[p++]===0,global=v.getUint16(p,little);p+=2;const n=u[p++],fields=[];
+        for(let i=0;i<n;i++){fields.push([u[p],u[p+1],u[p+2]]);p+=3}
+        const dev=[];if(h&32){const count=u[p++];for(let i=0;i<count;i++){dev.push(u[p+1]);p+=3}}defs.set(local,{little,global,fields,dev});continue}
+      const d=defs.get(local);if(!d)throw Error('FIT sans définition');const row={};
+      for(const [num,size,base] of d.fields){if(p+size>end)throw Error('FIT tronqué');if(d.global===20&&size===4&&[0,1].includes(num))row[num]=v.getInt32(p,d.little);
+        if(d.global===20&&[2,78].includes(num)&&size===2)row[num]=v.getUint16(p,d.little);
+        if(d.global===20&&num===78&&size===4)row[num]=v.getUint32(p,d.little);
+        p+=size}
+      for(const size of d.dev)p+=size;
+      if(d.global===20){const lat=row[0],lon=row[1],alt=Number.isFinite(row[78])?row[78]:row[2];
+        if(Number.isFinite(lat)&&Number.isFinite(lon)&&Math.abs(lat)<2147483647&&Math.abs(lon)<2147483647)
+          pts.push([lon*180/2147483648,lat*180/2147483648,Number.isFinite(alt)&&alt!==65535?alt/5-500:null]);}
+    }return pts;
+  }
+  function stravaXmlPoints(text,type){const doc=new DOMParser().parseFromString(text,'application/xml');if(doc.querySelector('parsererror'))throw Error('XML invalide');
+    const nodes=Array.from(doc.getElementsByTagName('*')).filter(n=>n.localName===(type==='gpx'?'trkpt':'Trackpoint'));
+    const get=(n,k)=>Array.from(n.getElementsByTagName('*')).find(e=>e.localName===k)?.textContent;
+    return nodes.map(n=>{const lon=type==='gpx'?Number(n.getAttribute('lon')):Number(get(n,'LongitudeDegrees')??NaN),lat=type==='gpx'?Number(n.getAttribute('lat')):Number(get(n,'LatitudeDegrees')??NaN);
+      const raw=get(n,type==='gpx'?'ele':'AltitudeMeters'),alt=raw==null?null:Number(raw);return[lon,lat,Number.isFinite(alt)?alt:null]})
+      .filter(p=>Number.isFinite(p[0])&&Number.isFinite(p[1])&&Math.abs(p[0])<=180&&Math.abs(p[1])<=90);
+  }
+  function stravaHaversine(a,b){const R=6371000,r=Math.PI/180,dlat=(b[1]-a[1])*r,dlon=(b[0]-a[0])*r;
+    const h=Math.sin(dlat/2)**2+Math.cos(a[1]*r)*Math.cos(b[1]*r)*Math.sin(dlon/2)**2;return 2*R*Math.asin(Math.min(1,Math.sqrt(h)));}
+  function stravaSample(points,n=48){if(!Array.isArray(points)||!points.length)return[];return Array.from({length:Math.min(n,points.length)},(_,i)=>points[Math.round(i*(points.length-1)/(Math.min(n,points.length)-1||1))]);}
+  function stravaTraceSummary(points){if(points.length<10)return null;
+    const clean=points.filter(x=>Number.isFinite(x[0])&&Number.isFinite(x[1]));if(clean.length<10)return null;const sampled=stravaSample(clean);
+    // Lissage du relief par tranches de distance de 100 m pour limiter le bruit GPS.
+    let distance=0,last=clean[0],bin=0,alts=[],sum=0,count=0;
+    for(let i=1;i<clean.length;i++){const q=clean[i],step=stravaHaversine(last,q);last=q;if(step>150||step<0.2)continue;distance+=step;
+      if(Number.isFinite(q[2])){sum+=q[2];count++}if(distance-bin>=100){if(count)alts.push(sum/count);bin=distance;sum=0;count=0;}}
+    let up=0,down=0;for(let i=1;i<alts.length;i++){const d=alts[i]-alts[i-1];if(Math.abs(d)>8)continue;if(d>0.8)up+=d;else if(d<-.8)down-=d;}
+    return {track:sampled.map(q=>[+q[0].toFixed(5),+q[1].toFixed(5)]),up:alts.length>=8?Math.round(up):null,down:alts.length>=8?Math.round(down):null,gpsKm:+(distance/1000).toFixed(2)};
+  }
+  async function stravaImportTraces(zip,profile,button){
+    const candidates=profile.candidates||[],entries=Object.values(zip.files).filter(e=>!e.dir);
+    const lookup=new Map(entries.map(e=>[e.name.toLowerCase(),e]));let done=0,failed=0;
+    for(const c of candidates){if(!c.file)continue;const name=c.file.replace(/\\/g,'/').toLowerCase(),entry=lookup.get(name)||entries.find(e=>e.name.toLowerCase().endsWith('/'+name));if(!entry)continue;
+      try{let buf=await entry.async('arraybuffer');let suffix=name;if(suffix.endsWith('.gz')){if(!window.DecompressionStream)throw Error('gzip indisponible');buf=await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();suffix=suffix.slice(0,-3)}
+        const points=suffix.endsWith('.fit')?stravaFitPoints(buf):suffix.endsWith('.gpx')?stravaXmlPoints(new TextDecoder().decode(buf),'gpx'):suffix.endsWith('.tcx')?stravaXmlPoints(new TextDecoder().decode(buf),'tcx'):[];
+        const info=stravaTraceSummary(points);if(info){c.track=info.track;c.gpsKm=info.gpsKm;if(info.up!=null){c.up=info.up;c.down=info.down}c.reliefSource=info.up!=null?'trace':'csv';done++}
+      }catch(e){failed++;console.warn('Trace Strava ignorée',c.file,e.message)}
+      if((done+failed)%10===0){button.textContent='Analyse GPS : '+(done+failed)+' fichiers…';await new Promise(r=>setTimeout(r,0))}
+    }profile.traceCount=done;profile.traceErrors=failed;
+  }
+  function stravaRouteMatch(track,route){if(!Array.isArray(track)||track.length<15||!Array.isArray(route)||route.length<15)return null;
+    const a=stravaSample(track,32),b=stravaSample(route,32);if(a.length<15||b.length<15)return null;
+    const compare=(pts)=>{let hits=0,sum=0;for(let i=0;i<a.length;i++){const d=stravaHaversine(a[i],pts[i]);sum+=d;if(d<120)hits++}return{coverage:hits/a.length,mean:sum/a.length}};
+    const f=compare(b),r=compare([...b].reverse()),best=f.mean<=r.mean?f:r;
+    return best.coverage>=.80&&best.mean<100?best:null;
+  }
+  function stravaSelectedContext(D){const ref=stravaReferenceForDistance(D);if(!ref)return null;
+    const route=window.displayedRaceRoute?.coordinates;const match=ref.track&&route&&Math.abs((ref.gpsKm||ref.distanceKm)-D)/D<.07?stravaRouteMatch(ref.track,route):null;
+    const hasRelief=Number.isFinite(ref.up)&&Number.isFinite(ref.down)&&ref.up>=0&&ref.down>=0;
+    return {...ref,match,hasRelief};
+  }
+  function stravaVolume(km){return km<20?0:km<40?1:km<60?2:3}
+  function stravaEffectiveRunner(f){
+    if(!stravaEnabled||!stravaProfile?.reliable)return f;
+    // Les mesures récentes remplacent uniquement les déclarations manuelles
+    // de volume et de fréquence. Les autres entrées et formules restent intactes.
+    return{...f,stravaContext:f.stravaMode?stravaSelectedContext(Number(f.targetDistance)||10):null,vol:stravaVolume(stravaProfile.weeklyKm),sessionsPerWeek:Math.max(1,Math.min(14,Math.round(stravaProfile.sessions)||1))};
+  }
+  function stravaAppliedNote(f,D){
+    if(!stravaEnabled||!stravaProfile?.reliable)return'';
+    const v=stravaEffectiveRunner(f);const sc=f.stravaMode?stravaSelectedContext(D):null;
+    const selected=f.stravaMode?stravaReferenceForDistance(D):null;
+    return `<div class="est-sub" style="margin-top:6px">🟠 Strava actif : volume ${escapeHtml(String(stravaProfile.weeklyKm))} km/semaine · ${escapeHtml(String(v.sessionsPerWeek))} séances/semaine (12 dernières semaines). ${f.stravaMode?(selected?.source==='competition'?'Chrono issu d’une compétition.':'Chrono indicatif issu d’un entraînement, pas d’un record.'):'Chrono de référence manuel.'} ${selected?'Référence : '+escapeHtml(selected.refD)+' km, '+fmtTime(selected.time)+' ('+escapeHtml(selected.date)+', '+selected.trainingCount+' séances depuis, '+selected.activeWeeks+'/'+selected.weeks+' semaines actives, coef maintien '+selected.ageCoefficient.toFixed(3)+(selected.corroborated?', confirmé par une autre distance':'')+'). ':''}${sc?.hasRelief?'Référence D+ '+Math.round(sc.up)+' m / D− '+Math.round(sc.down)+' m. ':'Relief de référence indisponible. '}${sc?.match?'Même parcours GPS reconnu (couverture '+Math.round(sc.match.coverage*100)+' %).':'Même parcours non confirmé (trace absente ou différente).'}</div>`;
+  }
+  function stravaRenderInline(){
+    const el=$('stravaInline');if(!el)return;
+    if(!stravaProfile){el.innerHTML='<div class="strava-card"><p>Aucun historique importé. Le moteur RUN3D classique reste inchangé.</p><p>Depuis Strava, télécharge ton archive de données, puis sélectionne le ZIP ici. Aucun transfert de tes activités vers RUN3D.</p></div>';return;}
+    const p=stravaProfile;
+    el.innerHTML=`<div class="strava-card"><strong>${p.count} courses reconnues</strong><p>Dernière sortie : ${escapeHtml(p.latest)} · ${p.recentCount} sorties sur 12 semaines.</p><div class="strava-stats"><div><strong>${p.weeklyKm} km</strong>par semaine</div><div><strong>${p.sessions}</strong>séances / semaine</div></div><p>${p.reliable?(p.reference?(p.reference.source==='competition'?'Compétition de référence':'Entraînement de référence (indicatif)')+' du '+p.reference.date+'.':'Aucune sortie de référence disponible.'):'Historique insuffisant ou trop ancien.'}</p><label class="strava-switch"><input type="checkbox" id="stravaEnable" ${stravaEnabled?'checked':''} ${p.reliable?'':'disabled'}> Utiliser mon historique dans les prédictions</label><div class="strava-actions"><button type="button" class="btn" id="stravaRemove">Supprimer le profil</button></div><p class="strava-note">${p.version>=4?'Traces GPS analysées : '+(p.traceCount||0)+' · échecs : '+(p.traceErrors||0)+'. ':''}Profil résumé enregistré uniquement sur cet appareil. Le fichier ZIP n’est pas conservé.</p></div>`;
+    $('stravaEnable')?.addEventListener('change',e=>{stravaEnabled=e.target.checked;try{localStorage.setItem(STRAVA_ENABLED_KEY,String(stravaEnabled))}catch{}stravaRenderInline()});
+    $('stravaRemove').onclick=()=>{stravaProfile=null;stravaEnabled=false;try{localStorage.removeItem(STRAVA_PROFILE_KEY);localStorage.removeItem(STRAVA_ENABLED_KEY)}catch{}stravaRenderInline();toast('Profil Strava supprimé')};
+  }
+  async function stravaImportSelected(file){
+    const button=$('stravaOpen');if(!file||!button)return;
+    {
+      button.disabled=true;button.textContent='Lecture de l’historique…';
+      try{
+        let text,zip=null;
+        if(/\.csv$/i.test(file.name)){text=await file.text()}
+        else if(/\.zip$/i.test(file.name)){
+          if(!window.JSZip)throw Error('Lecteur ZIP indisponible. Vérifie la connexion Internet puis réessaie, ou sélectionne activities.csv.');
+          zip=await window.JSZip.loadAsync(file);
+          const candidates=Object.values(zip.files).filter(e=>!e.dir&&/(^|\/)activities\.csv$/i.test(e.name));
+          if(!candidates.length)throw Error('activities.csv introuvable dans cette archive Strava.');
+          text=await candidates[0].async('string');
+        }else throw Error('Choisis le ZIP de ton export Strava ou activities.csv.');
+        const profile=stravaProfileFromCsv(text);
+        if(zip){button.textContent="Analyse des parcours de référence…";await stravaImportTraces(zip,profile,button)}
+        stravaProfile=profile;stravaEnabled=profile.reliable;
+        try{localStorage.setItem(STRAVA_PROFILE_KEY,JSON.stringify(profile));localStorage.setItem(STRAVA_ENABLED_KEY,String(stravaEnabled))}catch{toast('Stockage local indisponible : profil actif uniquement pour cette session.')}
+        stravaRenderInline();toast(profile.reliable?'Profil Strava activé':'Historique importé : personnalisation désactivée (données insuffisantes)');
+      }catch(e){console.error(e);toast('Import Strava : '+e.message)}
+      finally{button.disabled=false;button.textContent='🟠 Importer mon historique Strava'};
+    }
+  }
 /* =========================
    ESTIMATION DU TEMPS — moteur hybride RUN3D
    Riegel calibré + profil coureur + terrain + historique
@@ -1554,7 +1759,7 @@ function runnerForm(D,up,down){
     $('dialog').innerHTML=`<h3>Estimer mon chrono</h3>
       <p class="es-sub">${escapeHtml($('raceMapStatsTitle').textContent)} · ${dist} km · D+ ${Math.round(up)} m</p>
       <div class="es-form">
-        <div class="es-block">${seg('esB',[['time','Avec un chrono'],['vma','Sans chrono (VMA)']],r.base||'time')}</div>
+        <div class="es-block">${seg('esB',[['time','Avec un chrono'],['vma','Sans chrono'],['strava','Estimer avec Strava']],(r.stravaMode?'strava':r.base)||'time')}</div>
         <div class="es-block" id="esTimeBlock"><div class="es-lab">Chrono de référence (le plus récent/représentatif)</div>
           <input id="esT" class="es-time" type="text" enterkeyhint="next" autocomplete="off" autocorrect="off" spellcheck="false" value="${escapeHtml(r.time||'')}"><div class="es-hint" id="esTHint"></div>
           ${seg('esD',[['5','5 km'],['10','10 km'],['semi','Semi'],['marathon','Marathon']],r.refD||'10')}<div class="es-lab">Ancienneté de ce chrono</div>${seg('esRefAge',[['m1','< 1 mois'],['m3','1-3 mois'],['m6','3-6 mois'],['old','> 6 mois']],r.refAge||'m3')}<div class="es-block" id="esRegularityBlock"><div class="es-lab">Régularité depuis ce chrono</div>${seg('esRegularity',[['very','Très régulier'],['regular','Régulier'],['irregular','Peu régulier'],['comeback','Reprise']],r.regularity||'regular')}<div class="es-hint">Un entraînement régulier conserve la valeur du chrono ; une reprise réduit son poids.</div></div></div>
@@ -1565,28 +1770,33 @@ function runnerForm(D,up,down){
           <input id="esSame" class="es-time" type="text" enterkeyhint="done" autocomplete="off" autocorrect="off" spellcheck="false" value="${escapeHtml(r.sameCourseTime||'')}"><div class="es-lab">Ancienneté de ce chrono</div>${seg('esSameAge',[['m1','< 1 mois'],['m3','1-3 mois'],['m6','3-6 mois'],['old','> 6 mois']],r.sameCourseAge||'m6')}</div>
         <div class="es-block"><div class="es-lab">Expérience en course</div>
           ${seg('esExp',[[0,'Débutant'],[1,'Régulier'],[2,'Expérimenté'],[3,'Très expérimenté']],r.exp??1)}
-          <div class="es-hint">Ajuste prudemment la tenue d'allure sur les longues distances.</div></div>
-        <div class="es-block"><div class="es-lab">Volume hebdomadaire</div>
+          <div class="es-hint">Ajuste l'expérience même à distance identique, avec un effet renforcé sur les longues distances.</div></div>
+        <div class="es-block" id="esVolBlock"><div class="es-lab">Volume hebdomadaire</div>
           ${seg('esVol',[[0,'< 20 km'],[1,'20-40'],[2,'40-60'],[3,'> 60']],r.vol??1)}</div>
-        <div class="es-block"><div class="es-lab">Nombre d’entraînements par semaine</div><input id="esSessions" class="es-time" type="number" min="1" max="14" step="1" value="${escapeHtml(r.sessionsPerWeek??3)}"></div><div class="es-block" id="esVmaBlock"><div class="es-lab">Ta VMA (km/h)</div><input id="esV" class="es-time" type="number" step="0.1" min="8" max="26" value="${escapeHtml(r.vma||'')}" placeholder="16"></div>
+        <div class="es-block" id="esSessionsBlock"><div class="es-lab">Nombre d’entraînements par semaine</div><input id="esSessions" class="es-time" type="number" min="1" max="14" step="1" value="${escapeHtml(r.sessionsPerWeek??3)}"></div><div class="es-block" id="esVmaBlock"><div class="es-lab">Ta VMA (km/h)</div><input id="esV" class="es-time" type="number" step="0.1" min="8" max="26" value="${escapeHtml(r.vma||'')}" placeholder="16"></div>
         <div class="es-block" id="esSurfBlock"><div class="es-lab">Surface</div>${seg('esS',[['route','Route'],['mixte','Mixte'],['chemins','Chemins']],r.surf||'route')}</div>
+          <div class="es-block" id="stravaBlock" style="display:none"><div class="es-lab">Historique Strava</div><button type="button" class="strava-btn" id="stravaOpen">🟠 Choisir mon archive Strava (ZIP ou CSV)</button><input type="file" id="stravaFile" accept=".zip,.csv" style="display:none"><div id="stravaInline"></div></div>
       </div>
       <div class="row"><button class="btn" id="dlgNo">Annuler</button><button class="btn solid" id="dlgYes">Estimer</button></div>`;
     // Correct the literal option typo safely in generated markup.
     $('dialog').innerHTML=$('dialog').innerHTML.replace("mixte,'Mixte'","mixte,'Mixte'");
     $('modal').classList.add('show');
     setupTimeInput($('esT'),{mobileExample:'3608',desktopExample:'36:08'});setupTimeInput($('esSame'),{mobileExample:'3705',desktopExample:'37:05'});const timeHint=$('esTHint');if(timeHint)timeHint.textContent=IS_SMARTPHONE()?'Saisie rapide sans deux-points : 3608 = 36:08 · 10230 = 1:02:30':'Saisie classique : 36:08 ou 1:02:30';
-    const refresh=()=>{const vm=val('esB')==='vma';$('esTimeBlock').style.display=vm?'none':'block';$('esParBlock').style.display=vm?'none':'block';$('esSameBlock').style.display=vm?'none':'block';$('esVmaBlock').style.display=vm?'block':'none';$('esU').style.display=!vm&&val('esM')==='other'?'block':'none';$('esSurfBlock').style.display=vm||val('esM')==='same'?'none':'block';$('esRegularityBlock').style.display=!vm&&val('esRefAge')!=='m1'?'block':'none'};
+    const refresh=()=>{const mode=val('esB'),vm=mode==='vma',st=mode==='strava';$('stravaBlock').style.display=st?'block':'none';$('esVolBlock').style.display=st?'none':'block';$('esSessionsBlock').style.display=st?'none':'block';$('esTimeBlock').style.display=vm||st?'none':'block';$('esParBlock').style.display=vm||st?'none':'block';$('esSameBlock').style.display=vm||st?'none':'block';$('esVmaBlock').style.display=vm?'block':'none';$('esU').style.display=!vm&&val('esM')==='other'?'block':'none';$('esSurfBlock').style.display=vm||st||val('esM')==='same'?'none':'block';$('esRegularityBlock').style.display=!vm&&!st&&val('esRefAge')!=='m1'?'block':'none'};
     refresh();
+    stravaRenderInline();
+    $('stravaOpen').onclick=()=>$('stravaFile').click();
+    $('stravaFile').onchange=e=>stravaImportSelected(e.target.files?.[0]);
     $('dialog').onclick=e=>{const b=e.target.closest('.es-seg button');if(!b)return;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));refresh()};
     const close=v=>{$('dialog').onclick=null;$('modal').classList.remove('show');resolve(v)};
     $('dlgNo').onclick=()=>close(null);
     $('dlgYes').onclick=()=>{
       const t=$('esT').value.trim(),same=$('esSame').value.trim();
-      if(val('esB')==='vma'){const v=+$('esV').value;if(!(v>=8&&v<=26)){toast('Entre une VMA entre 8 et 26 km/h.');return}}
+      if(val('esB')==='strava'){if(!stravaProfile?.reliable||!stravaReferenceForDistance(D)){toast('Strava : aucune sortie récente de référence identifiée.');return}}
+      else if(val('esB')==='vma'){const v=+$('esV').value;if(!(v>=8&&v<=26)){toast('Entre une VMA entre 8 et 26 km/h.');return}}
       else if(!t||!parseTime(t)){toast('Entre un chrono de référence valide.');$('esT').focus();return}
       if(same&&!parseTime(same)){toast('Le chrono sur ce parcours est invalide.');return}
-      const sessions=Math.round(+$('esSessions').value);if(!(sessions>=1&&sessions<=14)){toast('Vérifie le nombre de séances.');return}close({base:val('esB'),vma:+$('esV').value||0,time:t,refD:val('esD'),refMode:val('esM'),refUp:Math.max(0,+$('esU').value||0),vol:+val('esVol'),surf:val('esS'),exp:+val('esExp'),sameCourseTime:val('esB')==='vma'?'':same,refAge:val('esRefAge'),sameCourseAge:val('esSameAge'),regularity:val('esRegularity'),sessionsPerWeek:sessions});
+      const sessions=val('esB')==='strava'?Math.max(1,Math.min(14,Math.round(stravaProfile?.sessions||1))):Math.round(+$('esSessions').value);if(!(sessions>=1&&sessions<=14)){toast('Vérifie le nombre de séances.');return}close({base:val('esB')==='strava'?'time':val('esB'),stravaMode:val('esB')==='strava',targetDistance:D,vma:+$('esV').value||0,time:val('esB')==='strava'?fmtTime(Math.round(stravaReferenceForDistance(D).time*stravaReferenceForDistance(D).ageCoefficient)):t,refD:val('esB')==='strava'?stravaReferenceForDistance(D).refD:val('esD'),refMode:val('esB')==='strava'?'flat':val('esM'),refUp:Math.max(0,+$('esU').value||0),vol:val('esB')==='strava'?stravaVolume(stravaProfile?.weeklyKm||0):+val('esVol'),surf:val('esS'),exp:+val('esExp'),sameCourseTime:val('esB')==='vma'||val('esB')==='strava'?'':same,refAge:val('esB')==='strava'?'m1':val('esRefAge'),sameCourseAge:val('esSameAge'),regularity:val('esRegularity'),sessionsPerWeek:sessions});
     };
   });
 }
@@ -1634,7 +1844,7 @@ async function estimatePace(){
 function estimateTimeModel(D,up,down,f){
   const expIndex=clamp(+f.exp||0,0,3),volIndex=clamp(+f.vol||0,0,3);
   const expLevel=[1.06,1,.98,.96][expIndex],ex=[1.10,1.07,1.06,1.05][volIndex];
-  const terrain=Math.max(0,up)*.30+Math.max(0,down)*.04;
+  const terrain=Math.max(0,up)*.30-Math.max(0,down)*.04;
   const details=[];
   let T,basis,baseT,baseLabel;
   const apply=(label,next,note='')=>{const before=T;T=next;details.push({label,before,after:T,delta:T-before,note})};
@@ -1644,9 +1854,10 @@ function estimateTimeModel(D,up,down,f){
     T=D/(+f.vma*pc)*3600;baseT=T;baseLabel=`Base VMA ${Number(f.vma).toFixed(1)} km/h · ${Math.round(pc*100)} %`;basis='VMA';
   }else{
     const d0=REF_D[f.refD],t0=parseTime(f.time),same=f.refMode==='same';
-    const refTerrain=same?Math.max(0,up*.30-down*.04):(f.refMode==='other'?Math.max(0,+f.refUp*.30):0);
+    const sc=f.stravaMode?f.stravaContext:null;const refTerrain=sc?.hasRelief?(sc.up*.30-sc.down*.04):same?(Math.max(0,up)*.30-Math.max(0,down)*.04):(f.refMode==='other'?Math.max(0,+f.refUp*.30):0);
     const flat=Math.max(t0-refTerrain,t0*.88);
-    T=flat*Math.pow(D/d0,ex);baseT=T;baseLabel=`Chrono ${fmtTime(t0)} sur ${d0===21.0975?'semi':d0===42.195?'marathon':d0+' km'} converti sur ${D.toFixed(2)} km`;
+    T=(sc?.hasRelief?t0:flat)*Math.pow(D/d0,ex);baseT=T;baseLabel=`Chrono ${fmtTime(t0)} sur ${d0===21.0975?'semi':d0===42.195?'marathon':d0+' km'} converti sur ${D.toFixed(2)} km`;
+    if(sc?.hasRelief)apply('Relief de la référence Strava',flat*Math.pow(D/d0,ex),`D+ ${Math.round(sc.up)} m · D− ${Math.round(sc.down)} m · terrain ${signedDuration(refTerrain)}`);
     const continuity=continuityFactor(f.refAge,f.regularity);
     apply('Ancienneté et régularité',T*continuity,`coefficient ${continuity.toFixed(3)}`);basis='chrono principal';
   }
@@ -1657,7 +1868,7 @@ function estimateTimeModel(D,up,down,f){
 
   let experienceFactor;
   if(f.base==='vma')experienceFactor=expLevel;
-  else{const d0=REF_D[f.refD],gap=Math.min(1,Math.abs(Math.log(D/d0))/Math.log(4.2195)),extension=D>d0?gap:gap*.30;experienceFactor=Math.pow(expLevel,extension)}
+  else{const d0=REF_D[f.refD],gap=Math.min(1,Math.abs(Math.log(D/d0))/Math.log(4.2195)),extension=D>d0?gap:gap*.30;experienceFactor=Math.pow(expLevel,0.35+0.65*extension)}
   apply('Expérience en course',T*experienceFactor,['Débutant','Régulier','Expérimenté','Très expérimenté'][expIndex]);
 
   const sessions=clamp(+f.sessionsPerWeek||3,1,14);
@@ -1673,14 +1884,14 @@ function estimateTimeModel(D,up,down,f){
     const prior=parseTime(f.sameCourseTime),ageBase={m1:.40,m3:.30,m6:.20,old:.10}[f.sameCourseAge]||.20,regBoost={very:1.45,regular:1.20,irregular:.70,comeback:.35}[f.regularity]||1,historyWeight=clamp(ageBase*regBoost,.04,.48),ratio=clamp(T/prior,.65,1.35);
     apply('Ancien chrono sur ce parcours',prior*Math.pow(ratio,1-historyWeight),`${fmtTime(prior)} · poids ${Math.round(historyWeight*100)} %`);basis+=' + ancien parcours '+Math.round(historyWeight*100)+' %';
   }
-  return{T,basis,details,baseT,baseLabel};
+  return{T,basis,details,baseT,baseLabel,stravaMode:!!f.stravaMode};
 }
 function signedDuration(delta){
   const n=Math.round(delta),sign=n>0?'+':n<0?'−':'±';
   return sign+(n===0?'0 s':fmtTime(Math.abs(n)));
 }
 function chronoDetailsHtml(model){
-  const rows=model.details.filter(x=>Math.abs(x.delta)>=.5).map(x=>`<div class="chrono-detail-row ${x.delta>0?'penalty':x.delta<0?'bonus':'neutral'}"><div><strong>${escapeHtml(x.label)}</strong><small>${escapeHtml(x.note||'')}</small></div><span>${signedDuration(x.delta)}</span><em>${fmtTime(x.after)}</em></div>`).join('');
+  const rows=model.details.filter(x=>model.stravaMode||Math.abs(x.delta)>=.5).map(x=>`<div class="chrono-detail-row ${x.delta>0?'penalty':x.delta<0?'bonus':'neutral'}"><div><strong>${escapeHtml(x.label)}</strong><small>${escapeHtml(x.note||'')}</small></div><span>${signedDuration(x.delta)}</span><em>${fmtTime(x.after)}</em></div>`).join('');
   return `<button type="button" class="chrono-detail-btn" id="chronoDetailBtn">Détail chrono</button><div class="chrono-details" id="chronoDetails"><div class="chrono-detail-base"><span>Base de référence</span><strong>${fmtTime(model.baseT)}</strong><small>${escapeHtml(model.baseLabel)}</small></div>${rows}<div class="chrono-detail-final"><span>Chrono prédit</span><strong>${fmtTime(model.T)}</strong></div></div>`;
 }
 
@@ -1693,7 +1904,7 @@ function officialDistanceForRace(r,D){
 function targetElevation(D,target,up,down){const ratio=D>0?target/D:1;return{up:up*Math.min(1.15,ratio),down:down*Math.min(1.15,ratio)}}
 function exactDistanceEstimateHtml(D,up,down,f){
   const target=officialDistanceForRace(window.displayedRaceRoute,D);if(!(target>0)||Math.abs(target-D)<.015)return'';
-  const e=targetElevation(D,target,up,down),exact=estimateTimeModel(target,e.up,e.down,f).T;
+  const e=targetElevation(D,target,up,down),exact=estimateTimeModel(target,e.up,e.down,stravaEffectiveRunner(f)).T;
   const label=Math.abs(target-21.0975)<.05?'Semi':Math.abs(target-42.195)<.05?'Marathon':(Number.isInteger(target)?target:target.toFixed(2))+' km';
   return `<div class="est-exact"><span>${label} exact · ${target<=D?'passage estimé':'projection estimée'}</span><strong>${fmtTime(exact)}</strong><small>${fmtTime(exact/target)} /km</small></div>`;
 }
@@ -1702,7 +1913,8 @@ async function estimateTime(){
   if(!(D>0)){toast('Attendez le chargement du parcours.');return}
   const f=await runnerForm(D,up,down);if(!f)return;
   try{localStorage.setItem('run3d_runner',JSON.stringify(f))}catch{}
-  const model=estimateTimeModel(D,up,down,f),{T,basis}=model;
+  const model=estimateTimeModel(D,up,down,stravaEffectiveRunner(f)),{T,basis}=model;
+  if(f.stravaMode){const sc=stravaSelectedContext(D);model.details.unshift({label:'Comparaison GPS des parcours',before:model.baseT,after:model.baseT,delta:0,note:sc?.match?'Parcours identique confirmé ('+Math.round(sc.match.coverage*100)+' % de points proches)':'Correspondance GPS non confirmée'});}
 // Intervalle resserré pour les performances bien documentées
 let uncertainty = .012;
 
@@ -1726,7 +1938,7 @@ uncertainty = Math.max(.008, Math.min(.06, uncertainty));
 const low = T * (1 - uncertainty);
 const high = T * (1 + uncertainty);
   const exactHtml=exactDistanceEstimateHtml(D,up,down,f);
-  $('estOut').innerHTML=`<div class="est-main">${fmtTime(T)}</div><div class="est-sub">Course complète ${D.toFixed(2)} km · ${fmtTime(T/D)} /km · de ${fmtTime(low)} à ${fmtTime(high)}</div>${exactHtml}${chronoDetailsHtml(model)}<div class="est-sub">${basis} · D+ ${Math.round(up)} m · marge ${Math.round(uncertainty*100)}–${Math.round(uncertainty*125)} %</div>${splitsHtml(T)}`;
+  $('estOut').innerHTML=`<div class="est-main">${fmtTime(T)}</div><div class="est-sub">Course complète ${D.toFixed(2)} km · ${fmtTime(T/D)} /km · de ${fmtTime(low)} à ${fmtTime(high)}</div>${exactHtml}${chronoDetailsHtml(model)}${stravaAppliedNote(f,D)}<div class="est-sub">${basis} · D+ ${Math.round(up)} m · marge ${Math.round(uncertainty*100)}–${Math.round(uncertainty*125)} %</div>${splitsHtml(T)}`;
   const detailBtn=$('chronoDetailBtn'),detailBox=$('chronoDetails');
   if(detailBtn&&detailBox)detailBtn.onclick=()=>{const open=detailBox.classList.toggle('show');detailBtn.textContent=open?'Masquer le détail':'Détail chrono'};
 }
