@@ -3,6 +3,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>RUN3D</title>
+<meta name="theme-color" content="#7a4dff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="RUN3D">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -73,7 +78,7 @@ body.routing #routePanel{transform:translate(-50%,0);opacity:1;pointer-events:au
 .note{font-size:12px;color:var(--muted);margin:0 0 14px;line-height:1.45}
 .rp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
 .race{display:flex;gap:14px;padding:16px;border-radius:20px;background:var(--solid);border:1px solid var(--line);cursor:pointer}.race.past{opacity:.55}.race:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
-.race-date{width:58px;align-self:flex-start;flex:none;border-radius:14px;overflow:hidden;background:var(--soft);display:flex;flex-direction:column;align-items:stretch;text-align:center;line-height:1.1;padding-bottom:6px}.race-date .rd-m{display:block;padding:4px 0;background:var(--accent);color:#fff;font-size:10px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}.race-date b{font-size:24px;font-weight:800;line-height:1;margin:7px 0 3px}.race-date span.yr{font-size:11px;font-weight:600;color:var(--muted)}
+.race-date{width:58px;align-self:flex-start;flex:none;border-radius:14px;overflow:hidden;background:var(--soft);display:flex;flex-direction:column;align-items:stretch;text-align:center;line-height:1.1;padding-bottom:6px}.race-date .rd-m{display:block;padding:4px 0;background:var(--accent);color:#fff;font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}.race-date b{font-size:24px;font-weight:800;line-height:1;margin:7px 0 3px}.race-date span.yr{font-size:11px;font-weight:600;color:var(--muted)}
 .race-main{min-width:0;flex:1}.race-name{font-weight:800;font-size:16px}.race-city{font-size:13px;color:var(--muted);margin-top:2px}.race-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .tag{font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:var(--soft)}.tag.dist{background:var(--accent);color:#fff}.tag.warn{background:rgba(229,72,77,.12);color:var(--danger)}
 .d-hero{padding:6px 0 18px}.d-hero h1{margin:10px 0 4px;font-size:28px;line-height:1.15}.d-hero p{margin:0;color:var(--muted)}
@@ -137,7 +142,7 @@ body.routing #routePanel{transform:translate(-50%,0);opacity:1;pointer-events:au
   gap:16px;
 }
 .race-map-stats-kicker{
-  font-size:10px;
+  font-size:11px;
   font-weight:800;
   letter-spacing:.12em;
   opacity:.62;
@@ -187,7 +192,7 @@ body.routing #routePanel{transform:translate(-50%,0);opacity:1;pointer-events:au
 .race-map-stat-grid span{
   display:block;
   margin-top:2px;
-  font-size:10px;
+  font-size:11px;
   opacity:.6;
   white-space:nowrap;
 }
@@ -226,7 +231,7 @@ body.race-route-active #searchBar{
 #raceProfile{margin-top:12px}
 .est-splits{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:5px;margin-top:8px}
 .est-chip{padding:5px 4px 4px;border-radius:8px;background:rgba(255,255,255,.075);border-bottom:3px solid transparent;text-align:center}
-.est-chip small{display:block;font-size:9px;opacity:.6}.est-chip b{font-size:13px}
+.est-chip small{display:block;font-size:10px;opacity:.6}.est-chip b{font-size:13px}
 .prof-dot{width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid #7a4dff}
 .race-map-stats{width:min(600px,calc(100vw - 28px));padding:10px 12px 11px;border-radius:16px}
 .race-map-stats-kicker{display:none}
@@ -243,10 +248,10 @@ body.race-route-active #searchBar{
 .race-map-stat-grid{grid-template-columns:repeat(5,1fr)!important;gap:5px;margin-top:8px}
 .race-map-stat-grid>div{padding:5px 4px;border-radius:9px}
 .race-map-stat-grid strong{font-size:13px!important}
-.race-map-stat-grid span{font-size:9px;margin-top:0}
+.race-map-stat-grid span{font-size:10px;margin-top:0}
 #raceProfile{margin-top:8px}
 #raceProfile svg{height:40px!important}
-#profReadout{font-size:10px;margin-top:2px}
+#profReadout{font-size:11px;margin-top:2px}
 #raceEstimate{margin-top:0}
 #estOut:not(:empty){margin-top:8px;flex-basis:100%}
 .est-main{font-size:16px;display:inline-block;margin-right:8px}
@@ -256,7 +261,7 @@ body.race-route-active #searchBar{
 .km-pin{min-width:16px;height:16px;padding:0 4px;box-sizing:border-box;border-radius:8px;background:#fff;color:#0f1c26;font:800 9px/13px Manrope,system-ui,sans-serif;text-align:center;border:1.5px solid var(--accent);box-shadow:0 1px 3px rgba(0,0,0,.3);pointer-events:none}
 .km-pin.off{display:none}
 .km-axis{position:relative;height:11px;margin:1px 0 2px}
-.km-axis span{position:absolute;top:0;transform:translateX(-50%);font-size:9px;font-weight:700;opacity:.55;line-height:11px}
+.km-axis span{position:absolute;top:0;transform:translateX(-50%);font-size:10px;font-weight:700;opacity:.55;line-height:11px}
 .run-pin{width:20px;height:25px;filter:drop-shadow(0 1px 2px rgba(15,28,38,.4))}
 .run-pin svg{display:block}
 .run-pin.start .pin-body,.run-pin.loop .pin-body{fill:var(--accent)}
@@ -275,7 +280,7 @@ body.race-route-active #searchBar{
 .est-row{display:grid;grid-template-columns:46px 1fr 1fr;gap:6px;align-items:center;padding:4px 0 4px 8px;border-left:3px solid transparent;border-bottom:1px solid rgba(255,255,255,.08);break-inside:avoid;font-size:12px}
 .est-row span:first-child{opacity:.6}.est-row span{text-align:right}.est-row span:first-child{text-align:left}
 .est-row b{font-size:13px;font-weight:800}
-.est-row.hd{border-left-color:transparent;font-size:10px;opacity:.55;padding-top:0}
+.est-row.hd{border-left-color:transparent;font-size:11px;opacity:.55;padding-top:0}
 .est-row.end{border-left-color:#7a4dff;border-bottom:0}
 .est-row.end span:first-child{opacity:1;font-weight:800}
 body.race-route-active #toast{top:auto;bottom:calc(16px + env(safe-area-inset-bottom,0px))}
@@ -319,7 +324,7 @@ body.race-route-active #toast:not(.show){transform:translate(-50%,140px)}
     text-overflow:ellipsis!important;
   }
   #raceMapStats .race-map-stats-title{font-size:14px!important}
-  #raceMapStats .race-map-stats-sub{font-size:10px!important;margin-top:1px!important}
+  #raceMapStats .race-map-stats-sub{font-size:11px!important;margin-top:1px!important}
   #raceMapStats .rm-acts{
     display:flex!important;
     width:100%!important;
@@ -333,15 +338,15 @@ body.race-route-active #toast:not(.show){transform:translate(-50%,140px)}
     min-width:0!important;
     width:auto!important;
     padding:7px 5px!important;
-    font-size:10px!important;
+    font-size:11px!important;
     white-space:nowrap!important;
   }
   #raceMapStats .race-map-stats-close,
   #raceMapStats .rm-tog{
-    flex:0 0 30px!important;
-    width:30px!important;
-    min-width:30px!important;
-    height:30px!important;
+    flex:0 0 40px!important;
+    width:40px!important;
+    min-width:40px!important;
+    height:40px!important;
   }
   #raceMapStats .race-map-stat-grid{
     display:grid!important;
@@ -379,7 +384,7 @@ body.race-route-active #toast:not(.show){transform:translate(-50%,140px)}
   #raceMapStats .race-map-stat-grid span{
     display:block!important;
     width:100%!important;
-    font-size:8px!important;
+    font-size:10px!important;
     line-height:1.1!important;
     white-space:normal!important;
   }
@@ -397,9 +402,9 @@ body.race-route-active #toast:not(.show){transform:translate(-50%,140px)}
 .chrono-details{display:none;margin:5px 0 9px;border:1px solid rgba(255,255,255,.12);border-radius:12px;overflow:hidden;background:rgba(0,0,0,.12)}
 .chrono-details.show{display:block}
 .chrono-detail-base,.chrono-detail-final{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:9px 10px;background:rgba(122,77,255,.14)}
-.chrono-detail-base span,.chrono-detail-final span{font-size:11px;font-weight:800}.chrono-detail-base strong,.chrono-detail-final strong{font-size:15px}.chrono-detail-base small{grid-column:1/-1;font-size:9px;opacity:.7}
+.chrono-detail-base span,.chrono-detail-final span{font-size:11px;font-weight:800}.chrono-detail-base strong,.chrono-detail-final strong{font-size:15px}.chrono-detail-base small{grid-column:1/-1;font-size:10px;opacity:.7}
 .chrono-detail-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:7px;padding:8px 10px;border-top:1px solid rgba(255,255,255,.08)}
-.chrono-detail-row div{min-width:0}.chrono-detail-row strong{display:block;font-size:10px}.chrono-detail-row small{display:block;font-size:8px;opacity:.65;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chrono-detail-row span{font-size:11px;font-weight:850}.chrono-detail-row em{font-style:normal;font-size:10px;opacity:.72}.chrono-detail-row.bonus span{color:#7ee2ad}.chrono-detail-row.penalty span{color:#ff9d8f}.chrono-detail-final{border-top:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06)}
+.chrono-detail-row div{min-width:0}.chrono-detail-row strong{display:block;font-size:11px}.chrono-detail-row small{display:block;font-size:10px;opacity:.65;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chrono-detail-row span{font-size:11px;font-weight:850}.chrono-detail-row em{font-style:normal;font-size:11px;opacity:.72}.chrono-detail-row.bonus span{color:#7ee2ad}.chrono-detail-row.penalty span{color:#ff9d8f}.chrono-detail-final{border-top:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06)}
 @media(max-width:390px){.chrono-detail-row{grid-template-columns:minmax(0,1fr) auto}.chrono-detail-row em{display:none}}
 
 .auth-form{display:flex;flex-direction:column;gap:10px;margin-top:10px}
@@ -560,12 +565,12 @@ body.race-route-active #toast:not(.show){transform:translate(-50%,140px)}
 }
 .gen-result-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .gen-result-title{font-size:14px;font-weight:850}
-.gen-result-dir{font-size:10px;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:.07em}
+.gen-result-dir{font-size:11px;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:.07em}
 .gen-result-stats{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
 .gen-result-stat{padding:9px 10px;border-radius:11px;background:var(--solid);border:1px solid var(--line)}
-.gen-result-stat span{display:block;font-size:10px;color:var(--muted);font-weight:700;margin-bottom:2px}
+.gen-result-stat span{display:block;font-size:11px;color:var(--muted);font-weight:700;margin-bottom:2px}
 .gen-result-stat strong{font-size:15px;font-weight:850}
-.gen-result-note{margin-top:9px;font-size:10px;color:var(--muted);line-height:1.35}
+.gen-result-note{margin-top:9px;font-size:11px;color:var(--muted);line-height:1.35}
 .gen-results-foot{display:flex;align-items:center;gap:8px;margin-bottom:2px}
 .gen-results-foot .btn{flex:1}
 .gen-pin{display:flex;flex-direction:column;gap:6px;margin:-4px 0 14px}
@@ -573,7 +578,7 @@ body.race-route-active #toast:not(.show){transform:translate(-50%,140px)}
 .gen-pin small{font-size:12px;font-weight:700;color:var(--muted)}
 .gen-pin-dot{width:22px;height:22px;border-radius:50%;background:var(--accent);border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.4);cursor:grab}
 #genPinBanner{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:75;width:min(420px,calc(100vw - 20px));display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--solid);padding:12px 14px;border-radius:20px;box-shadow:var(--shadow);font-size:14px;font-weight:750}
-.gen-result-hint{margin-top:6px;font-size:10px;font-weight:800;color:var(--accent);letter-spacing:.04em}
+.gen-result-hint{margin-top:6px;font-size:11px;font-weight:800;color:var(--accent);letter-spacing:.04em}
 #genPreviewBar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:75;width:min(420px,calc(100vw - 20px));background:var(--solid);border-radius:22px;padding:12px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
 #genPreviewBar .gp-top{display:flex;align-items:center;gap:8px}
 #genPreviewBar .gp-nav{width:38px;height:38px;border-radius:12px;background:var(--soft);font-size:18px;font-weight:800;flex:none}
@@ -609,6 +614,10 @@ body.race-route-active #toast:not(.show){transform:translate(-50%,140px)}
 /* Module Strava optionnel */
 .strava-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:12px;border:1px solid rgba(252,76,2,.35);border-radius:13px;background:rgba(252,76,2,.11);font-size:13px;font-weight:800;color:var(--ink)}
 .strava-btn:disabled{opacity:.5}.strava-card{margin:10px 0;padding:12px;border-radius:14px;background:var(--soft);border:1px solid var(--line)}.strava-card p{margin:6px 0;font-size:12px;color:var(--muted);line-height:1.5}.strava-card .btn{margin-top:7px}.strava-status{font-size:12px;line-height:1.5;color:var(--muted);overflow-wrap:anywhere}.strava-switch{display:flex;gap:9px;align-items:center;font-size:12px;font-weight:750;margin:10px 0}.strava-switch input{width:auto!important;margin:0!important;accent-color:var(--accent)}.strava-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0}.strava-stats div{background:var(--solid);border-radius:9px;padding:9px;font-size:11px}.strava-stats strong{display:block;font-size:15px}.strava-actions{display:flex;gap:7px;flex-wrap:wrap}.strava-actions button{flex:1;font-size:12px}.strava-note{font-size:11px;color:var(--muted)}
+
+/* Zones tactiles >= 42 px sans changer le visuel */
+.mode,.pbtn,.icon-btn,.h-del,.race-del,#qClear,.gp-nav,.race-map-stats-close,.rm-tog{position:relative}
+.mode::after,.pbtn::after,.icon-btn::after,.h-del::after,.race-del::after,#qClear::after,.gp-nav::after,.race-map-stats-close::after,.rm-tog::after{content:"";position:absolute;inset:-6px}
 </style>
 </head>
 <body>
@@ -845,7 +854,7 @@ function getLocation(){
     const el=document.createElement('div');el.className='user-location';
     userMarker=new maplibregl.Marker({element:el}).setLngLat(p).addTo(map);
     map.flyTo({center:p,zoom:15,speed:1.2});
-  },()=>toast("Impossible d'obtenir votre position."),{enableHighAccuracy:true,timeout:10000,maximumAge:0});
+  },err=>toast(err&&err.code===1?"Localisation refusée. Autorise-la dans les réglages de l'iPhone.":"Impossible d'obtenir votre position."),{enableHighAccuracy:true,timeout:10000,maximumAge:0});
 }
 
 /* =========================
