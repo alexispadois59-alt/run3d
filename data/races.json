@@ -356,5 +356,26 @@
         "url": "https://blog.therunningcollective.fr/?p=26379"
       }
     ]
-  }
+  },
+{
+  "id": 15,
+  "name": "Corrida de Noël de Saint-Saturnin",
+  "event": "Corrida de Noël de Saint-Saturnin",
+  "type": "10km",
+  "city": "Saint-Saturnin",
+  "lat": 48.057,
+  "lon": 0.153,
+  "date": "2026-12-12",
+  "dateNote": "Samedi 12 décembre 2026",
+  "start": "15 h",
+  "startLocation": "Saint-Saturnin",
+  "finishLocation": "Saint-Saturnin",
+  "distance": 10,
+  "course": "Saint-Saturnin",
+  "surface": "À confirmer",
+  "terrain": "Parcours de la Corrida de Noël 2026",
+  "gpxUrl": "data/gpx/10JM_SAINT_SATURNIN_CORRIDA_DE_NOEL_2026.gpx",
+  "gpxYear": 2026,
+  "sources": []
+}
 ]
