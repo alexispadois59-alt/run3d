@@ -71,7 +71,7 @@ body.routing #routePanel{transform:translate(-50%,0);opacity:1;pointer-events:au
 #racesPage.show{transform:none;visibility:visible;transition:transform .35s,visibility 0s}
 .rp-head{display:flex;align-items:center;gap:12px;padding:16px 20px 12px;max-width:960px;width:100%;margin:auto}
 .rp-title{font-size:22px;font-weight:800}.rp-body{flex:1;overflow:auto;padding-bottom:32px}.rp-wrap{max-width:960px;margin:auto;padding:4px 20px}
-.rp-tabs{display:flex;gap:8px;max-width:960px;width:100%;margin:0 auto;padding:0 20px 8px;box-sizing:border-box}.rp-tab{flex:1;padding:11px 0;border-radius:14px;background:var(--soft);color:var(--ink);font-weight:700;font-size:14px}.rp-tab.active{background:var(--accent);color:#fff}
+.rp-tabs{display:flex;gap:8px;max-width:960px;width:100%;margin:0 auto;padding:0 20px 8px;box-sizing:border-box}.rp-head .rp-tabs{flex:1;min-width:0;margin:0;padding:0}.rp-tab{flex:1;padding:11px 0;border-radius:14px;background:var(--soft);color:var(--ink);font-weight:700;font-size:14px}.rp-tab.active{background:var(--accent);color:#fff}
 .rp-search{display:flex;align-items:center;gap:10px;height:46px;padding:0 14px;border-radius:15px;background:var(--solid);border:1px solid var(--line);color:var(--muted)}
 .rp-search input{flex:1;border:0;background:none;font:inherit;font-size:16px;font-weight:600;color:var(--ink)}
 .chips{display:flex;gap:8px;overflow:auto;padding:14px 0}.chip{padding:9px 16px;border-radius:999px;background:var(--solid);border:1px solid var(--line);font-size:14px;font-weight:700;white-space:nowrap}.chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -683,9 +683,8 @@ body.race-route-active #toast:not(.show){transform:translate(-50%,140px)}
 <section id="racesPage">
   <div class="rp-head">
     <button class="icon-btn" onclick="racesBack()"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
-    <div class="rp-title" id="rpTitle">Courses</div>
+    <div class="rp-tabs" id="rpTabs"><button class="rp-tab active" data-t="cal">Calendrier courses</button><button class="rp-tab" data-t="mine">Mes parcours</button></div>
   </div>
-  <div class="rp-tabs" id="rpTabs"><button class="rp-tab active" data-t="cal">Calendrier</button><button class="rp-tab" data-t="mine">Mes courses</button></div>
   <div class="rp-body" id="rpBody"></div>
 </section>
 
@@ -1050,12 +1049,7 @@ function renderMyRaces(){
   const saved=getSavedRoutes().map(r=>({t:'s',r})),custom=getCustomRaces().map(r=>({t:'c',r}));
   const items=saved.concat(custom).sort((x,y)=>(+y.r.id||0)-(+x.r.id||0));
   $('rpBody').innerHTML=`<div class="rp-wrap">
-    <div class="rp-tools"><button class="cta" id="rpNew">+ Créer ma course</button><button class="cta alt" id="rpGpx">Importer un GPX</button><button class="cta alt" id="rpSave">Sauvegarder</button><button class="cta alt" id="rpRest">Restaurer</button></div>
-    <input type="file" id="gpxFile" accept=".gpx,.xml,application/gpx+xml" hidden><input type="file" id="jsonFile" accept=".json,application/json" hidden>
     <div class="my-list" id="myList"></div></div>`;
-  $('rpNew').onclick=startCustomRace;
-  $('rpGpx').onclick=()=>$('gpxFile').click();$('gpxFile').onchange=e=>{importGpxRace(e.target.files[0]);e.target.value=''};
-  $('rpSave').onclick=exportCustomRaces;$('rpRest').onclick=()=>$('jsonFile').click();$('jsonFile').onchange=e=>{importCustomRaces(e.target.files[0]);e.target.value=''};
   const list=$('myList');
   if(!items.length){list.innerHTML=`<div class="empty" style="grid-column:1/-1"><div style="font-size:34px">${ICON_RUN}</div><strong>Aucune course créée</strong>Créez votre premier parcours avec le bouton +.</div>`;return}
   list.onclick=e=>{const x=e.target.closest('.race-del');if(x){e.stopPropagation();deleteCustomRace(+x.dataset.id);return}const c=e.target.closest('.race');if(c)showRaceRoute(getCustomRaces().find(r=>r.id===+c.dataset.id))};
@@ -1412,7 +1406,7 @@ function racesBack(){closeRaces()}
 function setRaceTab(t){racesTab=t;showRaceList()}
 $('rpTabs').onclick=e=>{const b=e.target.closest('.rp-tab');if(b)setRaceTab(b.dataset.t)};
 function showRaceList(){
-  raceView='list';$('rpTitle').textContent='Courses';
+  raceView='list';
   $('rpTabs').querySelectorAll('.rp-tab').forEach(b=>b.classList.toggle('active',b.dataset.t===racesTab));
   racesTab==='mine'?renderMyRaces():renderCalendar();
 }
@@ -1420,10 +1414,8 @@ function renderCalendar(){
   $('rpBody').innerHTML=`<div class="rp-wrap">
     <div class="rp-search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="rpSearch" placeholder="Rechercher une course" value="${escapeHtml(raceQuery)}"></div>
     <div class="chips" id="rpChips">${Object.keys(TYPE_LABEL).map(k=>`<button class="chip${k===raceFilter?' active':''}" data-f="${k}">${TYPE_LABEL[k]}</button>`).join('')}</div>
-    <div class="rp-tools"><button class="cta alt" id="rpFolder">Choisir le dossier GPX</button></div>
-    <p class="note" id="raceLoadInfo">${RACES.length} parcours chargés · ${escapeHtml(RACES_ORIGIN)}</p>
     <div class="rp-grid" id="rpGrid"></div></div>`;
-  $('rpFolder').onclick=chooseLocalGpxFolder;$('rpSearch').oninput=e=>{raceQuery=e.target.value;updateRaceGrid()};
+  $('rpSearch').oninput=e=>{raceQuery=e.target.value;updateRaceGrid()};
   $('rpChips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;raceFilter=b.dataset.f;$('rpChips').querySelectorAll('.chip').forEach(x=>x.classList.toggle('active',x===b));updateRaceGrid()};
   $('rpGrid').onclick=e=>{const c=e.target.closest('.race');if(c)showRaceRoute(RACES.find(r=>r.id===+c.dataset.id))};
   updateRaceGrid();
