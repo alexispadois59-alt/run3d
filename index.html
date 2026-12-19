@@ -82,6 +82,7 @@ body.routing #routePanel{transform:translate(-50%,0);opacity:1;pointer-events:au
 .race-date{width:58px;align-self:flex-start;flex:none;border-radius:14px;overflow:hidden;background:var(--soft);display:flex;flex-direction:column;align-items:stretch;text-align:center;line-height:1.1;padding-bottom:6px}.race-date .rd-m{display:block;padding:4px 0;background:var(--accent);color:#fff;font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}.race-date b{font-size:24px;font-weight:800;line-height:1;margin:7px 0 3px}.race-date span.yr{font-size:11px;font-weight:600;color:var(--muted)}
 .race-main{min-width:0;flex:1}.race-name{font-weight:800;font-size:16px}.race-city{font-size:13px;color:var(--muted);margin-top:2px}.race-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .tag{font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:var(--soft)}.tag.dist{background:var(--accent);color:#fff}.tag.warn{background:rgba(229,72,77,.12);color:var(--danger)}
+.rp-year{grid-column:1/-1;display:flex;align-items:center;gap:14px;margin:22px 0 2px;font-size:22px;font-weight:800}.rp-year::after{content:"";flex:1;height:1px;background:var(--line)}.rp-year:first-child{margin-top:4px}.rp-month{grid-column:1/-1;margin:6px 0 -2px;font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
 .d-hero{padding:6px 0 18px}.d-hero h1{margin:10px 0 4px;font-size:28px;line-height:1.15}.d-hero p{margin:0;color:var(--muted)}
 .d-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}@media(min-width:700px){.d-stats{grid-template-columns:repeat(4,1fr)}}
 .stat{padding:14px 16px;border-radius:18px;background:var(--solid);border:1px solid var(--line)}.stat small{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}.stat b{font-size:20px}
@@ -1433,8 +1434,22 @@ function raceCard(r){return `<div class="race${isPast(r)?' past':''}" tabindex="
 function updateRaceGrid(){
   if(!$('rpGrid'))return;
   const q=raceQuery.trim().toLowerCase();
-  const list=RACES.filter(r=>!r.custom&&(raceFilter==='all'||r.type===raceFilter)&&(!q||(r.name+' '+r.city+' '+r.event).toLowerCase().includes(q))).sort((a,b)=>{const pa=isPast(a),pb=isPast(b);if(pa!==pb)return pa?1:-1;const c=(a.date||'9999').localeCompare(b.date||'9999');return pa?-c:c});
-  $('rpGrid').innerHTML=list.length?list.map(raceCard).join(''):`<div class="empty">Aucune course trouvée.</div>`;
+  const list=RACES.filter(r=>!r.custom&&(raceFilter==='all'||r.type===raceFilter)&&(!q||(r.name+' '+r.city+' '+r.event).toLowerCase().includes(q)));
+  const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
+  const byDate=(a,b)=>a.date.localeCompare(b.date)||(+a.distance||0)-(+b.distance||0)||a.name.localeCompare(b.name);
+  const upcoming=list.filter(r=>r.date&&!isPast(r)).sort(byDate);
+  const undated=list.filter(r=>!r.date);
+  const past=list.filter(r=>r.date&&isPast(r)).sort((a,b)=>byDate(b,a));
+  let html='',y='',m='';
+  upcoming.forEach(r=>{
+    const yy=r.date.slice(0,4),mm=r.date.slice(0,7);
+    if(yy!==y){html+=`<div class="rp-year">${yy}</div>`;y=yy;m=''}
+    if(mm!==m){html+=`<div class="rp-month">${cap(rfmt(r.date,{month:'long'}))}</div>`;m=mm}
+    html+=raceCard(r);
+  });
+  if(undated.length)html+=`<div class="rp-year">Date à venir</div>`+undated.map(raceCard).join('');
+  if(past.length)html+=`<div class="rp-year">Terminées</div>`+past.map(raceCard).join('');
+  $('rpGrid').innerHTML=html||`<div class="empty">Aucune course trouvée.</div>`;
 }
 /* =========================
    COURSES PERSO
