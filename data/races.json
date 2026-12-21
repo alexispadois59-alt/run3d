@@ -906,5 +906,109 @@
       }
     ],
     "terrain": "Tracé GPX recréé par Alexis pour RUN3D"
+  },
+  {
+    "id": 37,
+    "name": "Foulées Viikings - Asgard 10 km",
+    "event": "Foulées Viikings",
+    "type": "10km",
+    "city": "Indre",
+    "lat": 47.197444,
+    "lon": -1.658605,
+    "date": "2026-09-26",
+    "dateNote": "Samedi 26 septembre 2026",
+    "start": "10 h 30",
+    "startLocation": "Salle des Trois Îles, 5 rue des Chaintres, Indre",
+    "finishLocation": "Salle des Trois Îles, 5 rue des Chaintres, Indre",
+    "distance": 10,
+    "course": "Indre",
+    "surface": "Route et chemins",
+    "terrain": "Tracé GPX recréé pour RUN3D ; édition 2026",
+    "gpxUrl": "data/gpx/10KM_INDRE_COURSE_ASGARD_FOULEES_VIIKINGS.gpx",
+    "gpxYear": 2026,
+    "sources": [
+      {
+        "label": "Parcours organisateur 2026",
+        "url": "https://www.viikings.fr/course/"
+      }
+    ]
+  },
+  {
+    "id": 38,
+    "name": "Foulées Viikings - Midgard 5 km",
+    "event": "Foulées Viikings",
+    "type": "5km",
+    "city": "Indre",
+    "lat": 47.197429,
+    "lon": -1.658552,
+    "date": "2026-09-26",
+    "dateNote": "Samedi 26 septembre 2026",
+    "start": "10 h 30",
+    "startLocation": "Salle des Trois Îles, 5 rue des Chaintres, Indre",
+    "finishLocation": "Salle des Trois Îles, 5 rue des Chaintres, Indre",
+    "distance": 5,
+    "course": "Indre",
+    "surface": "Route et chemins",
+    "terrain": "Tracé GPX recréé pour RUN3D ; édition 2026",
+    "gpxUrl": "data/gpx/5KM_INDRE_COURSE_MIDGARD_FOULEES_VIIKINGS.gpx",
+    "gpxYear": 2026,
+    "sources": [
+      {
+        "label": "Parcours organisateur 2026",
+        "url": "https://www.viikings.fr/course/"
+      }
+    ]
+  },
+  {
+    "id": 39,
+    "name": "La DAG 10 km",
+    "event": "La DAG",
+    "type": "10km",
+    "city": "Nantes",
+    "lat": 47.25986,
+    "lon": -1.542743,
+    "date": "2026-09-27",
+    "dateNote": "Dimanche 27 septembre 2026 (dernière édition)",
+    "start": "À confirmer",
+    "startLocation": "Centre sportif de la Jonelière, Nantes",
+    "finishLocation": "Stade de la Beaujoire, Nantes",
+    "distance": 10,
+    "course": "La Jonelière → Stade de la Beaujoire",
+    "surface": "Route et chemins urbains",
+    "terrain": "Tracé GPX recréé pour RUN3D ; édition 2026",
+    "gpxUrl": "data/gpx/10KM_NANTES_LA_DAG.gpx",
+    "gpxYear": 2026,
+    "sources": [
+      {
+        "label": "Parcours organisateur 2026",
+        "url": "https://www.ladag.fr/parcours/"
+      }
+    ]
+  },
+  {
+    "id": 40,
+    "name": "La DAG 15 km",
+    "event": "La DAG",
+    "type": "15km",
+    "city": "Nantes",
+    "lat": 47.260537,
+    "lon": -1.542659,
+    "date": "2026-09-27",
+    "dateNote": "Dimanche 27 septembre 2026 (dernière édition)",
+    "start": "À confirmer",
+    "startLocation": "Centre sportif de la Jonelière, Nantes",
+    "finishLocation": "Stade de la Beaujoire, Nantes",
+    "distance": 15,
+    "course": "La Jonelière → Stade de la Beaujoire",
+    "surface": "Route et chemins urbains",
+    "terrain": "Tracé GPX recréé pour RUN3D ; édition 2026",
+    "gpxUrl": "data/gpx/15KM_NANTES_LA_DAG.gpx",
+    "gpxYear": 2026,
+    "sources": [
+      {
+        "label": "Parcours organisateur 2026",
+        "url": "https://www.ladag.fr/parcours/"
+      }
+    ]
   }
 ]
