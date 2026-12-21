@@ -765,5 +765,65 @@
     "gpxYear": 2026,
     "sources": [],
     "terrain": "Parcours GPX fourni, date de l’événement à confirmer."
+  },
+  {
+    "id": 32,
+    "name": "8,2 km Nature de Nuaillé",
+    "event": "Semi-marathon du massif forestier de Nuaillé",
+    "type": "10km",
+    "city": "Nuaillé",
+    "lat": 47.09426,
+    "lon": -0.79158,
+    "date": "2027-03-14",
+    "dateNote": "Dimanche 14 mars 2027",
+    "start": "9 h 50",
+    "startLocation": "Nuaillé (départ du parcours GPX)",
+    "finishLocation": "Nuaillé",
+    "distance": 8.2,
+    "course": "Massif forestier de Nuaillé",
+    "surface": "Route et chemins forestiers",
+    "terrain": "Course nature, environ 1/3 sur route et 2/3 en nature",
+    "gpxUrl": "data/gpx/8KM_NUAILLE_COURSE_NATURE.gpx",
+    "gpxYear": 2026,
+    "sources": [
+      {
+        "label": "Site officiel — Semi-marathon du massif forestier de Nuaillé",
+        "url": "https://www.semi-marathon-nuaille.fr/"
+      },
+      {
+        "label": "Site officiel — 8,2 km Nature",
+        "url": "https://www.semi-marathon-nuaille.fr/8-2-km-nature-de-nuaille/"
+      }
+    ]
+  },
+  {
+    "id": 33,
+    "name": "Semi-marathon du massif forestier de Nuaillé",
+    "event": "Semi-marathon du massif forestier de Nuaillé",
+    "type": "21km",
+    "city": "Nuaillé",
+    "lat": 47.09458,
+    "lon": -0.79735,
+    "date": "2027-03-14",
+    "dateNote": "Dimanche 14 mars 2027",
+    "start": "10 h",
+    "startLocation": "Nuaillé (départ du parcours GPX)",
+    "finishLocation": "Nuaillé",
+    "distance": 21.1,
+    "course": "Massif forestier de Nuaillé",
+    "surface": "Route en milieu forestier",
+    "terrain": "Semi-marathon en une boucle, environ 3/4 du parcours en forêt",
+    "gpxUrl": "data/gpx/21KM_SEMI_MARATHON_DU_MASSIF_DE_NUAILLE.gpx",
+    "gpxYear": 2026,
+    "sources": [
+      {
+        "label": "Site officiel — Semi-marathon du massif forestier de Nuaillé",
+        "url": "https://www.semi-marathon-nuaille.fr/"
+      },
+      {
+        "label": "Site officiel — 8,2 km Nature",
+        "url": "https://www.semi-marathon-nuaille.fr/8-2-km-nature-de-nuaille/"
+      }
+    ]
   }
 ]
