@@ -852,5 +852,59 @@
       }
     ],
     "terrain": "Tracé GPX recréé par Alexis pour RUN3D"
+  },
+  {
+    "id": 35,
+    "name": "Marathon de la Loire",
+    "event": "Marathon de la Loire",
+    "type": "42km",
+    "city": "Saumur",
+    "lat": 47.259809,
+    "lon": -0.073554,
+    "date": "2027-05-16",
+    "dateNote": "Dimanche 16 mai 2027",
+    "start": "8 h 30",
+    "unsure": false,
+    "startLocation": "Place du Chardonnet, 49400 Saumur",
+    "finishLocation": "Saumur (arrivée du parcours GPX)",
+    "distance": 42.195,
+    "course": "Saumur et bords de Loire",
+    "surface": "Route",
+    "gpxUrl": "data/gpx/42KM_SAUMUR_MARATHON_DE_LA_LOIRE.gpx",
+    "gpxYear": 2027,
+    "sources": [
+      {
+        "label": "Règlement officiel Marathon de la Loire 2027",
+        "url": "https://www.marathon-loire.fr/images/REGLEMENT/REGLEMENT%20OFFICIEL%20-%20MDL27.pdf"
+      }
+    ],
+    "terrain": "Tracé GPX recréé par Alexis pour RUN3D"
+  },
+  {
+    "id": 36,
+    "name": "Semi-marathon de la Loire",
+    "event": "Marathon de la Loire",
+    "type": "21km",
+    "city": "Saumur",
+    "lat": 47.348152,
+    "lon": -0.228037,
+    "date": "2027-05-16",
+    "dateNote": "Dimanche 16 mai 2027",
+    "start": "8 h",
+    "unsure": false,
+    "startLocation": "Pont de Gennes/Les Rosiers, 49350 Gennes-Val-de-Loire",
+    "finishLocation": "Saumur (arrivée du parcours GPX)",
+    "distance": 21.0975,
+    "course": "Gennes-Val-de-Loire → Saumur",
+    "surface": "Route",
+    "gpxUrl": "data/gpx/21KM_SAUMUR_SEMI_MARATHON_DE_LA_LOIRE.gpx",
+    "gpxYear": 2027,
+    "sources": [
+      {
+        "label": "Règlement officiel Marathon de la Loire 2027",
+        "url": "https://www.marathon-loire.fr/images/REGLEMENT/REGLEMENT%20OFFICIEL%20-%20MDL27.pdf"
+      }
+    ],
+    "terrain": "Tracé GPX recréé par Alexis pour RUN3D"
   }
 ]
