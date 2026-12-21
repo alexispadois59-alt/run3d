@@ -825,5 +825,32 @@
         "url": "https://www.semi-marathon-nuaille.fr/8-2-km-nature-de-nuaille/"
       }
     ]
+  },
+  {
+    "id": 34,
+    "name": "Marathon du Muscadet",
+    "event": "Marathon du Muscadet",
+    "type": "42km",
+    "city": "La Haye-Fouassière",
+    "lat": 47.162836,
+    "lon": -1.408005,
+    "date": "2027-05-15",
+    "dateNote": "Samedi 15 mai 2027",
+    "start": "9 h",
+    "unsure": false,
+    "startLocation": "Complexe sportif du Moulin des Landes, Route de la Juiverie, La Haye-Fouassière",
+    "finishLocation": "Complexe sportif du Moulin des Landes, La Haye-Fouassière",
+    "distance": 42.195,
+    "course": "La Haye-Fouassière",
+    "surface": "Route et chemins (à vérifier)",
+    "gpxUrl": "data/gpx/42KM_MARATHON_DU_MUSCADET.gpx",
+    "gpxYear": 2027,
+    "sources": [
+      {
+        "label": "Site officiel Marathon du Muscadet",
+        "url": "https://marathondumuscadet.com/"
+      }
+    ],
+    "terrain": "Tracé GPX recréé par Alexis pour RUN3D"
   }
 ]
