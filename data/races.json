@@ -395,7 +395,7 @@
     "distance": 5,
     "course": "Château-Gontier-sur-Mayenne",
     "surface": "Route",
-    "gpxUrl": "data/gpx/5km_chateau_gontier.gpx",
+    "gpxUrl": "data/gpx/5KM_CHATEAU_GONTIER.gpx",
     "gpxYear": 2026,
     "sources": []
   },
@@ -416,7 +416,7 @@
     "distance": 10,
     "course": "Château-Gontier-sur-Mayenne",
     "surface": "Route",
-    "gpxUrl": "data/gpx/10km_chateau_gontier.gpx",
+    "gpxUrl": "data/gpx/10KM_CHATEAU_GONTIER.gpx",
     "gpxYear": 2026,
     "sources": []
   },
@@ -437,7 +437,7 @@
     "distance": 5,
     "course": "La Suze-sur-Sarthe",
     "surface": "Route",
-    "gpxUrl": "data/gpx/5km_de_la_suze.gpx",
+    "gpxUrl": "data/gpx/5KM_LA_SUZE_SUR_SARTHE.gpx",
     "gpxYear": 2026,
     "sources": []
   },
@@ -458,7 +458,7 @@
     "distance": 10,
     "course": "La Suze-sur-Sarthe",
     "surface": "Route",
-    "gpxUrl": "data/gpx/10km_de_la_suze.gpx",
+    "gpxUrl": "data/gpx/10KM_LA_SUZE_SUR_SARTHE.gpx",
     "gpxYear": 2026,
     "sources": []
   },
@@ -479,7 +479,7 @@
     "distance": 5,
     "course": "Souligné-sous-Ballon",
     "surface": "Route",
-    "gpxUrl": "data/gpx/5km_soulign_sous_ballon.gpx",
+    "gpxUrl": "data/gpx/5KM_SOULIGNE_SOUS_BALLON.gpx",
     "gpxYear": 2026,
     "sources": []
   },
@@ -500,7 +500,7 @@
     "distance": 10,
     "course": "Souligné-sous-Ballon",
     "surface": "Route",
-    "gpxUrl": "data/gpx/10km_soulign_sous_ballon.gpx",
+    "gpxUrl": "data/gpx/10KM_SOULIGNE_SOUS_BALLON.gpx",
     "gpxYear": 2026,
     "sources": []
   },
@@ -521,7 +521,7 @@
     "distance": 10,
     "course": "Le Lude",
     "surface": "Route et chemins",
-    "gpxUrl": "data/gpx/10km_le_lude.gpx",
+    "gpxUrl": "data/gpx/10KM_LE_LUDE.gpx",
     "gpxYear": 2026,
     "sources": []
   },
@@ -564,5 +564,74 @@
     "gpxUrl": "data/gpx/5KM_NANTES_CHALLENGE_JEAN_JAHAN.gpx",
     "gpxYear": 2026,
     "sources": []
+  },
+  {
+    "id": 25,
+    "name": "Abalone Marathon de Nantes semi-marathon",
+    "event": "Abalone Marathon de Nantes",
+    "type": "21km",
+    "city": "Nantes",
+    "lat": 47.20607,
+    "lon": -1.56437,
+    "date": "2027-04-25",
+    "dateNote": "Dimanche 25 avril 2027 (horaire de départ à confirmer : 8 h ou 8 h 15 selon les sources)",
+    "start": "8 h",
+    "unsure": true,
+    "startLocation": "Nefs des Machines de l'Île, Nantes",
+    "finishLocation": "Parc des Expositions de la Beaujoire, Nantes",
+    "distance": 21.1,
+    "course": "Nantes (Machines de l'Île → Beaujoire)",
+    "surface": "Route",
+    "terrain": "Parcours urbain et festif, boucle principale du marathon, arrivée sur l'Erdre. Édition 2027 complète (liste d'attente)",
+    "gpxUrl": "data/gpx/21KM_NANTES.gpx",
+    "gpxYear": 2026,
+    "sources": [
+      {
+        "label": "Marathon de Nantes 2027 — Nantes Métropole",
+        "url": "https://metropole.nantes.fr/que-faire-a-nantes/agenda/40219053_inscriptions-imminentes-marathon-de-nantes-semi-marathon-foulees-de-lelephant-2027"
+      },
+      {
+        "label": "Abalone Marathon de Nantes — Miles Republic",
+        "url": "https://fr.milesrepublic.com/event/abalone-marathon-de-nantes-4207"
+      },
+      {
+        "label": "Abalone Marathon de Nantes — Marathons.com",
+        "url": "https://www.marathons.com/evenements/marathon-de-nantes/"
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "name": "Abalone Marathon de Nantes 42 km",
+    "event": "Abalone Marathon de Nantes",
+    "type": "42km",
+    "city": "Nantes",
+    "lat": 47.20607,
+    "lon": -1.56437,
+    "date": "2027-04-25",
+    "dateNote": "Dimanche 25 avril 2027",
+    "start": "9 h 15",
+    "startLocation": "Nefs des Machines de l'Île, Nantes",
+    "finishLocation": "Parc des Expositions de la Beaujoire, Nantes",
+    "distance": 42.195,
+    "course": "Nantes (Machines de l'Île → Beaujoire)",
+    "surface": "Route",
+    "terrain": "Parcours urbain festif : places Graslin et Royale, parc de Procé, Jardin des Plantes, bords de l'Erdre, final sur la Traversante (ponton flottant de 324 m)",
+    "gpxUrl": "data/gpx/42KM_NANTES.gpx",
+    "gpxYear": 2026,
+    "sources": [
+      {
+        "label": "Marathon de Nantes 2027 — Nantes Métropole",
+        "url": "https://metropole.nantes.fr/que-faire-a-nantes/agenda/40219053_inscriptions-imminentes-marathon-de-nantes-semi-marathon-foulees-de-lelephant-2027"
+      },
+      {
+        "label": "Abalone Marathon de Nantes — Miles Republic",
+        "url": "https://fr.milesrepublic.com/event/abalone-marathon-de-nantes-4207"
+      },
+      {
+        "label": "Abalone Marathon de Nantes — Marathons.com",
+        "url": "https://www.marathons.com/evenements/marathon-de-nantes/"
+      }
+    ]
   }
 ]
