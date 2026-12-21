@@ -667,5 +667,103 @@
         "url": "https://www.marathons.com/evenements/marathon-de-nantes/"
       }
     ]
+  },
+  {
+    "id": 28,
+    "name": "20 km Course nature de Bouguenais",
+    "event": "Course nature de Bouguenais",
+    "type": "20km",
+    "city": "Bouguenais",
+    "lat": 47.184184,
+    "lon": -1.654534,
+    "date": "2027-05-09",
+    "dateNote": "Dimanche 9 mai 2027",
+    "start": "9 h (à confirmer pour ce tracé)",
+    "unsure": true,
+    "startLocation": "Bouguenais (point de départ du GPX)",
+    "finishLocation": "Bouguenais (à vérifier sur le GPX)",
+    "distance": 20,
+    "course": "Bouguenais",
+    "surface": "Chemins et sentiers (course nature)",
+    "gpxUrl": "data/gpx/20KM_NANTES_COURSE_NATURE_BOUGUENAIS.gpx",
+    "gpxYear": 2026,
+    "sources": [
+      {
+        "label": "Course nature Bouguenais 2027 — Miles Republic",
+        "url": "https://fr.milesrepublic.com/event/course-nature-bouguenais-5161"
+      }
+    ],
+    "terrain": "Course nature, parcours GPX fourni ; format long annoncé à 20 km en 2027."
+  },
+  {
+    "id": 29,
+    "name": "20 km Course des Vendangeurs",
+    "event": "Course des Vendangeurs",
+    "type": "20km",
+    "city": "Vertou",
+    "lat": 47.155709,
+    "lon": -1.403833,
+    "date": "2027-09-26",
+    "dateNote": "Dimanche 26 septembre 2027 (projection du dimanche 27 septembre 2026, à confirmer)",
+    "start": "À confirmer",
+    "unsure": true,
+    "startLocation": "Vertou (point de départ du GPX)",
+    "finishLocation": "Vertou (à vérifier sur le GPX)",
+    "distance": 20,
+    "course": "Vertou",
+    "surface": "Chemins et sentiers (course nature)",
+    "gpxUrl": "data/gpx/20KM_NANTES_COURSE_DES_VENDENGEURS.gpx",
+    "gpxYear": 2026,
+    "sources": [],
+    "terrain": "Parcours GPX fourni, date de l’événement à confirmer."
+  },
+  {
+    "id": 30,
+    "name": "10 km Course nature de Bouguenais",
+    "event": "Course nature de Bouguenais",
+    "type": "10km",
+    "city": "Bouguenais",
+    "lat": 47.184481,
+    "lon": -1.654582,
+    "date": "2027-05-09",
+    "dateNote": "Dimanche 9 mai 2027",
+    "start": "9 h (à confirmer pour ce tracé)",
+    "unsure": true,
+    "startLocation": "Bouguenais (point de départ du GPX)",
+    "finishLocation": "Bouguenais (à vérifier sur le GPX)",
+    "distance": 10,
+    "course": "Bouguenais",
+    "surface": "Chemins et sentiers (course nature)",
+    "gpxUrl": "data/gpx/10KM_NANTES_COURSE_NATURE_BOUGUENAIS.gpx",
+    "gpxYear": 2026,
+    "sources": [
+      {
+        "label": "Course nature Bouguenais 2027 — Miles Republic",
+        "url": "https://fr.milesrepublic.com/event/course-nature-bouguenais-5161"
+      }
+    ],
+    "terrain": "Course nature, parcours GPX fourni ; distance officielle 2027 du format court annoncée à 11,5 km, à distinguer du fichier 10KM."
+  },
+  {
+    "id": 31,
+    "name": "10 km Course des Vendangeurs",
+    "event": "Course des Vendangeurs",
+    "type": "10km",
+    "city": "Vertou",
+    "lat": 47.155564,
+    "lon": -1.403796,
+    "date": "2027-09-26",
+    "dateNote": "Dimanche 26 septembre 2027 (projection du dimanche 27 septembre 2026, à confirmer)",
+    "start": "À confirmer",
+    "unsure": true,
+    "startLocation": "Vertou (point de départ du GPX)",
+    "finishLocation": "Vertou (à vérifier sur le GPX)",
+    "distance": 10,
+    "course": "Vertou",
+    "surface": "Chemins et sentiers (course nature)",
+    "gpxUrl": "data/gpx/10KM_NANTES_COURSE_DES_VENDANGEURS.gpx",
+    "gpxYear": 2026,
+    "sources": [],
+    "terrain": "Parcours GPX fourni, date de l’événement à confirmer."
   }
 ]
