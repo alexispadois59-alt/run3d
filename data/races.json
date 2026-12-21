@@ -633,5 +633,39 @@
         "url": "https://www.marathons.com/evenements/marathon-de-nantes/"
       }
     ]
+  },
+  {
+    "id": 27,
+    "name": "Foulées de l'Éléphant 10 km",
+    "event": "Abalone Marathon de Nantes — Foulées de l'Éléphant",
+    "type": "10km",
+    "city": "Nantes",
+    "lat": 47.20622,
+    "lon": -1.56443,
+    "date": "2027-04-24",
+    "dateNote": "Samedi 24 avril 2027 (nocturne)",
+    "start": "21 h 30",
+    "startLocation": "Nefs des Machines de l'Île, Nantes",
+    "finishLocation": "Nefs des Machines de l'Île, Nantes",
+    "distance": 10,
+    "course": "Nantes (boucle depuis les Machines de l'Île)",
+    "surface": "Route",
+    "terrain": "10 km nocturne en ville, départ et arrivée aux Machines de l'Île. Édition 2027 complète (liste d'attente)",
+    "gpxUrl": "data/gpx/10KM_NANTES_FOULEES_DE_LELEPHANT.gpx",
+    "gpxYear": 2026,
+    "sources": [
+      {
+        "label": "Marathon de Nantes 2027 — Nantes Métropole",
+        "url": "https://metropole.nantes.fr/que-faire-a-nantes/agenda/40219053_inscriptions-imminentes-marathon-de-nantes-semi-marathon-foulees-de-lelephant-2027"
+      },
+      {
+        "label": "Abalone Marathon de Nantes — Miles Republic",
+        "url": "https://fr.milesrepublic.com/event/abalone-marathon-de-nantes-4207"
+      },
+      {
+        "label": "Abalone Marathon de Nantes — Marathons.com",
+        "url": "https://www.marathons.com/evenements/marathon-de-nantes/"
+      }
+    ]
   }
 ]
