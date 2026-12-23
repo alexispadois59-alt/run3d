@@ -625,6 +625,34 @@ body.race-route-active #toast:not(.show){transform:translate(-50%,140px)}
 .strava-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:12px;border:1px solid rgba(252,76,2,.35);border-radius:13px;background:rgba(252,76,2,.11);font-size:13px;font-weight:800;color:var(--ink)}
 .strava-btn:disabled{opacity:.5}.strava-card{margin:10px 0;padding:12px;border-radius:14px;background:var(--soft);border:1px solid var(--line)}.strava-card p{margin:6px 0;font-size:12px;color:var(--muted);line-height:1.5}.strava-card .btn{margin-top:7px}.strava-status{font-size:12px;line-height:1.5;color:var(--muted);overflow-wrap:anywhere}.strava-switch{display:flex;gap:9px;align-items:center;font-size:12px;font-weight:750;margin:10px 0}.strava-switch input{width:auto!important;margin:0!important;accent-color:var(--accent)}.strava-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0}.strava-stats div{background:var(--solid);border-radius:9px;padding:9px;font-size:11px}.strava-stats strong{display:block;font-size:15px}.strava-actions{display:flex;gap:7px;flex-wrap:wrap}.strava-actions button{flex:1;font-size:12px}.strava-note{font-size:11px;color:var(--muted)}
 
+/* Filtre région / département */
+.loc-row{display:flex;gap:8px;margin-top:10px}
+.loc-btn{flex:1;min-width:0;display:flex;align-items:center;gap:10px;height:46px;padding:0 14px;border-radius:15px;background:var(--solid);border:1px solid var(--line);font-weight:800;font-size:15px;text-align:left}
+.loc-btn span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.loc-btn svg:first-child{color:var(--accent)}
+.loc-btn.on{border:2px solid var(--accent);background:rgba(122,77,255,.1)}
+.loc-clear{width:46px;height:46px;flex:none;border-radius:15px;background:var(--soft);display:grid;place-items:center}
+.loc-count{font-size:13px;font-weight:700;color:var(--muted);margin-bottom:10px}
+.loc-count:empty{display:none}
+#locSheet{position:absolute;inset:0;z-index:65;display:flex;align-items:flex-end;justify-content:center;background:rgba(10,18,26,.45)}
+#locSheet[hidden]{display:none}
+.loc-panel{width:min(480px,100%);max-height:85%;display:flex;flex-direction:column;background:var(--solid);border-radius:28px 28px 0 0;padding:18px 20px calc(18px + env(safe-area-inset-bottom,0px));box-shadow:var(--shadow)}
+.loc-panel h3{margin:0 0 12px;font-size:21px}
+.loc-panel .rp-search{flex:none;background:var(--soft);margin-bottom:8px}
+.loc-panel .rp-search input{min-width:0}
+.loc-list{flex:1;min-height:0;overflow:auto}
+.loc-item{display:flex;align-items:center;gap:12px;width:100%;min-height:50px;padding:0 12px;border-radius:13px;font-weight:800;font-size:15px;text-align:left}
+.loc-item.sub{padding-left:40px;font-weight:600}
+.loc-item.sel{background:rgba(122,77,255,.12)}
+.loc-item span{flex:1}
+.loc-item em{font-style:normal;font-size:13px;font-weight:700;color:var(--muted)}
+.loc-item i{width:22px;height:22px;flex:none;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center}
+.loc-item.sel i{background:var(--accent);border-color:var(--accent);color:#fff}
+.loc-item i svg{width:14px;height:14px}
+.loc-item:not(.sel) i svg{display:none}
+.loc-item>svg{width:22px}
+.loc-apply{flex:none;justify-content:center;margin-top:12px}
+
 /* Zones tactiles >= 42 px sans changer le visuel */
 .mode,.pbtn,.icon-btn,.h-del,.race-del,#qClear,.gp-nav,.race-map-stats-close,.rm-tog{position:relative}
 .mode::after,.pbtn::after,.icon-btn::after,.h-del::after,.race-del::after,#qClear::after,.gp-nav::after,.race-map-stats-close::after,.rm-tog::after{content:"";position:absolute;inset:-6px}
@@ -698,6 +726,7 @@ body.race-route-active #toast:not(.show){transform:translate(-50%,140px)}
   <div class="rp-body" id="rpBody"></div>
 </section>
 
+<div id="locSheet" hidden></div>
 <div id="modal"><div class="dialog" id="dialog"></div></div>
 <div id="toast"></div>
 
@@ -1374,7 +1403,7 @@ const MANS={lat:48.0061,lon:0.1996},MULSANNE={lat:47.9225,lon:0.2352};
 let RACES=[],RACES_ORIGIN='non chargée';
 
 /* Secours intégré : permet d'afficher les 12 courses même si le navigateur bloque fetch() en file://. */
-const EMBEDDED_RACES=[{"id":3,"name":"10 km Le Maine Libre","event":"10 km Le Maine Libre","type":"10km","city":"Le Mans","lat":47.9985,"lon":0.1889,"date":"2026-11-21","dateNote":"Samedi 21 novembre 2026","start":"13 h","startLocation":"Quai Louis Blanc, 72000 Le Mans","finishLocation":"Allonnes, 72700","distance":10,"course":"Le Mans → Allonnes","surface":"Route puis sous-bois et chemins","terrain":"Parcours rapide, avec une première partie sur bitume puis une partie nature","gpxUrl":"data/gpx/10KM_LEMANS_10KM_DU_MAINE_2026.gpx","gpxYear":2026,"sources":[{"label":"Klikego — 10KM du Maine Libre 2026","url":"https://www.klikego.com/inscription/10km-du-maine-libre-2026/course-a-pied-running/1473113914100-12"}]},{"id":4,"name":"Corrida d'Arnage 5 km","event":"Corrida d'Arnage","type":"5km","city":"Arnage","lat":47.9269544,"lon":0.1889245,"date":"2027-01-03","dateNote":"Dimanche 3 janvier 2027","start":"13 h 30","startLocation":"Avenue de la Paix, Arnage","finishLocation":"Avenue de la Paix, Arnage","distance":5,"course":"Arnage","surface":"Route et chemins","gpxUrl":"data/gpx/5KM_ARNAGE_CORRIDA_DARNAGE_2026.gpx","gpxYear":2026,"sources":[{"label":"Corrida d'Arnage — Miles Republic","url":"https://fr.milesrepublic.com/event/corrida-darnage-4086"}]},{"id":5,"name":"10 km de Changé","event":"10 km de Changé","type":"10km","city":"Changé","lat":47.9818,"lon":0.289,"date":"2027-03-21","dateNote":"Dimanche 21 mars 2027 (date à confirmer par l'organisateur)","start":"10 h 45","unsure":true,"startLocation":"Rue Louise Michel (gymnase de l'Auneau), Changé","finishLocation":"Rue Louise Michel (gymnase de l'Auneau), Changé","distance":10,"course":"Changé","surface":"Route","gpxUrl":"data/gpx/10KM_CHANGE_2026.gpx","gpxYear":2026,"sources":[{"label":"10 km de Changé — Miles Republic","url":"https://fr.milesrepublic.com/event/10-km-de-change-4510"},{"label":"10 Km de Changé — Marathons.com","url":"https://www.marathons.com/en/events/10-km-de-change_kunKF"}]},{"id":6,"name":"Tour de Montreuil-Juigné 10 km","event":"Tour de Montreuil-Juigné","type":"10km","city":"Montreuil-Juigné","lat":47.5291981,"lon":-0.6099197,"date":"2027-05-01","dateNote":"Samedi 1er mai 2027","start":"10 h 10","unsure":true,"startLocation":"Rue David d'Angers (stade Pierre Conotte), Montreuil-Juigné","finishLocation":"Stade Pierre Conotte, Montreuil-Juigné","distance":10,"course":"Montreuil-Juigné","surface":"Route","gpxUrl":"data/gpx/10KM_MONTREUIL_JUIGNE_TOUR_DE_MONTREUIL_JUIGNE_2026.gpx","gpxYear":2026,"sources":[{"label":"Tour de Montreuil-Juigné 2026 — Klikego","url":"https://www.klikego.com/inscription/41eme-tour-de-montreuil-juigne-2026/course-a-pied-running/1643055044748-8"},{"label":"Tour de Montreuil-Juigné — Miles Republic","url":"https://fr.milesrepublic.com/event/tour-de-montreuil-juigne-4988"}]},{"id":7,"name":"Corrida d'Arnage 10 km","event":"Corrida d'Arnage","type":"10km","city":"Arnage","lat":47.9269544,"lon":0.1889245,"date":"2027-01-03","dateNote":"Dimanche 3 janvier 2027","start":"15 h","unsure":true,"startLocation":"Avenue de la Paix, Arnage","finishLocation":"Avenue de la Paix, Arnage","distance":10,"course":"Arnage","surface":"Route","terrain":"Parcours plat dans les rues d'Arnage","gpxUrl":"data/gpx/10KM_ARNAGE_CORRIDA_DARNAGE_2026.gpx","gpxYear":2026,"sources":[{"label":"Corrida d'Arnage — Miles Republic","url":"https://fr.milesrepublic.com/event/corrida-darnage-4086"},{"label":"Corrida d'Arnage — Finishers","url":"https://finishers.com/course/corrida-darnage"}]},{"id":8,"name":"La Changéenne 5 km","event":"5 et 10 km de Changé","type":"5km","city":"Changé","lat":47.9806,"lon":0.2879,"date":"2027-03-21","dateNote":"Dimanche 21 mars 2027 (date à confirmer par l'organisateur)","start":"10 h","unsure":true,"startLocation":"Rue Louise Michel (gymnase de l'Auneau), Changé","finishLocation":"Rue Louise Michel (gymnase de l'Auneau), Changé","distance":5,"course":"Changé","surface":"Route","gpxUrl":"data/gpx/5KM_CHANGE_2026.gpx","gpxYear":2026,"sources":[{"label":"10 km de Changé (La Changéenne 5 km) — Miles Republic","url":"https://fr.milesrepublic.com/event/10-km-de-change-4510"},{"label":"10 Km de Changé — Marathons.com","url":"https://www.marathons.com/en/events/10-km-de-change_kunKF"}]},{"id":9,"name":"La Sargéenne 5 km","event":"5 et 10 km de Sargé-lès-Le Mans","type":"5km","city":"Sargé-lès-le-Mans","lat":48.0353,"lon":0.2408,"date":"2027-04-18","dateNote":"Date à confirmer (mars ou avril 2027)","start":"10 h","unsure":true,"startLocation":"Sargé-lès-le-Mans","finishLocation":"Sargé-lès-le-Mans","distance":5,"course":"Sargé-lès-le-Mans","surface":"Route","terrain":"Mélange de passages urbains et de zones naturelles autour de Sargé","gpxUrl":"data/gpx/5KM_SARGE_LES_LE_MANS_2026.gpx","gpxYear":2026,"sources":[{"label":"10 km de Sargé — Miles Republic","url":"https://fr.milesrepublic.com/event/10-km-de-sarge-6432"},{"label":"10 km de Sargé — TrainerDay","url":"https://trainerday.com/events/fr/10-km-de-sarge-2027"}]},{"id":10,"name":"10 km de Sargé-lès-Le Mans","event":"5 et 10 km de Sargé-lès-Le Mans","type":"10km","city":"Sargé-lès-le-Mans","lat":48.0353,"lon":0.24,"date":"2027-04-18","dateNote":"Date à confirmer (mars ou avril 2027)","start":"10 h 45","unsure":true,"startLocation":"Sargé-lès-le-Mans","finishLocation":"Sargé-lès-le-Mans","distance":10,"course":"Sargé-lès-le-Mans","surface":"Route","terrain":"Mélange de passages urbains et de zones naturelles autour de Sargé","gpxUrl":"data/gpx/10KM_SARGE_LES_LE_MANS_2026.gpx","gpxYear":2026,"sources":[{"label":"10 km de Sargé — Miles Republic","url":"https://fr.milesrepublic.com/event/10-km-de-sarge-6432"},{"label":"10 km de Sargé — TrainerDay","url":"https://trainerday.com/events/fr/10-km-de-sarge-2027"}]},{"id":11,"name":"Foulées de Mulsanne 10 km","event":"Foulées de Mulsanne","type":"10km","city":"Mulsanne","lat":47.909,"lon":0.2523,"date":"2027-09-12","dateNote":"Dimanche 12 septembre 2027 (estimation : 2e dimanche de septembre, à confirmer)","start":"10 h 30","unsure":true,"startLocation":"Avenue de Nettléham (près du collège), Mulsanne","finishLocation":"Avenue de Nettléham (près du collège), Mulsanne","distance":10,"course":"Mulsanne","surface":"Route","terrain":"Parcours roulant et rapide","gpxUrl":"data/gpx/10KM_MULSANNE_FOULEES_DE_MULSANNE_2026.gpx","gpxYear":2026,"sources":[{"label":"Foulées de Mulsanne — Finishers","url":"https://www.finishers.com/course/les-foulees-de-mulsanne"},{"label":"Foulées de Mulsanne — Miles Republic","url":"https://fr.milesrepublic.com/event/foulees-de-mulsanne-2873"}]},{"id":12,"name":"Foulées de Mulsanne semi-marathon","event":"Foulées de Mulsanne","type":"21km","city":"Mulsanne","lat":47.9101,"lon":0.2515,"date":"2027-09-12","dateNote":"Dimanche 12 septembre 2027 (estimation : 2e dimanche de septembre, à confirmer)","start":"8 h 30","unsure":true,"startLocation":"Avenue de Nettléham (près du collège), Mulsanne","finishLocation":"Avenue de Nettléham (près du collège), Mulsanne","distance":21.1,"course":"Mulsanne (2 boucles de 10 km)","surface":"Route","terrain":"Parcours roulant et rapide, qualificatif pour les Championnats de France","gpxUrl":"data/gpx/21KM_MULSANNE_FOULEES_DE_MULSANNE_2026.gpx","gpxYear":2026,"sources":[{"label":"Foulées de Mulsanne — Finishers","url":"https://www.finishers.com/course/les-foulees-de-mulsanne"},{"label":"Foulées de Mulsanne — Miles Republic","url":"https://fr.milesrepublic.com/event/foulees-de-mulsanne-2873"}]},{"id":13,"name":"Tout Rennes Court — S'MI Ouest-France (semi-marathon)","event":"Tout Rennes Court","type":"21km","city":"Rennes","lat":48.1074,"lon":-1.6804,"date":"2027-10-03","dateNote":"Octobre 2027 (date à confirmer, estimation : 1er dimanche d'octobre)","start":"9 h","unsure":true,"startLocation":"Zone de la Criée / Esplanade Charles-de-Gaulle, Rennes","finishLocation":"Rennes","distance":21.1,"course":"Rennes (parcours unique de 21,1 km)","surface":"Route","terrain":"Parcours en centre-ville ; depuis 2026, une seule boucle au lieu de deux (tracé GPX de mai 2026, à vérifier)","gpxUrl":"data/gpx/21KM_RENNES_TRC_2026.gpx","gpxYear":2026,"sources":[{"label":"Tout Rennes Court — Miles Republic","url":"https://fr.milesrepublic.com/event/tout-rennes-court-3235"},{"label":"Tout Rennes Court 2026 — Unidivers","url":"https://unidivers.fr/tout-rennes-court-4/"}]},{"id":14,"name":"Marathon Vert Rennes 42 km","event":"Marathon Vert Rennes","type":"42km","city":"Rennes","lat":48.1097,"lon":-1.6879,"date":"2027-10-17","dateNote":"Octobre 2027 (date à confirmer, estimation d'après l'édition 2026)","start":"9 h","unsure":true,"startLocation":"Mail François-Mitterrand, Rennes","finishLocation":"Esplanade Charles-de-Gaulle, Rennes","distance":42.195,"course":"Rennes (2 boucles urbaines)","surface":"Route","terrain":"Parcours 100 % urbain","gpxUrl":"data/gpx/42KM_RENNES_TRC_2026.gpx","gpxYear":2026,"sources":[{"label":"Marathon Vert Rennes — Finishers","url":"https://www.finishers.com/course/marathon-vert-rennes"},{"label":"Marathon Vert Rennes 2026 — The Running Collective","url":"https://blog.therunningcollective.fr/?p=26379"}]}];
+const EMBEDDED_RACES=[{"id":3,"name":"10 km Le Maine Libre","event":"10 km Le Maine Libre","type":"10km","city":"Le Mans","dept":"72","lat":47.9985,"lon":0.1889,"date":"2026-11-21","dateNote":"Samedi 21 novembre 2026","start":"13 h","startLocation":"Quai Louis Blanc, 72000 Le Mans","finishLocation":"Allonnes, 72700","distance":10,"course":"Le Mans → Allonnes","surface":"Route puis sous-bois et chemins","terrain":"Parcours rapide, avec une première partie sur bitume puis une partie nature","gpxUrl":"data/gpx/10KM_LEMANS_10KM_DU_MAINE_2026.gpx","gpxYear":2026,"sources":[{"label":"Klikego — 10KM du Maine Libre 2026","url":"https://www.klikego.com/inscription/10km-du-maine-libre-2026/course-a-pied-running/1473113914100-12"}]},{"id":4,"name":"Corrida d'Arnage 5 km","event":"Corrida d'Arnage","type":"5km","city":"Arnage","dept":"72","lat":47.9269544,"lon":0.1889245,"date":"2027-01-03","dateNote":"Dimanche 3 janvier 2027","start":"13 h 30","startLocation":"Avenue de la Paix, Arnage","finishLocation":"Avenue de la Paix, Arnage","distance":5,"course":"Arnage","surface":"Route et chemins","gpxUrl":"data/gpx/5KM_ARNAGE_CORRIDA_DARNAGE_2026.gpx","gpxYear":2026,"sources":[{"label":"Corrida d'Arnage — Miles Republic","url":"https://fr.milesrepublic.com/event/corrida-darnage-4086"}]},{"id":5,"name":"10 km de Changé","event":"10 km de Changé","type":"10km","city":"Changé","dept":"72","lat":47.9818,"lon":0.289,"date":"2027-03-21","dateNote":"Dimanche 21 mars 2027 (date à confirmer par l'organisateur)","start":"10 h 45","unsure":true,"startLocation":"Rue Louise Michel (gymnase de l'Auneau), Changé","finishLocation":"Rue Louise Michel (gymnase de l'Auneau), Changé","distance":10,"course":"Changé","surface":"Route","gpxUrl":"data/gpx/10KM_CHANGE_2026.gpx","gpxYear":2026,"sources":[{"label":"10 km de Changé — Miles Republic","url":"https://fr.milesrepublic.com/event/10-km-de-change-4510"},{"label":"10 Km de Changé — Marathons.com","url":"https://www.marathons.com/en/events/10-km-de-change_kunKF"}]},{"id":6,"name":"Tour de Montreuil-Juigné 10 km","event":"Tour de Montreuil-Juigné","type":"10km","city":"Montreuil-Juigné","dept":"49","lat":47.5291981,"lon":-0.6099197,"date":"2027-05-01","dateNote":"Samedi 1er mai 2027","start":"10 h 10","unsure":true,"startLocation":"Rue David d'Angers (stade Pierre Conotte), Montreuil-Juigné","finishLocation":"Stade Pierre Conotte, Montreuil-Juigné","distance":10,"course":"Montreuil-Juigné","surface":"Route","gpxUrl":"data/gpx/10KM_MONTREUIL_JUIGNE_TOUR_DE_MONTREUIL_JUIGNE_2026.gpx","gpxYear":2026,"sources":[{"label":"Tour de Montreuil-Juigné 2026 — Klikego","url":"https://www.klikego.com/inscription/41eme-tour-de-montreuil-juigne-2026/course-a-pied-running/1643055044748-8"},{"label":"Tour de Montreuil-Juigné — Miles Republic","url":"https://fr.milesrepublic.com/event/tour-de-montreuil-juigne-4988"}]},{"id":7,"name":"Corrida d'Arnage 10 km","event":"Corrida d'Arnage","type":"10km","city":"Arnage","dept":"72","lat":47.9269544,"lon":0.1889245,"date":"2027-01-03","dateNote":"Dimanche 3 janvier 2027","start":"15 h","unsure":true,"startLocation":"Avenue de la Paix, Arnage","finishLocation":"Avenue de la Paix, Arnage","distance":10,"course":"Arnage","surface":"Route","terrain":"Parcours plat dans les rues d'Arnage","gpxUrl":"data/gpx/10KM_ARNAGE_CORRIDA_DARNAGE_2026.gpx","gpxYear":2026,"sources":[{"label":"Corrida d'Arnage — Miles Republic","url":"https://fr.milesrepublic.com/event/corrida-darnage-4086"},{"label":"Corrida d'Arnage — Finishers","url":"https://finishers.com/course/corrida-darnage"}]},{"id":8,"name":"La Changéenne 5 km","event":"5 et 10 km de Changé","type":"5km","city":"Changé","dept":"72","lat":47.9806,"lon":0.2879,"date":"2027-03-21","dateNote":"Dimanche 21 mars 2027 (date à confirmer par l'organisateur)","start":"10 h","unsure":true,"startLocation":"Rue Louise Michel (gymnase de l'Auneau), Changé","finishLocation":"Rue Louise Michel (gymnase de l'Auneau), Changé","distance":5,"course":"Changé","surface":"Route","gpxUrl":"data/gpx/5KM_CHANGE_2026.gpx","gpxYear":2026,"sources":[{"label":"10 km de Changé (La Changéenne 5 km) — Miles Republic","url":"https://fr.milesrepublic.com/event/10-km-de-change-4510"},{"label":"10 Km de Changé — Marathons.com","url":"https://www.marathons.com/en/events/10-km-de-change_kunKF"}]},{"id":9,"name":"La Sargéenne 5 km","event":"5 et 10 km de Sargé-lès-Le Mans","type":"5km","city":"Sargé-lès-le-Mans","dept":"72","lat":48.0353,"lon":0.2408,"date":"2027-04-18","dateNote":"Date à confirmer (mars ou avril 2027)","start":"10 h","unsure":true,"startLocation":"Sargé-lès-le-Mans","finishLocation":"Sargé-lès-le-Mans","distance":5,"course":"Sargé-lès-le-Mans","surface":"Route","terrain":"Mélange de passages urbains et de zones naturelles autour de Sargé","gpxUrl":"data/gpx/5KM_SARGE_LES_LE_MANS_2026.gpx","gpxYear":2026,"sources":[{"label":"10 km de Sargé — Miles Republic","url":"https://fr.milesrepublic.com/event/10-km-de-sarge-6432"},{"label":"10 km de Sargé — TrainerDay","url":"https://trainerday.com/events/fr/10-km-de-sarge-2027"}]},{"id":10,"name":"10 km de Sargé-lès-Le Mans","event":"5 et 10 km de Sargé-lès-Le Mans","type":"10km","city":"Sargé-lès-le-Mans","dept":"72","lat":48.0353,"lon":0.24,"date":"2027-04-18","dateNote":"Date à confirmer (mars ou avril 2027)","start":"10 h 45","unsure":true,"startLocation":"Sargé-lès-le-Mans","finishLocation":"Sargé-lès-le-Mans","distance":10,"course":"Sargé-lès-le-Mans","surface":"Route","terrain":"Mélange de passages urbains et de zones naturelles autour de Sargé","gpxUrl":"data/gpx/10KM_SARGE_LES_LE_MANS_2026.gpx","gpxYear":2026,"sources":[{"label":"10 km de Sargé — Miles Republic","url":"https://fr.milesrepublic.com/event/10-km-de-sarge-6432"},{"label":"10 km de Sargé — TrainerDay","url":"https://trainerday.com/events/fr/10-km-de-sarge-2027"}]},{"id":11,"name":"Foulées de Mulsanne 10 km","event":"Foulées de Mulsanne","type":"10km","city":"Mulsanne","dept":"72","lat":47.909,"lon":0.2523,"date":"2027-09-12","dateNote":"Dimanche 12 septembre 2027 (estimation : 2e dimanche de septembre, à confirmer)","start":"10 h 30","unsure":true,"startLocation":"Avenue de Nettléham (près du collège), Mulsanne","finishLocation":"Avenue de Nettléham (près du collège), Mulsanne","distance":10,"course":"Mulsanne","surface":"Route","terrain":"Parcours roulant et rapide","gpxUrl":"data/gpx/10KM_MULSANNE_FOULEES_DE_MULSANNE_2026.gpx","gpxYear":2026,"sources":[{"label":"Foulées de Mulsanne — Finishers","url":"https://www.finishers.com/course/les-foulees-de-mulsanne"},{"label":"Foulées de Mulsanne — Miles Republic","url":"https://fr.milesrepublic.com/event/foulees-de-mulsanne-2873"}]},{"id":12,"name":"Foulées de Mulsanne semi-marathon","event":"Foulées de Mulsanne","type":"21km","city":"Mulsanne","dept":"72","lat":47.9101,"lon":0.2515,"date":"2027-09-12","dateNote":"Dimanche 12 septembre 2027 (estimation : 2e dimanche de septembre, à confirmer)","start":"8 h 30","unsure":true,"startLocation":"Avenue de Nettléham (près du collège), Mulsanne","finishLocation":"Avenue de Nettléham (près du collège), Mulsanne","distance":21.1,"course":"Mulsanne (2 boucles de 10 km)","surface":"Route","terrain":"Parcours roulant et rapide, qualificatif pour les Championnats de France","gpxUrl":"data/gpx/21KM_MULSANNE_FOULEES_DE_MULSANNE_2026.gpx","gpxYear":2026,"sources":[{"label":"Foulées de Mulsanne — Finishers","url":"https://www.finishers.com/course/les-foulees-de-mulsanne"},{"label":"Foulées de Mulsanne — Miles Republic","url":"https://fr.milesrepublic.com/event/foulees-de-mulsanne-2873"}]},{"id":13,"name":"Tout Rennes Court — S'MI Ouest-France (semi-marathon)","event":"Tout Rennes Court","type":"21km","city":"Rennes","dept":"35","lat":48.1074,"lon":-1.6804,"date":"2027-10-03","dateNote":"Octobre 2027 (date à confirmer, estimation : 1er dimanche d'octobre)","start":"9 h","unsure":true,"startLocation":"Zone de la Criée / Esplanade Charles-de-Gaulle, Rennes","finishLocation":"Rennes","distance":21.1,"course":"Rennes (parcours unique de 21,1 km)","surface":"Route","terrain":"Parcours en centre-ville ; depuis 2026, une seule boucle au lieu de deux (tracé GPX de mai 2026, à vérifier)","gpxUrl":"data/gpx/21KM_RENNES_TRC_2026.gpx","gpxYear":2026,"sources":[{"label":"Tout Rennes Court — Miles Republic","url":"https://fr.milesrepublic.com/event/tout-rennes-court-3235"},{"label":"Tout Rennes Court 2026 — Unidivers","url":"https://unidivers.fr/tout-rennes-court-4/"}]},{"id":14,"name":"Marathon Vert Rennes 42 km","event":"Marathon Vert Rennes","type":"42km","city":"Rennes","dept":"35","lat":48.1097,"lon":-1.6879,"date":"2027-10-17","dateNote":"Octobre 2027 (date à confirmer, estimation d'après l'édition 2026)","start":"9 h","unsure":true,"startLocation":"Mail François-Mitterrand, Rennes","finishLocation":"Esplanade Charles-de-Gaulle, Rennes","distance":42.195,"course":"Rennes (2 boucles urbaines)","surface":"Route","terrain":"Parcours 100 % urbain","gpxUrl":"data/gpx/42KM_RENNES_TRC_2026.gpx","gpxYear":2026,"sources":[{"label":"Marathon Vert Rennes — Finishers","url":"https://www.finishers.com/course/marathon-vert-rennes"},{"label":"Marathon Vert Rennes 2026 — The Running Collective","url":"https://blog.therunningcollective.fr/?p=26379"}]}];
 const normalizeRace=r=>{
   const typeMap={'21km':'semi','21.1km':'semi','42km':'marathon','42.195km':'marathon'};
   const type=typeMap[String(r.type||'').toLowerCase()]||r.type;
@@ -1429,7 +1458,7 @@ let raceFilter='all',raceQuery='',raceView='list',racesTab='cal';
 const rfmt=(iso,o)=>new Date(iso+'T12:00:00').toLocaleDateString('fr-FR',o),NA='<span class="na">À confirmer</span>';
 
 function openRaces(tab){if(tab)racesTab=tab;$('racesPage').classList.add('show');showRaceList()}
-function closeRaces(){$('racesPage').classList.remove('show')}
+function closeRaces(){closeLocSheet();$('racesPage').classList.remove('show')}
 function racesBack(){closeRaces()}
 function setRaceTab(t){racesTab=t;showRaceList()}
 $('rpTabs').onclick=e=>{const b=e.target.closest('.rp-tab');if(b)setRaceTab(b.dataset.t)};
@@ -1441,7 +1470,9 @@ function showRaceList(){
 function renderCalendar(){
   $('rpBody').innerHTML=`<div class="rp-wrap">
     <div class="rp-search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="rpSearch" placeholder="Rechercher une course" value="${escapeHtml(raceQuery)}"></div>
+    <div class="loc-row" id="rpLoc"></div>
     <div class="chips" id="rpChips">${Object.keys(TYPE_LABEL).map(k=>`<button class="chip${k===raceFilter?' active':''}" data-f="${k}">${TYPE_LABEL[k]}</button>`).join('')}</div>
+    <div class="loc-count" id="rpCount" aria-live="polite"></div>
     <div class="rp-grid" id="rpGrid"></div></div>`;
   $('rpSearch').oninput=e=>{raceQuery=e.target.value;updateRaceGrid()};
   $('rpChips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;raceFilter=b.dataset.f;$('rpChips').querySelectorAll('.chip').forEach(x=>x.classList.toggle('active',x===b));updateRaceGrid()};
@@ -1455,8 +1486,9 @@ function raceCard(r){return `<div class="race${isPast(r)?' past':''}" tabindex="
   </div>`}
 function updateRaceGrid(){
   if(!$('rpGrid'))return;
-  const q=raceQuery.trim().toLowerCase();
-  const list=RACES.filter(r=>!r.custom&&(raceFilter==='all'||r.type===raceFilter)&&(!q||(r.name+' '+r.city+' '+r.event).toLowerCase().includes(q)));
+  const list=baseRaces().filter(r=>inLoc(r,raceLoc));
+  renderLocBar();
+  $('rpCount').textContent=raceLoc?list.length+' course'+(list.length>1?'s':'')+' · '+locLabel(raceLoc):'';
   const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
   const byDate=(a,b)=>a.date.localeCompare(b.date)||(+a.distance||0)-(+b.distance||0)||a.name.localeCompare(b.name);
   const upcoming=list.filter(r=>r.date&&!isPast(r)).sort(byDate);
@@ -1473,6 +1505,101 @@ function updateRaceGrid(){
   if(past.length)html+=`<div class="rp-year">Terminées</div>`+past.map(raceCard).join('');
   $('rpGrid').innerHTML=html||`<div class="empty">Aucune course trouvée.</div>`;
 }
+/* =========================
+   FILTRE REGION / DEPARTEMENT
+   Département lu dans r.dept, sinon dans le code postal des lieux, sinon d'après la ville.
+========================= */
+const REGIONS={
+  'Auvergne-Rhône-Alpes':"01:Ain|03:Allier|07:Ardèche|15:Cantal|26:Drôme|38:Isère|42:Loire|43:Haute-Loire|63:Puy-de-Dôme|69:Rhône|73:Savoie|74:Haute-Savoie",
+  'Bourgogne-Franche-Comté':"21:Côte-d'Or|25:Doubs|39:Jura|58:Nièvre|70:Haute-Saône|71:Saône-et-Loire|89:Yonne|90:Territoire de Belfort",
+  'Bretagne':"22:Côtes-d'Armor|29:Finistère|35:Ille-et-Vilaine|56:Morbihan",
+  'Centre-Val de Loire':"18:Cher|28:Eure-et-Loir|36:Indre|37:Indre-et-Loire|41:Loir-et-Cher|45:Loiret",
+  'Corse':"2A:Corse-du-Sud|2B:Haute-Corse",
+  'Grand Est':"08:Ardennes|10:Aube|51:Marne|52:Haute-Marne|54:Meurthe-et-Moselle|55:Meuse|57:Moselle|67:Bas-Rhin|68:Haut-Rhin|88:Vosges",
+  'Hauts-de-France':"02:Aisne|59:Nord|60:Oise|62:Pas-de-Calais|80:Somme",
+  'Île-de-France':"75:Paris|77:Seine-et-Marne|78:Yvelines|91:Essonne|92:Hauts-de-Seine|93:Seine-Saint-Denis|94:Val-de-Marne|95:Val-d'Oise",
+  'Normandie':"14:Calvados|27:Eure|50:Manche|61:Orne|76:Seine-Maritime",
+  'Nouvelle-Aquitaine':"16:Charente|17:Charente-Maritime|19:Corrèze|23:Creuse|24:Dordogne|33:Gironde|40:Landes|47:Lot-et-Garonne|64:Pyrénées-Atlantiques|79:Deux-Sèvres|86:Vienne|87:Haute-Vienne",
+  'Occitanie':"09:Ariège|11:Aude|12:Aveyron|30:Gard|31:Haute-Garonne|32:Gers|34:Hérault|46:Lot|48:Lozère|65:Hautes-Pyrénées|66:Pyrénées-Orientales|81:Tarn|82:Tarn-et-Garonne",
+  'Pays de la Loire':"44:Loire-Atlantique|49:Maine-et-Loire|53:Mayenne|72:Sarthe|85:Vendée",
+  "Provence-Alpes-Côte d'Azur":"04:Alpes-de-Haute-Provence|05:Hautes-Alpes|06:Alpes-Maritimes|13:Bouches-du-Rhône|83:Var|84:Vaucluse",
+  'Guadeloupe':"971:Guadeloupe",'Martinique':"972:Martinique",'Guyane':"973:Guyane",'La Réunion':"974:La Réunion",'Mayotte':"976:Mayotte"
+};
+const DEPTS={};
+Object.entries(REGIONS).forEach(([region,list])=>list.split('|').forEach(x=>{const [code,name]=x.split(':');DEPTS[code]={name,region}}));
+const CITY_DEPT={'le mans':'72','arnage':'72','changé':'72','sargé-lès-le-mans':'72','mulsanne':'72','montreuil-juigné':'49','rennes':'35'};
+function deptOf(r){
+  const own=String(r.dept||'').toUpperCase();if(DEPTS[own])return own;
+  const cp=(String(r.startLocation||'')+' '+String(r.finishLocation||'')).match(/\b\d{5}\b/);
+  if(cp){const c=cp[0].startsWith('97')?cp[0].slice(0,3):cp[0].slice(0,2);if(DEPTS[c])return c}
+  return CITY_DEPT[String(r.city||'').toLowerCase()]||'';
+}
+/* raceLoc : '' = toute la France, 'r:Région' ou 'd:72' */
+let raceLoc='',locDraft='',locOpen=new Set();
+const ICON_PIN='<svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+const ICON_DOWN='<svg class="i" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>';
+const ICON_UP='<svg class="i" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>';
+const ICON_CHECK='<svg class="i" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>';
+const ICON_CLOSE='<svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+function inLoc(r,loc){if(!loc)return true;const d=deptOf(r),v=loc.slice(2);return loc[0]==='d'?d===v:DEPTS[d]?.region===v}
+function locLabel(loc){if(!loc)return'Toute la France';const v=loc.slice(2);return loc[0]==='d'?DEPTS[v].name+' ('+v+')':v}
+/* Courses correspondant à la recherche et à la distance, avant le filtre de lieu */
+function baseRaces(){
+  const q=raceQuery.trim().toLowerCase();
+  return RACES.filter(r=>!r.custom&&(raceFilter==='all'||r.type===raceFilter)&&(!q||(r.name+' '+r.city+' '+r.event).toLowerCase().includes(q)));
+}
+function renderLocBar(){
+  const el=$('rpLoc');if(!el)return;
+  el.innerHTML=`<button type="button" class="loc-btn${raceLoc?' on':''}" id="locOpenBtn" aria-haspopup="dialog">${ICON_PIN}<span>${escapeHtml(locLabel(raceLoc))}</span>${ICON_DOWN}</button>${raceLoc?`<button type="button" class="loc-clear" id="locClearBtn" aria-label="Retirer le filtre de lieu">${ICON_CLOSE}</button>`:''}`;
+  $('locOpenBtn').onclick=openLocSheet;
+  if(raceLoc)$('locClearBtn').onclick=()=>{raceLoc='';updateRaceGrid()};
+}
+function closeLocSheet(){$('locSheet').hidden=true}
+function openLocSheet(){
+  locDraft=raceLoc;
+  const d=raceLoc[0]==='d'?DEPTS[raceLoc.slice(2)].region:raceLoc.slice(2);
+  locOpen=new Set(d?[d]:[]);
+  const sheet=$('locSheet');
+  sheet.innerHTML=`<div class="loc-panel" role="dialog" aria-modal="true" aria-label="Choisir une région ou un département">
+    <h3>Où veux-tu courir ?</h3>
+    <label class="rp-search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="locSearch" placeholder="Région, département ou numéro" autocomplete="off"></label>
+    <div class="loc-list" id="locList"></div>
+    <button type="button" class="cta loc-apply" id="locApply"></button></div>`;
+  sheet.hidden=false;
+  $('locSearch').oninput=renderLocList;
+  $('locApply').onclick=()=>{raceLoc=locDraft;closeLocSheet();updateRaceGrid()};
+  sheet.onclick=e=>{
+    if(e.target===sheet){closeLocSheet();return}
+    const t=e.target.closest('[data-toggle]');
+    if(t){const g=t.dataset.toggle;locOpen.has(g)?locOpen.delete(g):locOpen.add(g);renderLocList();return}
+    const b=e.target.closest('[data-loc]');
+    if(b){locDraft=b.dataset.loc;renderLocList()}
+  };
+  renderLocList();
+}
+/* Seuls les régions et départements ayant au moins une course sont proposés */
+function renderLocList(){
+  const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  const q=norm($('locSearch').value.trim()),base=baseRaces();
+  const count=loc=>base.filter(r=>inLoc(r,loc)).length;
+  const present=[...new Set(RACES.filter(r=>!r.custom).map(deptOf).filter(Boolean))];
+  const row=(loc,label,cls='')=>`<button type="button" class="loc-item${cls}${loc===locDraft?' sel':''}" data-loc="${escapeHtml(loc)}" aria-pressed="${loc===locDraft}"><i>${ICON_CHECK}</i><span>${escapeHtml(label)}</span><em>${count(loc)}</em></button>`;
+  let html=q?'':row('','Toute la France');
+  Object.keys(REGIONS).forEach(region=>{
+    let depts=present.filter(c=>DEPTS[c].region===region).sort((a,b)=>DEPTS[a].name.localeCompare(DEPTS[b].name,'fr'));
+    if(!depts.length)return;
+    const regionMatch=!q||norm(region).includes(q);
+    if(!regionMatch)depts=depts.filter(c=>norm(DEPTS[c].name).includes(q)||c.toLowerCase().startsWith(q));
+    if(!regionMatch&&!depts.length)return;
+    const open=!!q||locOpen.has(region);
+    html+=`<button type="button" class="loc-item" data-toggle="${escapeHtml(region)}" aria-expanded="${open}">${open?ICON_UP:ICON_DOWN}<span>${escapeHtml(region)}</span><em>${count('r:'+region)}</em></button>`;
+    if(open)html+=(regionMatch?row('r:'+region,'Toute la région',' sub'):'')+depts.map(c=>row('d:'+c,DEPTS[c].name+' ('+c+')',' sub')).join('');
+  });
+  $('locList').innerHTML=html||'<div class="empty">Aucune région ou département avec des courses.</div>';
+  const n=count(locDraft);
+  $('locApply').textContent=n?'Voir '+(n>1?'les '+n+' courses':'la course'):'Aucune course avec ces filtres';
+}
+
 /* =========================
    COURSES PERSO
 ========================= */
@@ -2089,7 +2216,7 @@ function exportGpx(){
   [est,pace].forEach(b=>b.addEventListener('click',()=>$('raceMapStats').classList.remove('mini')));
   const row=document.createElement('div');row.className='rm-acts';row.append(est,pace,gpx,tog,close);head.appendChild(row);
 })();
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('racesPage').classList.contains('show')&&!$('modal').classList.contains('show'))racesBack()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('locSheet').hidden){closeLocSheet();return}if(e.key==='Escape'&&$('racesPage').classList.contains('show')&&!$('modal').classList.contains('show'))racesBack()});
 
 /* =========================
    DEMARRAGE
