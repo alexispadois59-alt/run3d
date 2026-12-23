@@ -67,8 +67,8 @@
     "distance": 10,
     "course": "Changé",
     "surface": "Route",
-    "gpxUrl": "data/gpx/10KM_CHANGE_2026.gpx",
-    "gpxYear": 2026,
+    "gpxUrl": "data/gpx/10KM_CHANGE_2027.gpx",
+    "gpxYear": 2027,
     "sources": [
       {
         "label": "10 km de Changé — Miles Republic",
@@ -158,8 +158,8 @@
     "distance": 5,
     "course": "Changé",
     "surface": "Route",
-    "gpxUrl": "data/gpx/5KM_CHANGE_2026.gpx",
-    "gpxYear": 2026,
+    "gpxUrl": "data/gpx/5KM_CHANGE_2027.gpx",
+    "gpxYear": 2027,
     "sources": [
       {
         "label": "10 km de Changé (La Changéenne 5 km) — Miles Republic",
@@ -583,7 +583,7 @@
     "course": "Nantes (Machines de l'Île → Beaujoire)",
     "surface": "Route",
     "terrain": "Parcours urbain et festif, boucle principale du marathon, arrivée sur l'Erdre. Édition 2027 complète (liste d'attente)",
-    "gpxUrl": "data/gpx/21KM_NANTES.gpx",
+    "gpxUrl": "data/gpx/21KM_SEMI_DE_NANTES_2026.gpx",
     "gpxYear": 2026,
     "sources": [
       {
@@ -617,7 +617,7 @@
     "course": "Nantes (Machines de l'Île → Beaujoire)",
     "surface": "Route",
     "terrain": "Parcours urbain festif : places Graslin et Royale, parc de Procé, Jardin des Plantes, bords de l'Erdre, final sur la Traversante (ponton flottant de 324 m)",
-    "gpxUrl": "data/gpx/42KM_NANTES.gpx",
+    "gpxUrl": "data/gpx/42KM_MARATHON_DE_NANTES_2026.gpx",
     "gpxYear": 2026,
     "sources": [
       {
@@ -1008,6 +1008,108 @@
       {
         "label": "Parcours organisateur 2026",
         "url": "https://www.ladag.fr/parcours/"
+      }
+    ]
+  },
+  {
+    "id": 41,
+    "name": "Odysséa Nantes 10 km",
+    "event": "Odysséa Nantes",
+    "type": "10km",
+    "city": "Nantes",
+    "lat": 47.218479,
+    "lon": -1.54903,
+    "date": "2027-03-21",
+    "dateNote": "Dimanche 21 mars 2027",
+    "start": "9 h",
+    "startLocation": "Cours Saint-Pierre, Nantes",
+    "finishLocation": "Cours Saint-Pierre, Nantes",
+    "distance": 10,
+    "course": "Nantes",
+    "surface": "Route",
+    "gpxUrl": "data/gpx/10KM_ODYSSEA_2026.gpx",
+    "gpxYear": 2026,
+    "sources": [
+      {
+        "label": "Nantes Métropole — Odysséa Nantes 2027",
+        "url": "https://metropole.nantes.fr/que-faire-a-nantes/agenda/34700012_odyssea-nantes-2027"
+      }
+    ]
+  },
+  {
+    "id": 42,
+    "name": "La traversée du Layon 18 km",
+    "event": "La Perle du Layon",
+    "type": "20km",
+    "city": "Saint-Aubin-de-Luigné",
+    "lat": 47.327708,
+    "lon": -0.667874,
+    "date": "2027-07-18",
+    "dateNote": "Dimanche 18 juillet 2027 (date à confirmer par l'organisateur)",
+    "start": "9 h",
+    "unsure": true,
+    "startLocation": "Saint-Aubin-de-Luigné, Val-du-Layon",
+    "finishLocation": "Saint-Aubin-de-Luigné, Val-du-Layon",
+    "distance": 18,
+    "course": "Val-du-Layon",
+    "surface": "Trail",
+    "gpxUrl": "data/gpx/18KM_TRAIL_DU_LAYON_2026.gpx",
+    "gpxYear": 2026,
+    "sources": [
+      {
+        "label": "u-trail — La Perle du Layon",
+        "url": "https://www2.u-trail.com/agenda/courses/2085-la-perle-du-layon/format-7275/"
+      }
+    ]
+  },
+  {
+    "id": 43,
+    "name": "LA'titude 18 km",
+    "event": "Course nature Loire-Authion LA'titude",
+    "type": "20km",
+    "city": "Loire-Authion",
+    "lat": 47.422528,
+    "lon": -0.399334,
+    "date": "2027-10-17",
+    "dateNote": "Dimanche 17 octobre 2027 (date et lieu à confirmer par l'organisateur)",
+    "unsure": true,
+    "startLocation": "La Bohalle, Loire-Authion (départ 2026)",
+    "finishLocation": "La Bohalle, Loire-Authion (départ 2026)",
+    "distance": 18,
+    "course": "Loire-Authion",
+    "surface": "Trail",
+    "gpxUrl": "data/gpx/18KM_TRAIL_LA_TTITUDE_2026.gpx",
+    "gpxYear": 2026,
+    "sources": [
+      {
+        "label": "u-trail — Course et rando LA'titude",
+        "url": "https://www2.u-trail.com/agenda/courses/2764-course-et-rando-la-titude/format-8471/"
+      }
+    ]
+  },
+  {
+    "id": 44,
+    "name": "Semi-marathon Sylvanais",
+    "event": "Semi-marathon Sylvanais",
+    "type": "21km",
+    "city": "Verrières-en-Anjou",
+    "lat": 47.522657,
+    "lon": -0.459941,
+    "date": "2027-02-28",
+    "dateNote": "Dimanche 28 février 2027 (date à confirmer par l'organisateur)",
+    "start": "9 h 15",
+    "unsure": true,
+    "startLocation": "Saint-Sylvain-d’Anjou, Verrières-en-Anjou",
+    "finishLocation": "Saint-Sylvain-d’Anjou, Verrières-en-Anjou",
+    "distance": 21.1,
+    "course": "Verrières-en-Anjou",
+    "surface": "Route",
+    "gpxUrl": "data/gpx/21KM_SEMI-SYLVANAIS_2026.gpx",
+    "gpxYear": 2026,
+    "sources": [
+      {
+        "label": "Finishers — calendrier des semis à Angers",
+        "url": "https://www.finishers.com/en/activities/road-running/half-marathon/semi-marathons-dans-le-maine-et-loire/half-marathons-in-angers"
       }
     ]
   }
