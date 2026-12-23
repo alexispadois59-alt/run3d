@@ -234,6 +234,7 @@ body.race-route-active #searchBar{
 .est-splits{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:5px;margin-top:8px}
 .est-chip{padding:5px 4px 4px;border-radius:8px;background:rgba(255,255,255,.075);border-bottom:3px solid transparent;text-align:center}
 .est-chip small{display:block;font-size:10px;opacity:.6}.est-chip b{font-size:13px}
+.search-point{width:20px;height:20px;border-radius:50%;background:#7a4dff;border:3px solid #fff;box-shadow:0 0 0 6px rgba(122,77,255,.25),0 2px 8px rgba(0,0,0,.35);pointer-events:none}
 .prof-dot{width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid #7a4dff}
 .race-map-stats{width:min(600px,calc(100vw - 28px));padding:10px 12px 11px;border-radius:16px}
 .race-map-stats-kicker{display:none}
@@ -1307,7 +1308,7 @@ async function deleteSavedRoute(id){
 /* =========================
    RECHERCHE
 ========================= */
-const qEl=$('q'),resEl=$('results'),clearEl=$('qClear');let searchTimer,searchCtl,searchItems=[],searchIdx=-1;
+const qEl=$('q'),resEl=$('results'),clearEl=$('qClear');let searchTimer,searchCtl,searchItems=[],searchIdx=-1,searchedQ='',searchMarker=null;
 function getRecent(){try{return JSON.parse(localStorage.getItem('run3d_recent')||'[]')}catch{return[]}}
 function pushRecent(x){const r=getRecent().filter(a=>a.name!==x.name||a.sub!==x.sub);r.unshift(x);try{localStorage.setItem('run3d_recent',JSON.stringify(r.slice(0,5)))}catch{}}
 function closeResults(){resEl.hidden=true;searchIdx=-1}
@@ -1334,14 +1335,31 @@ async function searchPlaces(q){
       items.push({name,sub,lon:f.geometry.coordinates[0],lat:f.geometry.coordinates[1],extent:null});
       if(items.length>=7)break;
     }
-    renderResults(items,null,'Aucun résultat');
+    renderResults(items,null,'Aucun résultat');searchedQ=q;
   }catch(e){if(e.name!=='AbortError')renderResults([],null,'Recherche indisponible')}
 }
-qEl.addEventListener('input',()=>{const q=qEl.value.trim();clearEl.hidden=!qEl.value;clearTimeout(searchTimer);if(q.length<2){searchCtl?.abort();renderResults(getRecent(),'Récents');return}searchTimer=setTimeout(()=>searchPlaces(q),300)});
+qEl.addEventListener('input',()=>{searchedQ='';const q=qEl.value.trim();clearEl.hidden=!qEl.value;clearTimeout(searchTimer);if(q.length<2){searchCtl?.abort();renderResults(getRecent(),'Récents');return}searchTimer=setTimeout(()=>searchPlaces(q),300)});
 qEl.addEventListener('focus',()=>{if(qEl.value.trim().length<2)renderResults(getRecent(),'Récents')});
 qEl.addEventListener('blur',closeResults);
-resEl.addEventListener('mousedown',e=>{const li=e.target.closest('li[data-i]');if(!li)return;e.preventDefault();const x=searchItems[+li.dataset.i];qEl.value=x.name;clearEl.hidden=false;closeResults();pushRecent(x);map.flyTo({center:[x.lon,x.lat],zoom:13,speed:1.2})});
-clearEl.onclick=()=>{qEl.value='';clearEl.hidden=true;qEl.focus();renderResults(getRecent(),'Récents')};
+function clearSearchPoint(){if(searchMarker){searchMarker.remove();searchMarker=null}}
+function selectPlace(x){
+  clearTimeout(searchTimer);searchCtl?.abort();
+  qEl.value=x.name;clearEl.hidden=false;closeResults();pushRecent(x);
+  clearSearchPoint();
+  const el=document.createElement('div');el.className='search-point';el.title=x.name;
+  searchMarker=new maplibregl.Marker({element:el}).setLngLat([x.lon,x.lat]).addTo(map);
+  map.flyTo({center:[x.lon,x.lat],zoom:13,speed:1.2});
+}
+resEl.addEventListener('mousedown',e=>{const li=e.target.closest('li[data-i]');if(!li)return;e.preventDefault();selectPlace(searchItems[+li.dataset.i])});
+qEl.addEventListener('keydown',async e=>{
+  if(e.key!=='Enter')return;
+  e.preventDefault();
+  const q=qEl.value.trim();if(q.length<2)return;
+  if(searchedQ!==q){clearTimeout(searchTimer);await searchPlaces(q)}
+  if(searchedQ!==q||qEl.value.trim()!==q||!searchItems.length)return;
+  selectPlace(searchItems[0]);qEl.blur();
+});
+clearEl.onclick=()=>{qEl.value='';searchedQ='';clearEl.hidden=true;clearSearchPoint();qEl.focus();renderResults(getRecent(),'Récents')};
 
 /* =========================
    COURSES OFFICIELLES
