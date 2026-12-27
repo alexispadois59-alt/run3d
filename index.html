@@ -628,6 +628,11 @@ body.race-route-active .maplibregl-ctrl-bottom-left,body.race-route-active .mapl
 #home.folded #homeCreate{display:block;flex:none;width:52px;height:52px;min-height:0;margin:0;padding:0;border-radius:50%;font-size:0;line-height:52px}
 #home.folded #homeCreate::after{content:"+";font-size:30px;font-weight:600}
 body:not(.routing):not(.race-route-active) .maplibregl-ctrl-bottom-left,body:not(.routing):not(.race-route-active) .maplibregl-ctrl-bottom-right{bottom:calc(var(--tab) + var(--home-h) + 14px)}
+
+#profToggle{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;padding:0;border:0;background:none;color:inherit;font-weight:800;font-size:15px;cursor:pointer}
+#profToggle svg{width:20px;height:20px;color:var(--muted);transform:rotate(180deg)}
+#raceMapStats.noprof #profToggle svg{transform:none}
+#raceMapStats.noprof #raceProfile,#raceMapStats.mini #profToggle,#raceMapStats:has(#raceProfile:empty) #profToggle,#raceMapStats:has(#estOut .est-main) #profToggle{display:none!important}
 </style>
 </head>
 <body>
@@ -2228,6 +2233,14 @@ function exportGpx(){
 }
 (function(){
   const pr=document.createElement('div');pr.id='raceProfile';$('raceEstimate').before(pr);
+/* profil altimétrique : replier / déplier, choix mémorisé */
+{const t=document.createElement('button');t.type='button';t.id='profToggle';
+t.innerHTML='<span>Profil altimétrique</span><svg class="i" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>';
+pr.before(t);
+const set=folded=>{$('raceMapStats').classList.toggle('noprof',folded);t.setAttribute('aria-expanded',String(!folded))};
+let f=false;try{f=localStorage.getItem('run3d_profile_folded')==='1'}catch{}
+set(f);
+t.onclick=()=>{const v=!$('raceMapStats').classList.contains('noprof');set(v);try{localStorage.setItem('run3d_profile_folded',v?'1':'')}catch{}fitRaceRoute(null,400)};}
   const g=document.createElement('button');g.className='est-btn';g.id='gpxBtn';g.textContent='Export GPX';g.style.background='rgba(255,255,255,.14)';g.onclick=exportGpx;$('estBtn').after(g);
 })();
 (function(){
