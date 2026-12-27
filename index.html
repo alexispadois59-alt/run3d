@@ -89,7 +89,7 @@ body.routing #routePanel{transform:translate(-50%,0);opacity:1;pointer-events:au
 .card{padding:18px;border-radius:20px;background:var(--solid);border:1px solid var(--line);margin-bottom:12px}.card h3{margin:0 0 12px;font-size:16px}.kv{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid var(--line);font-size:14px}.kv:first-of-type{border-top:0}.kv span{color:var(--muted)}.kv b{text-align:right}.na{color:var(--muted);font-weight:600}
 .d-actions{display:flex;gap:10px;flex-wrap:wrap}.cta{display:flex;align-items:center;gap:8px;padding:13px 18px;border-radius:14px;background:var(--accent);color:#fff;font-weight:700;font-size:14px}.cta.secondary{background:var(--soft);color:var(--ink)}
 .src a{display:block;padding:8px 0;color:var(--accent);font-weight:600;font-size:14px;text-decoration:none;overflow-wrap:anywhere}.d-note{font-size:13px;color:var(--muted);line-height:1.45}
-#modal{position:absolute;inset:0;z-index:70;display:none;align-items:center;justify-content:center;background:rgba(10,18,26,.4);padding:20px}#modal.show{display:flex}.dialog{width:min(380px,100%);background:var(--solid);border-radius:24px;padding:22px;box-shadow:var(--shadow)max-height:85vh;display:flex;flex-direction:column;overflow:hidden;}.dialog h3{margin:0 0 6px}.dialog p{margin:0 0 16px;color:var(--muted);font-size:14px}.dialog input{width:100%;padding:13px;border-radius:13px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;margin-bottom:16px}.dialog .row{display:flex;gap:8px;justify-content:flex-end}.btn{padding:12px 18px;border-radius:13px;background:var(--soft);font-weight:700}.btn.solid{background:var(--ink);color:var(--solid)}.btn.danger{background:var(--danger);color:#fff}
+#modal{position:absolute;inset:0;z-index:70;display:none;align-items:center;justify-content:center;background:rgba(10,18,26,.4);padding:20px}#modal.show{display:flex}.dialog{width:min(380px,100%);background:var(--solid);border-radius:24px;padding:22px;box-shadow:var(--shadow);max-height:85vh;display:flex;flex-direction:column;overflow:auto;}.dialog h3{margin:0 0 6px}.dialog p{margin:0 0 16px;color:var(--muted);font-size:14px}.dialog input{width:100%;padding:13px;border-radius:13px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;margin-bottom:16px}.dialog .row{display:flex;gap:8px;justify-content:flex-end}.btn{padding:12px 18px;border-radius:13px;background:var(--soft);font-weight:700}.btn.solid{background:var(--ink);color:var(--solid)}.btn.danger{background:var(--danger);color:#fff}
 #toast{position:fixed;top:calc(16px + env(safe-area-inset-top,0px));left:50%;transform:translate(-50%,-90px);z-index:80;padding:12px 18px;border-radius:14px;background:var(--ink);color:var(--solid);font-size:14px;font-weight:600;max-width:calc(100% - 32px);transition:.3s;box-shadow:var(--shadow)}#toast.show{transform:translate(-50%,0)}
 .empty{text-align:center;color:var(--muted);padding:40px 24px}.empty strong{display:block;color:var(--ink);margin-bottom:4px}
 
@@ -2894,7 +2894,7 @@ function normalizeList(list){
   return{out,changed};
 }
 function refreshAfterSync(){
-  try{renderHistory()}catch{}
+  try{if(racesTab==='mine')renderMyRaces()}catch(e){console.warn(e)}
   try{updateRaceGrid()}catch{}
 }
 function syncWarn(e){
