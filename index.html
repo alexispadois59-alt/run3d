@@ -714,6 +714,8 @@ body.race-route-active #toast:not(.show){transform:translate(-50%,240px)}
 .rp-head>.icon-btn,.rp-head>.rp-tabs{display:none}
 #rpTitle{margin:0;font-size:34px}
 .race{border:0;border-radius:18px}.race-date{background:none}.race-date .rd-m{background:none;color:var(--accent);padding:0}
+.race>.fav{flex:none;align-self:center;width:44px;height:44px;display:grid;place-items:center;color:var(--muted)}
+.race>.fav svg{width:24px;height:24px}.race>.fav.on{color:var(--accent)}.race>.fav.on svg{fill:currentColor}
 .race.hero{grid-column:1/-1;display:block;background:#5b30e0;color:#fff;border-radius:22px;padding:20px;opacity:1}
 .hero .k{font-size:13px;font-weight:700;text-transform:uppercase}.hero .n{font-size:24px;font-weight:800;margin-top:6px}.hero .d{font-size:15px;margin-top:4px}
 .hero .go{display:inline-block;margin-top:14px;padding:12px 18px;border-radius:14px;background:#fff;color:#5b30e0;font-weight:700;font-size:15px}
@@ -1556,16 +1558,27 @@ function renderCalendar(){
     <div class="rp-grid" id="rpGrid"></div></div>`;
   $('rpSearch').oninput=e=>{raceQuery=e.target.value;updateRaceGrid()};
   $('rpChips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;raceFilter=b.dataset.f;$('rpChips').querySelectorAll('.chip').forEach(x=>x.classList.toggle('active',x===b));updateRaceGrid()};
-  $('rpGrid').onclick=e=>{const c=e.target.closest('.race');if(c)showRaceRoute(RACES.find(r=>r.id===+c.dataset.id))};
+  $('rpGrid').onclick=e=>{const h=e.target.closest('.fav');if(h){toggleFav(+h.dataset.fav);return}const c=e.target.closest('.race');if(c)showRaceRoute(RACES.find(r=>r.id===+c.dataset.id))};
   updateRaceGrid();
 }
 function isPast(r){if(!r.date)return false;const t=new Date(),n=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');return r.date<n}
+const FAV_KEY='run3d_favs';
+function getFavs(){try{const v=JSON.parse(localStorage.getItem(FAV_KEY)||'[]');return Array.isArray(v)?v:[]}catch{return[]}}
+function nextFav(){const f=getFavs();return RACES.filter(r=>f.includes(r.id)&&r.date&&!isPast(r)).sort((a,b)=>a.date.localeCompare(b.date)||a.distance-b.distance)[0]||null}
+function refreshFavs(){updateRaceGrid();window.updateHome?.()}
+function toggleFav(id){
+  const f=getFavs(),on=!f.includes(id),n=on?[...f,id]:f.filter(x=>x!==id);
+  try{localStorage.setItem(FAV_KEY,JSON.stringify(n))}catch{toast('Stockage indisponible.');return}
+  refreshFavs();window.pushFavs?.(n);
+  toast(on?'Ajoutée à tes favoris':'Retirée de tes favoris');
+}
+function favBtn(r){if(r.custom)return'';const on=getFavs().includes(r.id);return `<button type="button" class="fav${on?' on':''}" data-fav="${r.id}" aria-pressed="${on}" aria-label="Favori : ${escapeHtml(r.name)}"><svg class="i" viewBox="0 0 24 24"><path d="M12 20.500S3.500 15.500 3.500 9.200A4.700 4.700 0 0112 6.400a4.700 4.700 0 018.500 2.800c0 6.300-8.500 11.300-8.500 11.300z"/></svg></button>`}
 function raceCard(r){return `<div class="race${isPast(r)?' past':''}" tabindex="0" data-id="${r.id}">
     <div class="race-date">${r.date?`<span class="rd-m">${escapeHtml(rfmt(r.date,{month:'short'}).replace('.',''))}</span><b>${new Date(r.date+'T12:00:00').getDate()}</b><span class="yr">${r.date.slice(0,4)}</span>`:`<span class="rd-m">${r.custom?'Date':'2027'}</span><b>?</b><span class="yr">à venir</span>`}</div>
-    <div class="race-main"><div class="race-name">${escapeHtml(r.name)}</div><div class="race-city">${escapeHtml(r.city)} · ${escapeHtml(r.event)}</div><div class="race-tags"><span class="tag dist">${r.custom?r.distance.toFixed(2)+' km':KM_LABEL[r.type]}</span>${isPast(r)?'<span class="tag">Terminée</span>':''}${r.unsure?'<span class="tag warn">À confirmer</span>':''}${r.custom?`<button class="race-del" data-id="${r.id}" aria-label="Supprimer">${ICON_TRASH}</button>`:''}</div></div>
+    <div class="race-main"><div class="race-name">${escapeHtml(r.name)}</div><div class="race-city">${escapeHtml(r.city)} · ${escapeHtml(r.event)}</div><div class="race-tags"><span class="tag dist">${r.custom?r.distance.toFixed(2)+' km':KM_LABEL[r.type]}</span>${isPast(r)?'<span class="tag">Terminée</span>':''}${r.unsure?'<span class="tag warn">À confirmer</span>':''}${r.custom?`<button class="race-del" data-id="${r.id}" aria-label="Supprimer">${ICON_TRASH}</button>`:''}</div></div>${favBtn(r)}
   </div>`}
 function daysTo(iso){const t=new Date();t.setHours(12,0,0,0);return Math.round((new Date(iso+'T12:00:00')-t)/86400000)}
-function heroCard(r){const n=daysTo(r.date);return `<div class="race hero" tabindex="0" data-id="${r.id}"><div class="k">Prochaine · ${n<=0?'aujourd’hui':n===1?'demain':'dans '+n+' jours'}</div><div class="n">${escapeHtml(r.name)}</div><div class="d">${escapeHtml(rfmt(r.date,{weekday:'long',day:'numeric',month:'long'}))} · ${escapeHtml(r.start||'')}${r.unsure?' · à confirmer':''}</div><span class="go">Voir le parcours</span></div>`}
+function heroCard(r){const n=daysTo(r.date);return `<div class="race hero" tabindex="0" data-id="${r.id}"><div class="k">Ma prochaine course · ${n<=0?'aujourd’hui':n===1?'demain':'dans '+n+' jours'}</div><div class="n">${escapeHtml(r.name)}</div><div class="d">${escapeHtml(rfmt(r.date,{weekday:'long',day:'numeric',month:'long'}))} · ${escapeHtml(r.start||'')}${r.unsure?' · à confirmer':''}</div><span class="go">Voir le parcours</span></div>`}
 function updateRaceGrid(){
   if(!$('rpGrid'))return;
   const list=baseRaces().filter(r=>inLoc(r,raceLoc));
@@ -1577,8 +1590,8 @@ function updateRaceGrid(){
   const undated=list.filter(r=>!r.date);
   const past=list.filter(r=>r.date&&isPast(r)).sort((a,b)=>byDate(b,a));
   let html='',y='',m='';
-  if(upcoming.length)html+=heroCard(upcoming[0]);
-  upcoming.slice(1).forEach(r=>{
+  const fav=nextFav();if(fav)html+=heroCard(fav);
+  upcoming.forEach(r=>{
     const yy=r.date.slice(0,4),mm=r.date.slice(0,7);
     if(yy!==y){html+=`<div class="rp-year">${yy}</div>`;y=yy;m=''}
     if(mm!==m){html+=`<div class="rp-month">${cap(rfmt(r.date,{month:'long'}))}</div>`;m=mm}
@@ -3112,11 +3125,24 @@ function openNewPassword(){
   };
 }
 
+/* Favoris : liés au compte */
+window.pushFavs=async list=>{
+  if(!sb||!sbUser)return;
+  const {error}=await sb.auth.updateUser({data:{run3d_favs:list}});
+  if(error)syncWarn(error);
+};
+async function pullFavs(){
+  const {data,error}=await sb.auth.getUser();if(error)throw error;
+  const cloud=data.user?.user_metadata?.run3d_favs;
+  if(Array.isArray(cloud)){lsApply(FAV_KEY,cloud);refreshFavs()}
+  else if(getFavs().length)await window.pushFavs(getFavs());
+}
+
 /* Quand on se déconnecte, on retire les données perso de cet appareil (ordinateur partagé) */
 function wipeLocalPersonal(uid){
-  [...SYNC_TABLES.map(t=>t.key),...SETTING_KEYS].forEach(k=>lsApply(k,null));
+  [...SYNC_TABLES.map(t=>t.key),...SETTING_KEYS,FAV_KEY].forEach(k=>lsApply(k,null));
   if(uid)SYNC_TABLES.forEach(t=>lsApply(`run3d_synced_${uid}_${t.table}`,null));
-  refreshAfterSync();
+  refreshAfterSync();window.updateHome?.();
 }
 
 if(sb){
@@ -3130,6 +3156,7 @@ if(sb){
         if(lastUid!==sbUser.id){
           lastUid=sbUser.id;sbReady=false;
           try{await pullMerge();sbReady=true;if(event==='SIGNED_IN')toast('Synchronisé')}catch(e){syncWarn(e);sbReady=true}
+          pullFavs().catch(syncWarn);
         }
       }else{
         const uid=lastUid;sbUser=null;lastUid=null;sbReady=false;updateAccountButton();
@@ -3162,8 +3189,9 @@ updateAccountButton();
   };
   let next=null;
   window.updateHome=()=>{
-    next=RACES.filter(r=>r.date&&!isPast(r)).sort((a,b)=>a.date.localeCompare(b.date)||a.distance-b.distance)[0]||null;
-    $('homeNext').textContent=next?'Prochaine course : '+next.event+', '+rfmt(next.date,{day:'numeric',month:'long'})+' ›':'';
+    next=nextFav();
+    $('homeNext').textContent=next?'Ma prochaine course : '+next.event+', '+rfmt(next.date,{day:'numeric',month:'long'})+' ›':'';
+    $('homeNext').hidden=!next;
     document.documentElement.style.setProperty('--home-h',($('home').offsetHeight||190)+'px');
   };
   $('homeNext').onclick=()=>next&&showRaceRoute(next);
