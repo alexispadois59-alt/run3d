@@ -593,6 +593,21 @@ body.race-route-active .maplibregl-ctrl-bottom-left,body.race-route-active .mapl
 #raceMapStats:has(#estOut .est-main) .rm-tog,body:has(#estOut .est-main) #raceBack,body:has(#estOut .est-main) #raceFav{display:none!important}
 #raceMapStats:has(#estOut .est-main) .race-map-stat-grid span,#raceMapStats:has(#estOut .est-main) .race-map-stats-sub{color:#a8a3b8}
 #raceMapStats:has(#estOut .est-main) .race-map-stat-grid{border-color:rgba(255,255,255,.12)}
+
+/* ===== Mes parcours ===== */
+.my-sort{display:flex;gap:8px;margin-bottom:12px}
+.my-sort button{height:36px;padding:0 15px;border:0;border-radius:18px;background:var(--soft);color:var(--ink);font-weight:700;font-size:13px}
+.my-sort button[aria-pressed=true]{background:var(--accent);color:#fff}
+.my-card{display:flex;gap:12px;padding:12px;border-radius:18px;background:var(--solid);border:1px solid var(--line);cursor:pointer;min-width:0}
+.my-thumb{width:96px;height:96px;flex:none;border-radius:14px;background:rgba(122,77,255,.1);fill:none;stroke-linecap:round;stroke-linejoin:round}
+.my-thumb .rd{stroke:var(--solid);stroke-width:5}.my-thumb .halo{stroke:var(--solid);stroke-width:7}.my-thumb .trk{stroke:var(--accent);stroke-width:3.5}
+.my-body{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between}
+.my-top{display:flex;justify-content:space-between;gap:6px}.my-top>div{min-width:0}
+.my-card h3{margin:0;font-size:16px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.my-card p{margin:2px 0 0;font-size:12px;color:var(--muted)}
+.my-del{width:36px;height:36px;flex:none;border:0;background:none;color:var(--muted);display:grid;place-items:center}.my-del svg{width:18px;height:18px}
+.my-card dl{display:flex;justify-content:space-between;margin:8px 0 0}.my-card dt{font-size:11px;color:var(--muted)}.my-card dd{margin:0;font-size:15px;font-weight:700;white-space:nowrap}
+.my-new{display:block;position:sticky;bottom:12px;width:100%;max-width:420px;height:50px;margin:16px auto 0;border:0;border-radius:16px;background:var(--accent);color:#fff;font-weight:800;font-size:15px;box-shadow:var(--shadow)}
 </style>
 </head>
 <body>
@@ -1024,19 +1039,39 @@ async function saveCurrentRoute(){if(customRaceMode)return saveCustomRace();
   try{localStorage.setItem('run3d_routes',JSON.stringify(h));}catch{toast('Stockage indisponible.');return}
   cancelRoute();clearRoute();toast('Parcours sauvegardé');
 }
+let mySort='recent';
+function routeThumb(c){
+  let d='';
+  if(c&&c.length>1){
+    const step=Math.max(1,Math.floor(c.length/120)),pts=c.filter((_,i)=>i%step===0||i===c.length-1);
+    const k=Math.cos(pts[0][1]*Math.PI/180),xs=pts.map(p=>p[0]*k),ys=pts.map(p=>p[1]);
+    const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),f=72/(Math.max(x1-x0,y1-y0)||1);
+    d=pts.map((_,i)=>(i?'L':'M')+(48+(xs[i]-(x0+x1)/2)*f).toFixed(1)+' '+(48-(ys[i]-(y0+y1)/2)*f).toFixed(1)).join('');
+  }
+  return `<svg class="my-thumb" viewBox="0 0 96 96" aria-hidden="true"><path class="rd" d="M-5 30L101 58M28-5L62 101"/><path class="halo" d="${d}"/><path class="trk" d="${d}"/></svg>`;
+}
 function renderMyRaces(){
-  const saved=getSavedRoutes().map(r=>({t:'s',r})),custom=getCustomRaces().map(r=>({t:'c',r}));
-  const items=saved.concat(custom).sort((x,y)=>(+y.r.id||0)-(+x.r.id||0));
+  const items=getSavedRoutes().map(r=>({t:'s',r})).concat(getCustomRaces().map(r=>({t:'c',r})));
+  const val={recent:r=>+r.id||0,dist:r=>+r.distance||0,up:r=>+r.ascent||0}[mySort];
+  items.sort((x,y)=>val(y.r)-val(x.r));
   $('rpBody').innerHTML=`<div class="rp-wrap">
-    <div class="my-list" id="myList"></div></div>`;
+    ${items.length>1?`<div class="my-sort">${[['recent','Récents'],['dist','Distance'],['up','Dénivelé']].map(([k,l])=>`<button type="button" data-s="${k}" aria-pressed="${k===mySort}">${l}</button>`).join('')}</div>`:''}
+    <div class="my-list" id="myList"></div>
+    <button type="button" class="my-new" id="myNew">Créer un parcours</button></div>`;
+  $('myNew').onclick=()=>{closeRaces();startRoute()};
+  $('rpBody').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{mySort=b.dataset.s;renderMyRaces()});
   const list=$('myList');
-  if(!items.length){list.innerHTML=`<div class="empty" style="grid-column:1/-1"><div style="font-size:34px">${ICON_RUN}</div><strong>Aucune course créée</strong>Créez votre premier parcours depuis l’onglet Carte.</div>`;return}
-  list.onclick=e=>{const x=e.target.closest('.race-del');if(x){e.stopPropagation();deleteCustomRace(+x.dataset.id);return}const c=e.target.closest('.race');if(c)showRaceRoute(getCustomRaces().find(r=>r.id===+c.dataset.id))};
+  if(!items.length){list.innerHTML=`<div class="empty" style="grid-column:1/-1"><div style="font-size:34px">${ICON_RUN}</div><strong>Aucun parcours</strong>Créez votre premier parcours.</div>`;return}
   items.forEach(({t,r})=>{
-    if(t==='c'){list.insertAdjacentHTML('beforeend',raceCard(r));return}
-    const el=document.createElement('div');el.className='h-item';
-    el.innerHTML=`<div class="h-body"><div class="h-name">${escapeHtml(r.name)}</div><div class="h-date">${escapeHtml(r.date||'')} à ${escapeHtml(r.time||'')}</div><div class="h-stats"><span>${Number(r.distance||0).toFixed(2)} km</span><span><em>D+</em>${r.ascent??'—'} m</span><span><em>D−</em>${r.descent??'—'} m</span></div></div><button class="h-del">${ICON_TRASH}</button>`;
-    el.onclick=()=>showSavedRoute(r);el.querySelector('.h-del').onclick=e=>{e.stopPropagation();deleteSavedRoute(r.id)};list.appendChild(el);
+    const custom=t==='c',m=v=>v==null?'—':v+' m';
+    const when=custom?[r.date?rfmt(r.date,{day:'numeric',month:'long',year:'numeric'}):'Date à confirmer',r.city!=='—'&&r.city].filter(Boolean).join(' · '):[r.date,r.time].filter(Boolean).join(' à ');
+    const el=document.createElement('article');el.className='my-card';el.tabIndex=0;
+    el.innerHTML=`${routeThumb(r.coordinates)}<div class="my-body"><div class="my-top"><div><h3>${escapeHtml(r.name)}</h3><p>${escapeHtml(when)}</p></div><button type="button" class="my-del" aria-label="Supprimer ${escapeHtml(r.name)}">${ICON_TRASH}</button></div>
+      <dl><div><dt>Distance</dt><dd>${Number(r.distance||0).toFixed(2)} km</dd></div><div><dt>D+</dt><dd>${m(r.ascent)}</dd></div><div><dt>D−</dt><dd>${m(r.descent)}</dd></div></dl></div>`;
+    const open=()=>custom?showRaceRoute(r):showSavedRoute(r);
+    el.onclick=open;el.onkeydown=e=>{if(e.target===el&&e.key==='Enter')open()};
+    el.querySelector('.my-del').onclick=e=>{e.stopPropagation();(custom?deleteCustomRace:deleteSavedRoute)(r.id)};
+    list.appendChild(el);
   });
 }
 function showSavedRoute(r){
