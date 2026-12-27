@@ -395,7 +395,7 @@
     "distance": 5,
     "course": "Château-Gontier-sur-Mayenne",
     "surface": "Route",
-    "gpxUrl": "data/gpx/5KM_CHATEAU_GONTIER.gpx",
+    "gpxUrl": "data/gpx/5KM_CHATEAU_GONTIER_2026.gpx",
     "gpxYear": 2026,
     "sources": []
   },
@@ -416,7 +416,7 @@
     "distance": 10,
     "course": "Château-Gontier-sur-Mayenne",
     "surface": "Route",
-    "gpxUrl": "data/gpx/10KM_CHATEAU_GONTIER.gpx",
+    "gpxUrl": "data/gpx/10KM_CHATEAU_GONTIER_2026.gpx",
     "gpxYear": 2026,
     "sources": []
   },
@@ -437,7 +437,7 @@
     "distance": 5,
     "course": "La Suze-sur-Sarthe",
     "surface": "Route",
-    "gpxUrl": "data/gpx/5KM_LA_SUZE_SUR_SARTHE.gpx",
+    "gpxUrl": "data/gpx/5KM_LA_SUZE_SUR_SARTHE_2026.gpx",
     "gpxYear": 2026,
     "sources": []
   },
@@ -458,7 +458,7 @@
     "distance": 10,
     "course": "La Suze-sur-Sarthe",
     "surface": "Route",
-    "gpxUrl": "data/gpx/10KM_LA_SUZE_SUR_SARTHE.gpx",
+    "gpxUrl": "data/gpx/10KM_LA_SUZE_SUR_SARTHE_2026.gpx",
     "gpxYear": 2026,
     "sources": []
   },
@@ -479,7 +479,7 @@
     "distance": 5,
     "course": "Souligné-sous-Ballon",
     "surface": "Route",
-    "gpxUrl": "data/gpx/5KM_SOULIGNE_SOUS_BALLON.gpx",
+    "gpxUrl": "data/gpx/5KM_SOULIGNE_SOUS_BALLON_2026.gpx",
     "gpxYear": 2026,
     "sources": []
   },
@@ -500,7 +500,7 @@
     "distance": 10,
     "course": "Souligné-sous-Ballon",
     "surface": "Route",
-    "gpxUrl": "data/gpx/10KM_SOULIGNE_SOUS_BALLON.gpx",
+    "gpxUrl": "data/gpx/10KM_SOULIGNE_SOUS_BALLON_2026.gpx",
     "gpxYear": 2026,
     "sources": []
   },
@@ -521,7 +521,7 @@
     "distance": 10,
     "course": "Le Lude",
     "surface": "Route et chemins",
-    "gpxUrl": "data/gpx/10KM_LE_LUDE.gpx",
+    "gpxUrl": "data/gpx/10KM_LE_LUDE_2026.gpx",
     "gpxYear": 2026,
     "sources": []
   },
@@ -651,7 +651,7 @@
     "course": "Nantes (boucle depuis les Machines de l'Île)",
     "surface": "Route",
     "terrain": "10 km nocturne en ville, départ et arrivée aux Machines de l'Île. Édition 2027 complète (liste d'attente)",
-    "gpxUrl": "data/gpx/10KM_NANTES_FOULEES_DE_LELEPHANT.gpx",
+    "gpxUrl": "data/gpx/10KM_NANTES_FOULEES_DE_LELEPHANT_2026.gpx",
     "gpxYear": 2026,
     "sources": [
       {
@@ -1078,7 +1078,7 @@
     "distance": 18,
     "course": "Loire-Authion",
     "surface": "Trail",
-    "gpxUrl": "data/gpx/18KM_TRAIL_LA_TTITUDE_2026.gpx",
+    "gpxUrl": "data/gpx/18KM_TRAIL_LA'TTITUDE_2026.gpx",
     "gpxYear": 2026,
     "sources": [
       {
@@ -1104,7 +1104,7 @@
     "distance": 21.1,
     "course": "Verrières-en-Anjou",
     "surface": "Route",
-    "gpxUrl": "data/gpx/21KM_SEMI-SYLVANAIS_2026.gpx",
+    "gpxUrl": "data/gpx/21KM SEMI-SYLVANAIS_2026.gpx",
     "gpxYear": 2026,
     "sources": [
       {
