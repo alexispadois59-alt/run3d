@@ -118,89 +118,16 @@ body.routing #routePanel{transform:translate(-50%,0);opacity:1;pointer-events:au
 
 
 /* Overlay statistiques du parcours de course */
-.race-map-stats{
-  position:fixed;
-  z-index:50;
-  top:14px;
-  left:50%;
-  transform:translateX(-50%);
-  width:min(760px,calc(100vw - 28px));
-  box-sizing:border-box;
-  padding:14px 16px 15px;
-  border:1px solid rgba(255,255,255,.18);
-  border-radius:18px;
-  background:rgba(18,20,24,.94);
-  color:#fff;
-  box-shadow:0 10px 35px rgba(0,0,0,.28);
-  backdrop-filter:blur(14px);
-}
-.race-map-stats-head{
-  display:flex;
-  align-items:flex-start;
-  justify-content:space-between;
-  gap:16px;
-}
-.race-map-stats-kicker{
-  font-size:11px;
-  font-weight:800;
-  letter-spacing:.12em;
-  opacity:.62;
-  margin-bottom:3px;
-}
-.race-map-stats-title{
-  font-size:18px;
-  font-weight:850;
-  line-height:1.15;
-}
-.race-map-stats-sub{
-  margin-top:3px;
-  font-size:12px;
-  opacity:.68;
-}
-.race-map-stats-close{
-  flex:0 0 auto;
-  width:34px;
-  height:34px;
-  border:0;
-  border-radius:10px;
-  background:rgba(255,255,255,.1);
-  color:#fff;
-  font-size:23px;
-  line-height:1;
-  cursor:pointer;
-}
-.race-map-stat-grid{
-  display:grid;
-  grid-template-columns:repeat(5,1fr);
-  gap:7px;
-  margin-top:12px;
-}
-.race-map-stat-grid>div{
-  min-width:0;
-  padding:9px 8px;
-  border-radius:11px;
-  background:rgba(255,255,255,.075);
-  text-align:center;
-}
-.race-map-stat-grid strong{
-  display:block;
-  font-size:16px;
-  font-weight:850;
-  white-space:nowrap;
-}
-.race-map-stat-grid span{
-  display:block;
-  margin-top:2px;
-  font-size:11px;
-  opacity:.6;
-  white-space:nowrap;
-}
-@media(max-width:620px){
-  .race-map-stats{top:8px;padding:11px 11px 12px;border-radius:15px}
-  .race-map-stats-title{font-size:16px}
-  .race-map-stat-grid{grid-template-columns:repeat(3,1fr)}
-  .race-map-stat-grid strong{font-size:14px}
-}
+
+
+
+
+
+
+
+
+
+
 
 
 /* Quand le panneau du parcours est affiché, la recherche disparaît pour laisser toute la place à la carte. */
@@ -226,7 +153,7 @@ body.race-route-active #searchBar{
 #estOut{flex:1;min-width:180px}.est-main{font-size:20px;font-weight:850}.est-sub{font-size:12px;opacity:.7;margin-top:2px}
 .est-exact{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px;margin:8px 0;padding:9px 11px;border-radius:11px;background:rgba(122,77,255,.18);border:1px solid rgba(160,130,255,.35)}
 .est-exact span{font-size:11px;font-weight:800}.est-exact strong{grid-row:1/3;grid-column:2;font-size:19px}.est-exact small{font-size:11px;opacity:.72}
-.race-map-stats{max-height:85vh;overflow:auto}
+
 #raceProfile{margin-top:12px}
 .est-splits{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:5px;margin-top:8px}
 .est-chip{padding:5px 4px 4px;border-radius:8px;background:rgba(255,255,255,.075);border-bottom:3px solid transparent;text-align:center}
@@ -236,22 +163,22 @@ body.race-route-active #searchBar{
 @keyframes pinDrop{from{opacity:0;transform:translateY(-18px)}70%{opacity:1;transform:translateY(0) scale(1.06,.94)}to{transform:none}}
 @media(prefers-reduced-motion:reduce){.search-pin svg{animation:none}}
 .prof-dot{width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid #7a4dff}
-.race-map-stats{width:min(600px,calc(100vw - 28px));padding:10px 12px 11px;border-radius:16px}
-.race-map-stats-kicker{display:none}
-.race-map-stats-head{align-items:center;gap:10px}
-.race-map-stats-head>div:first-child{min-width:0;flex:1}
-.race-map-stats-title{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.race-map-stats-sub{font-size:11px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rm-acts{display:flex;align-items:center;gap:6px;flex:none}
-.rm-acts .est-btn{padding:7px 11px;font-size:12px}
-.race-map-stats-close,.rm-tog{width:30px;height:30px;border-radius:9px;font-size:20px}
-.rm-tog{border:0;background:rgba(255,255,255,.1);color:#fff;cursor:pointer;display:grid;place-items:center;transition:transform .2s}
-.race-map-stats.mini .rm-tog{transform:rotate(180deg)}
-.race-map-stats.mini .race-map-stat-grid,.race-map-stats.mini #raceProfile,.race-map-stats.mini #raceEstimate{display:none}
-.race-map-stat-grid{grid-template-columns:repeat(5,1fr)!important;gap:5px;margin-top:8px}
-.race-map-stat-grid>div{padding:5px 4px;border-radius:9px}
-.race-map-stat-grid strong{font-size:13px!important}
-.race-map-stat-grid span{font-size:10px;margin-top:0}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 #raceProfile{margin-top:8px}
 #raceProfile svg{height:40px!important}
 #profReadout{font-size:11px;margin-top:2px}
@@ -290,116 +217,7 @@ body.race-route-active #toast{top:auto;bottom:calc(16px + env(safe-area-inset-bo
 body.race-route-active #toast:not(.show){transform:translate(-50%,140px)}
 .rp-tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.rp-tools .cta{flex:1 1 auto;justify-content:center;padding:11px 14px;font-size:13px}.cta.alt{background:var(--soft);color:var(--ink)}
 
-/* Correctif mobile final : panneau entier visible, sans largeur cachée */
-@media (max-width:620px){
-  #raceMapStats.race-map-stats{
-    position:fixed!important;
-    top:max(6px,env(safe-area-inset-top,0px))!important;
-    left:6px!important;
-    right:auto!important;
-    transform:none!important;
-    width:calc(100vw - 12px)!important;
-    max-width:none!important;
-    min-width:0!important;
-    margin:0!important;
-    padding:9px!important;
-    box-sizing:border-box!important;
-    overflow-x:hidden!important;
-    overflow-y:auto!important;
-  }
-  #raceMapStats .race-map-stats-head{
-    display:block!important;
-    width:100%!important;
-    min-width:0!important;
-  }
-  #raceMapStats .race-map-stats-head>div:first-child{
-    display:block!important;
-    width:100%!important;
-    min-width:0!important;
-  }
-  #raceMapStats .race-map-stats-title,
-  #raceMapStats .race-map-stats-sub{
-    display:block!important;
-    width:100%!important;
-    max-width:100%!important;
-    white-space:nowrap!important;
-    overflow:hidden!important;
-    text-overflow:ellipsis!important;
-  }
-  #raceMapStats .race-map-stats-title{font-size:14px!important}
-  #raceMapStats .race-map-stats-sub{font-size:11px!important;margin-top:1px!important}
-  #raceMapStats .rm-acts{
-    display:flex!important;
-    width:100%!important;
-    min-width:0!important;
-    margin-top:7px!important;
-    gap:5px!important;
-    align-items:center!important;
-  }
-  #raceMapStats .rm-acts .est-btn{
-    flex:1 1 0!important;
-    min-width:0!important;
-    width:auto!important;
-    padding:7px 5px!important;
-    font-size:11px!important;
-    white-space:nowrap!important;
-  }
-  #raceMapStats .race-map-stats-close,
-  #raceMapStats .rm-tog{
-    flex:0 0 40px!important;
-    width:40px!important;
-    min-width:40px!important;
-    height:40px!important;
-  }
-  #raceMapStats .race-map-stat-grid{
-    display:grid!important;
-    width:100%!important;
-    min-width:0!important;
-    max-width:100%!important;
-    grid-template-columns:repeat(6,minmax(0,1fr))!important;
-    gap:5px!important;
-    margin:8px 0 0!important;
-    padding:0!important;
-    overflow:hidden!important;
-  }
-  #raceMapStats .race-map-stat-grid>div{
-    display:block!important;
-    width:auto!important;
-    min-width:0!important;
-    max-width:none!important;
-    margin:0!important;
-    padding:6px 2px!important;
-    box-sizing:border-box!important;
-  }
-  #raceMapStats .race-map-stat-grid>div:nth-child(1),
-  #raceMapStats .race-map-stat-grid>div:nth-child(2),
-  #raceMapStats .race-map-stat-grid>div:nth-child(3){grid-column:span 2!important}
-  #raceMapStats .race-map-stat-grid>div:nth-child(4),
-  #raceMapStats .race-map-stat-grid>div:nth-child(5){grid-column:span 3!important}
-  #raceMapStats .race-map-stat-grid strong{
-    display:block!important;
-    width:100%!important;
-    font-size:12px!important;
-    white-space:nowrap!important;
-    overflow:visible!important;
-    text-overflow:clip!important;
-  }
-  #raceMapStats .race-map-stat-grid span{
-    display:block!important;
-    width:100%!important;
-    font-size:10px!important;
-    line-height:1.1!important;
-    white-space:normal!important;
-  }
-}
 
-.pace-btn{background:rgba(255,255,255,.14)!important;color:#fff!important}
-@media(max-width:620px){
-  #raceMapStats .rm-acts{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:5px!important}
-  #raceMapStats .rm-acts #estBtn,#raceMapStats .rm-acts #paceBtn{grid-column:span 3!important;white-space:normal!important;line-height:1.15!important;min-height:34px!important}
-  #raceMapStats .rm-acts #gpxBtn{grid-column:span 4!important}
-  #raceMapStats .rm-acts .rm-tog,#raceMapStats .rm-acts .race-map-stats-close{grid-column:span 1!important}
-}
 
 .chrono-detail-btn{width:100%;margin:9px 0 5px;padding:9px 12px;border-radius:11px;background:rgba(122,77,255,.18);border:1px solid rgba(160,130,255,.38);color:#fff;font-weight:800;font-size:12px}
 .chrono-details{display:none;margin:5px 0 9px;border:1px solid rgba(255,255,255,.12);border-radius:12px;overflow:hidden;background:rgba(0,0,0,.12)}
@@ -739,6 +557,42 @@ body.race-route-active #toast:not(.show){transform:translate(-50%,240px)}
 #raceMapStats:has(#estOut .est-main) .est-main+.est-sub{display:block;font-size:15px;color:#b9a5ff;opacity:1}
 #raceMapStats:has(#estOut .est-main) .est-tbl,#raceMapStats:has(#estOut .est-main) .chrono-details{text-align:left}
 #raceMapStats:has(#estOut .est-main) #chronoEdit{display:block;order:3;margin-top:18px}
+
+/* ===== Fiche course / parcours ===== */
+#raceBack,#raceFav{display:none}
+#raceMapStats.race-map-stats{position:fixed;z-index:63;left:0;right:0;bottom:0;margin:0 auto;width:100%;max-width:520px;max-height:62dvh;overflow-x:hidden;overflow-y:auto;background:var(--solid);color:var(--ink);border-radius:26px 26px 0 0;box-shadow:var(--shadow);padding:0 20px}
+#raceMapStats[hidden]{display:none}
+.rm-tog{display:block;width:100%;height:26px;border:0;background:none;cursor:pointer}
+.rm-tog::before{content:"";display:block;width:38px;height:5px;border-radius:3px;margin:auto;background:var(--line)}
+.rm-tog svg,.race-map-stats-kicker,.race-map-stats-close{display:none}
+.rm-badge{display:inline-block;padding:4px 10px;border-radius:8px;background:rgba(122,77,255,.13);color:var(--accent);font-weight:700;font-size:12px}
+.race-map-stats-title{margin-top:8px;font-size:24px;font-weight:800;line-height:1.15}
+.race-map-stats-sub{margin-top:2px;font-size:14px;color:var(--muted)}
+.race-map-stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0;padding:12px 0;border-block:1px solid var(--line)}
+.race-map-stat-grid>div{display:flex;flex-direction:column-reverse}
+.race-map-stat-grid strong{font-size:18px;white-space:nowrap}
+.race-map-stat-grid span{font-size:12px;color:var(--muted)}
+#raceMapStats #raceProfile{margin:0}
+#raceMapStats #raceProfile svg{height:70px!important}
+.rm-acts{position:sticky;bottom:0;display:flex;flex-wrap:wrap;gap:8px;background:var(--solid);padding:12px 0 calc(16px + env(safe-area-inset-bottom,0px))}
+#raceMapStats .rm-acts .est-btn{flex:1;min-height:48px;border-radius:14px;font-size:15px;background:rgba(122,77,255,.13)!important;color:var(--accent)!important}
+#raceMapStats .rm-acts #estBtn{flex-basis:100%;background:var(--accent)!important;color:#fff!important}
+#raceMapStats.mini .race-map-stat-grid,#raceMapStats.mini #raceProfile,#raceMapStats.mini #raceEstimate{display:none}
+body.race-route-active #top,body.race-route-active #tabbar{display:none}
+body.race-route-active #raceBack,body.race-route-active #raceFav:not([hidden]){display:grid;place-items:center;position:fixed;z-index:55;top:calc(14px + env(safe-area-inset-top,0px));width:44px;height:44px;border-radius:50%;border:0;background:var(--solid);color:var(--ink);box-shadow:var(--shadow);cursor:pointer}
+body.race-route-active #raceBack{left:14px}
+body.race-route-active #raceFav{right:14px}
+#raceFav.on{color:var(--accent)}#raceFav.on svg{fill:currentColor}
+body.race-route-active #controls{top:calc(68px + env(safe-area-inset-top,0px));bottom:auto}
+body.race-route-active .maplibregl-ctrl-bottom-left,body.race-route-active .maplibregl-ctrl-bottom-right{bottom:var(--sheet-h,0px)}
+body.race-route-active #toast{top:calc(18px + env(safe-area-inset-top,0px));bottom:auto}
+body.race-route-active #toast:not(.show){transform:translate(-50%,-140px)}
+@media(min-width:900px){#raceMapStats.race-map-stats{left:14px;right:auto;bottom:14px;margin:0;width:400px;max-height:calc(100dvh - 90px);border-radius:22px}
+body.race-route-active .maplibregl-ctrl-bottom-left,body.race-route-active .maplibregl-ctrl-bottom-right{bottom:0}}
+#raceMapStats:has(#estOut .est-main){color:#fff!important}
+#raceMapStats:has(#estOut .est-main) .rm-tog,body:has(#estOut .est-main) #raceBack,body:has(#estOut .est-main) #raceFav{display:none!important}
+#raceMapStats:has(#estOut .est-main) .race-map-stat-grid span,#raceMapStats:has(#estOut .est-main) .race-map-stats-sub{color:#a8a3b8}
+#raceMapStats:has(#estOut .est-main) .race-map-stat-grid{border-color:rgba(255,255,255,.12)}
 </style>
 </head>
 <body>
@@ -1271,14 +1125,25 @@ function refreshLiveEnd(){
 }
 /* Cadre tout le parcours sous le panneau de stats (hauteur mesurée) et à gauche des boutons */
 let raceFitCoords=null;
+function syncRaceSheet(){
+  const r=window.displayedRaceRoute,badge=$('rmBadge'),fav=$('raceFav');
+  if(!r||!badge)return;
+  const n=r.date?daysTo(r.date):null;
+  badge.textContent=r.custom&&!r.date?'Parcours perso':n===null?'Date à confirmer':n<0?'Terminée':n===0?'Aujourd’hui':n===1?'Demain':'Course dans '+n+' jours';
+  fav.hidden=!!r.custom;
+  const on=!r.custom&&getFavs().includes(r.id);fav.classList.toggle('on',on);fav.setAttribute('aria-pressed',on);
+  if(!r.custom)$('raceMapStatsSub').textContent=[r.date&&rfmt(r.date,{day:'numeric',month:'long',year:'numeric'}),r.start,r.surface,r.unsure&&'à confirmer',r.gpxYear&&'tracé '+r.gpxYear].filter(Boolean).join(' · ');
+}
 function fitRaceRoute(coords,duration=800){
   if(coords)raceFitCoords=coords;
   if(!raceFitCoords||raceFitCoords.length<2)return;
   const b=new maplibregl.LngLatBounds();raceFitCoords.forEach(c=>b.extend(c));
+  syncRaceSheet();
   const panel=$('raceMapStats'),cont=map.getContainer(),mh=cont.clientHeight,mw=cont.clientWidth;
-  let top=panel&&!panel.hidden?Math.round(panel.getBoundingClientRect().bottom)+14:70;
-  top=Math.min(top,Math.round(mh*.6));
-  map.fitBounds(b,{padding:{top,bottom:40,left:Math.min(40,Math.round(mw*.06)),right:mw<620?66:84},maxZoom:16,duration});
+  const h=panel&&!panel.hidden?panel.offsetHeight:0,side=mw>=900;
+  document.documentElement.style.setProperty('--sheet-h',h+'px');
+  const padding=side?{top:80,bottom:50,left:h?450:50,right:90}:{top:76,bottom:Math.min(h+70,Math.round(mh*.7)),left:28,right:72};
+  map.fitBounds(b,{padding,pitch:0,bearing:0,maxZoom:16,duration});
 }
 let kmPins=[],kmShowAll=false;
 function clearKmPins(){kmPins.forEach(m=>m.remove());kmPins=[]}
@@ -2262,7 +2127,7 @@ function drawProfile(p){
   const el=$('raceProfile');
   const Dk=parseFloat($('raceMapDistance').textContent)||p.total/1000,kst=Dk<=12?1:Dk<=25?2:5;let ticks='';
   for(let k=kst;k<Dk-kst*.35;k+=kst)ticks+=`<span style="left:${(k/Dk*100).toFixed(2)}%">${k}</span>`;
-  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="width:100%;height:70px;display:block;touch-action:none;cursor:crosshair">${segs}</svg><div class="km-axis" aria-hidden="true">${ticks}</div><div class="est-sub" id="profReadout">Profil · bleu : descente, vert : plat, jaune à rouge : montée</div>`;
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="width:100%;height:70px;display:block;touch-action:none;cursor:crosshair"><path d="M0 ${H}${p.d.map((_,i)=>'L'+X(i)+' '+Y(i)).join('')}L${W} ${H}Z" fill="#7a4dff" fill-opacity=".12"/>${segs}</svg><div class="km-axis" aria-hidden="true">${ticks}</div><div class="est-sub" id="profReadout">Bleu : descente, vert : plat, jaune à rouge : montée</div>`;
   if(window.displayedRaceRoute)fitRaceRoute(null,500);
   const svg=el.firstChild,out=$('profReadout');
   svg.onpointermove=ev=>{const r=svg.getBoundingClientRect(),i=Math.max(0,Math.min(p.d.length-1,Math.round((ev.clientX-r.left)/r.width*(p.d.length-1))));
@@ -2309,13 +2174,17 @@ function exportGpx(){
   const g=document.createElement('button');g.className='est-btn';g.id='gpxBtn';g.textContent='Export GPX';g.style.background='rgba(255,255,255,.14)';g.onclick=exportGpx;$('estBtn').after(g);
 })();
 (function(){
-  const head=document.querySelector('#raceMapStats .race-map-stats-head'),close=$('raceMapStatsClose'),est=$('estBtn'),pace=$('paceBtn'),gpx=$('gpxBtn');
+  const panel=$('raceMapStats'),est=$('estBtn'),pace=$('paceBtn'),gpx=$('gpxBtn');
   const tog=document.createElement('button');tog.className='rm-tog';tog.setAttribute('aria-label','Réduire le panneau');
   tog.innerHTML='<svg class="i" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M6 15l6-6 6 6"/></svg>';
   tog.onclick=()=>{$('raceMapStats').classList.toggle('mini');fitRaceRoute(null,500)};
   est.textContent='Estimer mon chrono';pace.textContent='Estimer mon allure';
   [est,pace].forEach(b=>b.addEventListener('click',()=>$('raceMapStats').classList.remove('mini')));
-  const row=document.createElement('div');row.className='rm-acts';row.append(est,pace,gpx,tog,close);head.appendChild(row);
+  const row=document.createElement('div');row.className='rm-acts';row.append(est,pace,gpx);panel.appendChild(row);panel.prepend(tog);
+  const badge=document.createElement('span');badge.id='rmBadge';badge.className='rm-badge';$('raceMapStatsTitle').before(badge);
+  const btn=(id,label,path)=>{const b=document.createElement('button');b.type='button';b.id=id;b.setAttribute('aria-label',label);b.innerHTML=`<svg class="i" viewBox="0 0 24 24" style="width:22px;height:22px"><path d="${path}"/></svg>`;document.body.appendChild(b);return b};
+  btn('raceBack','Retour','M15 6l-6 6 6 6').onclick=()=>$('raceMapStatsClose').click();
+  btn('raceFav','Favori','M12 4l2.4 5 5.6.8-4 3.9 1 5.5-5-2.6-5 2.6 1-5.5-4-3.9 5.6-.8z').onclick=()=>{toggleFav(window.displayedRaceRoute.id);syncRaceSheet()};
 })();
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('locSheet').hidden){closeLocSheet();return}if(e.key==='Escape'&&$('racesPage').classList.contains('show')&&!$('modal').classList.contains('show'))racesBack()});
 
