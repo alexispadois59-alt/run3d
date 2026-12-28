@@ -1154,5 +1154,113 @@
         "url": "https://www.finishers.com/en/activities/road-running/half-marathon/semi-marathons-dans-le-maine-et-loire/half-marathons-in-angers"
       }
     ]
+  },
+  {
+    "id": 45,
+    "name": "Foulées du Vieux-Doulon 4 km",
+    "event": "Les Foulées du Vieux-Doulon",
+    "type": "5km",
+    "city": "Nantes",
+    "dept": "44",
+    "lat": 47.2283,
+    "lon": -1.5132,
+    "date": "2027-09-26",
+    "dateNote": "Dimanche 26 septembre 2027 (estimation : 4e dimanche de septembre, à confirmer)",
+    "start": "9 h 45",
+    "unsure": true,
+    "startLocation": "Parc du Grand Blottereau, boulevard Auguste Péneau, 44300 Nantes",
+    "finishLocation": "Parc du Grand Blottereau, boulevard Auguste Péneau, 44300 Nantes",
+    "distance": 4,
+    "course": "Parc du Grand Blottereau",
+    "surface": "Chemins du parc et rue",
+    "gpxUrl": "data/gpx/4KM_TRAIL_DU_VIEUX_DOULON_2026.gpx",
+    "gpxYear": 2026,
+    "sources": [
+      {
+        "label": "Les Foulées du Vieux-Doulon — TimePulse",
+        "url": "https://www.timepulse.fr/evenements/voir/3480/les-foulees-du-vieux-doulon-nantes"
+      }
+    ]
+  },
+  {
+    "id": 46,
+    "name": "Foulées du Vieux-Doulon 8 km",
+    "event": "Les Foulées du Vieux-Doulon",
+    "type": "10km",
+    "city": "Nantes",
+    "dept": "44",
+    "lat": 47.2283,
+    "lon": -1.5132,
+    "date": "2027-09-26",
+    "dateNote": "Dimanche 26 septembre 2027 (estimation : 4e dimanche de septembre, à confirmer)",
+    "start": "9 h 45",
+    "unsure": true,
+    "startLocation": "Parc du Grand Blottereau, boulevard Auguste Péneau, 44300 Nantes",
+    "finishLocation": "Parc du Grand Blottereau, boulevard Auguste Péneau, 44300 Nantes",
+    "distance": 8,
+    "course": "Parc du Grand Blottereau",
+    "surface": "Chemins du parc et rue",
+    "gpxUrl": "data/gpx/8KM_TRAIL_DU_VIEUX_DOLON_2026.gpx",
+    "gpxYear": 2026,
+    "sources": [
+      {
+        "label": "Les Foulées du Vieux-Doulon — TimePulse",
+        "url": "https://www.timepulse.fr/evenements/voir/3480/les-foulees-du-vieux-doulon-nantes"
+      }
+    ]
+  },
+  {
+    "id": 47,
+    "name": "Fresn'Urban Trail 5 km",
+    "event": "Fresn'Urban Trail",
+    "type": "5km",
+    "city": "Fresnay-sur-Sarthe",
+    "dept": "72",
+    "lat": 48.2814,
+    "lon": 0.0191,
+    "date": "2027-02-14",
+    "dateNote": "Dimanche 14 février 2027 (à confirmer par l'organisateur)",
+    "start": "14 h",
+    "unsure": true,
+    "startLocation": "Place de Bassum, 72130 Fresnay-sur-Sarthe",
+    "finishLocation": "Place de Bassum, 72130 Fresnay-sur-Sarthe",
+    "distance": 5,
+    "course": "Fresnay-sur-Sarthe",
+    "surface": "Trail urbain",
+    "gpxUrl": "data/gpx/5KM_Fresn_Urban_Trail_2027.gpx",
+    "gpxYear": 2027,
+    "sources": [
+      {
+        "label": "Fresn'Urban Trail — Oazis",
+        "url": "https://oazis.app/evenements/fresn-urban-trail-2"
+      }
+    ]
+  },
+  {
+    "id": 48,
+    "name": "Fresn'Urban Trail 10 km",
+    "event": "Fresn'Urban Trail",
+    "type": "10km",
+    "city": "Fresnay-sur-Sarthe",
+    "dept": "72",
+    "lat": 48.2814,
+    "lon": 0.0191,
+    "date": "2027-02-14",
+    "dateNote": "Dimanche 14 février 2027 (à confirmer par l'organisateur)",
+    "start": "15 h",
+    "unsure": true,
+    "startLocation": "Place de Bassum, 72130 Fresnay-sur-Sarthe",
+    "finishLocation": "Place de Bassum, 72130 Fresnay-sur-Sarthe",
+    "distance": 10,
+    "course": "Fresnay-sur-Sarthe",
+    "surface": "Trail urbain",
+    "gpxUrl": "data/gpx/10KM_Fresn_Urban_Trail_2027.gpx",
+    "gpxYear": 2027,
+    "sources": [
+      {
+        "label": "Fresn'Urban Trail — Oazis",
+        "url": "https://oazis.app/evenements/fresn-urban-trail-2"
+      }
+    ]
   }
 ]
