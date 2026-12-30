@@ -1262,5 +1262,206 @@
         "url": "https://oazis.app/evenements/fresn-urban-trail-2"
       }
     ]
+  },
+  {
+    "id": 49,
+    "name": "Marathon des Écluses de la Mayenne",
+    "event": "Marathon des Écluses de la Mayenne",
+    "type": "42km",
+    "city": "Laval",
+    "dept": "53",
+    "lat": 48.193855,
+    "lon": -0.659954,
+    "date": "2027-09-26",
+    "dateNote": "Dimanche 26 septembre 2027",
+    "start": "9 h",
+    "startLocation": "Rue Spica, Martigné-sur-Mayenne",
+    "finishLocation": "Square de Boston, Laval",
+    "distance": 42.195,
+    "course": "Martigné-sur-Mayenne → Laval",
+    "gpxUrl": "data/gpx/42KM_DES_ECLUSES_DE_LA_MAYENNE_2027.gpx",
+    "gpxYear": 2027,
+    "sources": [
+      {
+        "label": "Klikego — Écluses de la Mayenne 2027",
+        "url": "https://klikego.com/inscription/marathon-semi-marathon-et-10km-des-ecluses-de-la-mayenne-2027/running-course-a-pied/1427274601681-16"
+      },
+      {
+        "label": "Écluses de la Mayenne — Miles Republic",
+        "url": "https://fr.milesrepublic.com/event/marathon-et-10-km-des-ecluses-de-la-mayenne-2640"
+      },
+      {
+        "label": "Marathon des Écluses 2027 — 7Running",
+        "url": "https://7running.coach/blog/marathon-des-ecluses-2027/"
+      }
+    ]
+  },
+  {
+    "id": 50,
+    "name": "Semi-marathon des Écluses de la Mayenne",
+    "event": "Marathon des Écluses de la Mayenne",
+    "type": "21km",
+    "city": "Laval",
+    "dept": "53",
+    "lat": 48.213078,
+    "lon": -0.702625,
+    "date": "2027-09-26",
+    "dateNote": "Dimanche 26 septembre 2027",
+    "start": "9 h 45",
+    "unsure": true,
+    "startLocation": "Halte fluviale de Montgiroux",
+    "finishLocation": "Square de Boston, Laval",
+    "distance": 21.1,
+    "course": "Montgiroux → Laval",
+    "gpxUrl": "data/gpx/21KM_DES_ECLUSES_DE_LA_MAYENNE_2027.gpx",
+    "gpxYear": 2027,
+    "sources": [
+      {
+        "label": "Klikego — Écluses de la Mayenne 2027",
+        "url": "https://klikego.com/inscription/marathon-semi-marathon-et-10km-des-ecluses-de-la-mayenne-2027/running-course-a-pied/1427274601681-16"
+      },
+      {
+        "label": "Écluses de la Mayenne — Miles Republic",
+        "url": "https://fr.milesrepublic.com/event/marathon-et-10-km-des-ecluses-de-la-mayenne-2640"
+      },
+      {
+        "label": "Marathon des Écluses 2027 — 7Running",
+        "url": "https://7running.coach/blog/marathon-des-ecluses-2027/"
+      }
+    ]
+  },
+  {
+    "id": 51,
+    "name": "10 km des Écluses de la Mayenne",
+    "event": "Marathon des Écluses de la Mayenne",
+    "type": "10km",
+    "city": "Laval",
+    "dept": "53",
+    "lat": 48.096839,
+    "lon": -0.767422,
+    "date": "2027-09-26",
+    "dateNote": "Dimanche 26 septembre 2027",
+    "start": "À confirmer",
+    "unsure": true,
+    "startLocation": "Route du Chenot, Changé",
+    "finishLocation": "Square de Boston, Laval",
+    "distance": 10,
+    "course": "Changé → Laval",
+    "gpxUrl": "data/gpx/10KM_DES_ECLUSES_DE_LA_MAYENNE_2027.gpx",
+    "gpxYear": 2027,
+    "sources": [
+      {
+        "label": "Klikego — Écluses de la Mayenne 2027",
+        "url": "https://klikego.com/inscription/marathon-semi-marathon-et-10km-des-ecluses-de-la-mayenne-2027/running-course-a-pied/1427274601681-16"
+      },
+      {
+        "label": "Écluses de la Mayenne — Miles Republic",
+        "url": "https://fr.milesrepublic.com/event/marathon-et-10-km-des-ecluses-de-la-mayenne-2640"
+      },
+      {
+        "label": "Marathon des Écluses 2027 — 7Running",
+        "url": "https://7running.coach/blog/marathon-des-ecluses-2027/"
+      }
+    ]
+  },
+  {
+    "id": 52,
+    "name": "10 km Intersport",
+    "event": "5 et 10 km Intersport",
+    "type": "10km",
+    "city": "La Chapelle-Saint-Aubin",
+    "dept": "72",
+    "lat": 48.037658,
+    "lon": 0.174601,
+    "date": "2027-04-25",
+    "dateNote": "Dimanche 25 avril 2027",
+    "start": "10 h",
+    "unsure": true,
+    "startLocation": "Magasin Intersport, rue Louis Delage, La Chapelle-Saint-Aubin",
+    "finishLocation": "Magasin Intersport, rue Louis Delage, La Chapelle-Saint-Aubin",
+    "distance": 10,
+    "course": "La Chapelle-Saint-Aubin",
+    "surface": "Route",
+    "gpxUrl": "data/gpx/10KM_INTERSPORT_2027.gpx",
+    "gpxYear": 2027,
+    "sources": [
+      {
+        "label": "Organisateur — JA Montfort-le-Gesnois",
+        "url": "https://www.athletisme-montfortlegesnois.com/evenements/2027/04/25/5-10-km-intersport-2566962"
+      },
+      {
+        "label": "Règlement 2026",
+        "url": "https://www.athletisme-montfortlegesnois.com/document-download/697e182790963_510kmINTERSPORTReglementV22026.pdf"
+      },
+      {
+        "label": "Miles Republic",
+        "url": "https://fr.milesrepublic.com/event/5-10km-intersport-jamg-13423"
+      }
+    ]
+  },
+  {
+    "id": 53,
+    "name": "5 km Intersport",
+    "event": "5 et 10 km Intersport",
+    "type": "5km",
+    "city": "La Chapelle-Saint-Aubin",
+    "dept": "72",
+    "lat": 48.037665,
+    "lon": 0.174599,
+    "date": "2027-04-25",
+    "dateNote": "Dimanche 25 avril 2027",
+    "start": "À confirmer",
+    "unsure": true,
+    "startLocation": "Magasin Intersport, rue Louis Delage, La Chapelle-Saint-Aubin",
+    "finishLocation": "Magasin Intersport, rue Louis Delage, La Chapelle-Saint-Aubin",
+    "distance": 5,
+    "course": "La Chapelle-Saint-Aubin",
+    "surface": "Route",
+    "gpxUrl": "data/gpx/5KM_INTERSPORT_2027.gpx",
+    "gpxYear": 2027,
+    "sources": [
+      {
+        "label": "Organisateur — JA Montfort-le-Gesnois",
+        "url": "https://www.athletisme-montfortlegesnois.com/evenements/2027/04/25/5-10-km-intersport-2566962"
+      },
+      {
+        "label": "Règlement 2026",
+        "url": "https://www.athletisme-montfortlegesnois.com/document-download/697e182790963_510kmINTERSPORTReglementV22026.pdf"
+      },
+      {
+        "label": "Miles Republic",
+        "url": "https://fr.milesrepublic.com/event/5-10km-intersport-jamg-13423"
+      }
+    ]
+  },
+  {
+    "id": 54,
+    "name": "Entre plages et chemins creux 13 km",
+    "event": "Entre plages et chemins creux de Pornichet",
+    "type": "15km",
+    "city": "Pornichet",
+    "dept": "44",
+    "lat": 47.264634,
+    "lon": -2.345666,
+    "date": "2027-07-04",
+    "dateNote": "Dimanche 4 juillet 2027",
+    "start": "9 h 15",
+    "startLocation": "Esplanade des Océanes, Pornichet",
+    "finishLocation": "Esplanade des Océanes, Pornichet",
+    "distance": 13,
+    "course": "Pornichet",
+    "surface": "Chemins et bord de mer",
+    "gpxUrl": "data/gpx/13KM_ENTRE_PLAGES_ET_CHEMINS_CREUX_DE_PORNICHET_2027.gpx",
+    "gpxYear": 2027,
+    "sources": [
+      {
+        "label": "Klikego — Entre plages et chemins creux 2027",
+        "url": "https://www.klikego.com/inscription/entre-plages-et-chemins-creux-de-pornichet-2027/running-course-a-pied-marche-nordique/1361506947442-21"
+      },
+      {
+        "label": "Finishers",
+        "url": "https://www.finishers.com/course/entre-plages-et-chemins-creux-de-pornichet"
+      }
+    ]
   }
 ]
