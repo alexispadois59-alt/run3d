@@ -1556,5 +1556,201 @@
         "url": "https://www.finishers.com/course/cross-ouest-france-pays-de-la-loire"
       }
     ]
+  },
+  {
+    "id": 58,
+    "name": "Foulées Bricomarché 10,5 km",
+    "event": "Semi-marathon de Beaufort-en-Anjou",
+    "type": "10km",
+    "city": "Beaufort-en-Anjou",
+    "dept": "49",
+    "lat": 47.440495,
+    "lon": -0.218134,
+    "date": "2027-10-03",
+    "dateNote": "Date annoncée ; horaires à confirmer",
+    "start": "9 h 15",
+    "unsure": true,
+    "startLocation": "Place Notre Dame, Beaufort-en-Vallée",
+    "finishLocation": "Beaufort-en-Anjou (arrivée GPX)",
+    "distance": 10.5,
+    "course": "Beaufort-en-Anjou",
+    "surface": "Route et chemins",
+    "terrain": "Trace fournie ; édition du parcours à confirmer. Année GPX indicative (création ou export).",
+    "gpxUrl": "data/gpx/10KM_SEMI_MARATHON_BEAUFORT_EN_ANJOU.gpx",
+    "gpxYear": 2027,
+    "sources": [
+      {
+        "label": "Informations course",
+        "url": "https://esva.fr/en-savoir-plus/les-courses-176675"
+      }
+    ]
+  },
+  {
+    "id": 59,
+    "name": "Trail de Dom Guéranger 12 km",
+    "event": "Trail de Dom Guéranger",
+    "type": "10km",
+    "city": "Sablé-sur-Sarthe",
+    "dept": "72",
+    "lat": 47.84246999999999,
+    "lon": -0.32866,
+    "date": "2027-10-23",
+    "dateNote": "Date et horaires à confirmer ; projection 2027",
+    "start": "10 h 30",
+    "unsure": true,
+    "startLocation": "Espace Henri Royer, Sablé-sur-Sarthe",
+    "finishLocation": "Abbaye Saint-Pierre, Solesmes",
+    "distance": 12,
+    "course": "Sablé-sur-Sarthe → Solesmes",
+    "surface": "Trail",
+    "terrain": "Trace fournie ; édition du parcours à confirmer. Année GPX indicative (création ou export).",
+    "gpxUrl": "data/gpx/12KM_SABLE_SUR_SARTHE_TRAIL_DE_DOM_GUERANGER.gpx",
+    "gpxYear": 2025,
+    "sources": [
+      {
+        "label": "Informations course",
+        "url": "https://www.trails-de-france.fr/trail/trail-de-dom-gueranger/"
+      }
+    ]
+  },
+  {
+    "id": 60,
+    "name": "Trail de Dom Guéranger 31,5 km",
+    "event": "Trail de Dom Guéranger",
+    "type": "42km",
+    "city": "Sablé-sur-Sarthe",
+    "dept": "72",
+    "lat": 47.84249,
+    "lon": -0.32873,
+    "date": "2027-10-23",
+    "dateNote": "Date et horaires à confirmer ; projection 2027",
+    "start": "10 h",
+    "unsure": true,
+    "startLocation": "Espace Henri Royer, Sablé-sur-Sarthe",
+    "finishLocation": "Abbaye Saint-Pierre, Solesmes",
+    "distance": 31.5,
+    "course": "Sablé-sur-Sarthe → Solesmes",
+    "surface": "Trail",
+    "terrain": "Trace fournie ; édition du parcours à confirmer. Année GPX indicative (création ou export). Format long annoncé à 30–31,7 km selon les sources.",
+    "gpxUrl": "data/gpx/31KM_SABLE_SUR_SARTHE_TRAIL_DE_DOM_GUERANGER.gpx",
+    "gpxYear": 2025,
+    "sources": [
+      {
+        "label": "Informations course",
+        "url": "https://www.trails-de-france.fr/trail/trail-de-dom-gueranger/"
+      }
+    ]
+  },
+  {
+    "id": 61,
+    "name": "Trail entre Loire et Vignes 32 km",
+    "event": "Trail entre Loire et Vignes",
+    "type": "42km",
+    "city": "Savennières",
+    "dept": "49",
+    "lat": 47.38672,
+    "lon": -0.67284,
+    "date": "2027-10-10",
+    "dateNote": "Date annoncée ; horaires à confirmer",
+    "start": "9 h",
+    "unsure": true,
+    "startLocation": "Savennières (départ GPX)",
+    "finishLocation": "Savennières (arrivée GPX)",
+    "distance": 32,
+    "course": "Savennières",
+    "surface": "Trail",
+    "terrain": "Trace fournie ; édition du parcours à confirmer. Année GPX indicative (création ou export).",
+    "gpxUrl": "data/gpx/32KM_TRAIL_ENTRE_LOIRE_ET_VIGNES.gpx",
+    "gpxYear": 2025,
+    "sources": [
+      {
+        "label": "Informations course",
+        "url": "https://oleno.fr/courses/trail-entre-loire-et-vignes"
+      }
+    ]
+  },
+  {
+    "id": 62,
+    "name": "Trail de Dom Guéranger 6,7 km",
+    "event": "Trail de Dom Guéranger",
+    "type": "5km",
+    "city": "Sablé-sur-Sarthe",
+    "dept": "72",
+    "lat": 47.842532,
+    "lon": -0.32862,
+    "date": "2027-10-23",
+    "dateNote": "Date et horaires à confirmer ; projection 2027",
+    "start": "9 h",
+    "unsure": true,
+    "startLocation": "Espace Henri Royer, Sablé-sur-Sarthe",
+    "finishLocation": "Abbaye Saint-Pierre, Solesmes",
+    "distance": 6.7,
+    "course": "Sablé-sur-Sarthe → Solesmes",
+    "surface": "Trail",
+    "terrain": "Trace fournie ; édition du parcours à confirmer. Année GPX indicative (création ou export).",
+    "gpxUrl": "data/gpx/6KM_SABLE_SUR_SARTHE_TRAIL_DE_DOM_GUERANGER.gpx",
+    "gpxYear": 2027,
+    "sources": [
+      {
+        "label": "Informations course",
+        "url": "https://www.trails-de-france.fr/trail/trail-de-dom-gueranger/"
+      }
+    ]
+  },
+  {
+    "id": 63,
+    "name": "La Linièroise 10 km",
+    "event": "La Linièroise",
+    "type": "10km",
+    "city": "Saint-Jean-de-Linières",
+    "dept": "49",
+    "lat": 47.46044,
+    "lon": -0.66753,
+    "date": "2027-06-27",
+    "dateNote": "Date annoncée ; horaires à confirmer",
+    "start": "9 h 30",
+    "unsure": true,
+    "startLocation": "Saint-Jean-de-Linières (départ GPX)",
+    "finishLocation": "Saint-Jean-de-Linières (arrivée GPX)",
+    "distance": 10,
+    "course": "Saint-Jean-de-Linières",
+    "surface": "Trail",
+    "terrain": "Trace fournie ; édition du parcours à confirmer. Année GPX indicative (création ou export).",
+    "gpxUrl": "data/gpx/10KM_LINIEROISE.gpx",
+    "gpxYear": 2027,
+    "sources": [
+      {
+        "label": "Informations course",
+        "url": "https://fr.milesrepublic.com/en/event/la-linieroise-1735"
+      }
+    ]
+  },
+  {
+    "id": 64,
+    "name": "Semi-marathon de Beaufort-en-Anjou",
+    "event": "Semi-marathon de Beaufort-en-Anjou",
+    "type": "21km",
+    "city": "Beaufort-en-Anjou",
+    "dept": "49",
+    "lat": 47.440449,
+    "lon": -0.218127,
+    "date": "2027-10-03",
+    "dateNote": "Date annoncée ; horaires à confirmer",
+    "start": "9 h 30",
+    "unsure": true,
+    "startLocation": "Place Notre Dame, Beaufort-en-Vallée",
+    "finishLocation": "Beaufort-en-Anjou (arrivée GPX)",
+    "distance": 21.1,
+    "course": "Beaufort-en-Anjou",
+    "surface": "Route et chemins",
+    "terrain": "Trace fournie ; édition du parcours à confirmer. Année GPX indicative (création ou export).",
+    "gpxUrl": "data/gpx/21KM_SEMI_MARATHON_BEAUFORT_EN_ANJOU.gpx",
+    "gpxYear": 2027,
+    "sources": [
+      {
+        "label": "Informations course",
+        "url": "https://esva.fr/en-savoir-plus/les-courses-176675"
+      }
+    ]
   }
 ]
