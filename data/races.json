@@ -1461,6 +1461,97 @@
       {
         "label": "Finishers",
         "url": "https://www.finishers.com/course/entre-plages-et-chemins-creux-de-pornichet"
+      },
+  {
+    "id": 55,
+    "name": "Cross Ouest-France — 10 km Nature",
+    "event": "Cross Ouest-France",
+    "type": "10km",
+    "city": "Le Mans",
+    "dept": "72",
+    "lat": 47.98887,
+    "lon": 0.250515,
+    "date": "2027-01-17",
+    "dateNote": "Dimanche 17 janvier 2027",
+    "start": "15 h 10",
+    "startLocation": "Arche de la Nature, bois de l'Épau, Le Mans",
+    "finishLocation": "Arche de la Nature, bois de l'Épau, Le Mans",
+    "distance": 10.8,
+    "course": "Le Mans — boucle de l'Arche de la Nature",
+    "surface": "Chemins et sous-bois",
+    "terrain": "Course nature, 1 boucle de 10,8 km dans le bois de l'Épau, ravitaillement en eau à mi-parcours",
+    "gpxUrl": "data/gpx/10KM_LE_MANS_COURSE_NATURE_CROSS_OUEST_FRANCE.gpx",
+    "gpxYear": 2027,
+    "sources": [
+      {
+        "label": "Cross Ouest-France — 10km Nature",
+        "url": "https://www.cross-ouestfrance.fr/en-savoir-plus/10km-nature-168228"
+      },
+      {
+        "label": "Finishers",
+        "url": "https://www.finishers.com/course/cross-ouest-france-pays-de-la-loire"
+      }
+    ]
+  },
+  {
+    "id": 56,
+    "name": "Cross Ouest-France — Trail semi-nocturne 21 km",
+    "event": "Cross Ouest-France",
+    "type": "21km",
+    "city": "Le Mans",
+    "dept": "72",
+    "lat": 47.988879,
+    "lon": 0.250519,
+    "date": "2027-01-16",
+    "dateNote": "Samedi 16 janvier 2027",
+    "start": "16 h",
+    "startLocation": "Arche de la Nature, Le Mans",
+    "finishLocation": "Arche de la Nature, Le Mans",
+    "distance": 20.7,
+    "course": "Le Mans — 2 boucles de 10,35 km",
+    "surface": "Chemins et sous-bois",
+    "terrain": "Trail semi-nocturne, environ 180 m D+, barrière horaire au km 10,7 après 1 h 15 de course",
+    "gpxUrl": "data/gpx/21KM_LE_MANS_TRAIL_SEMI_NOCTURNE_CROSS_OUEST_FRANCE.gpx",
+    "gpxYear": 2027,
+    "sources": [
+      {
+        "label": "Cross Ouest-France",
+        "url": "https://www.cross-ouestfrance.fr/"
+      },
+      {
+        "label": "Finishers",
+        "url": "https://www.finishers.com/course/cross-ouest-france-pays-de-la-loire"
+      }
+    ]
+  },
+  {
+    "id": 57,
+    "name": "Cross Ouest-France — 5 km au masculin",
+    "event": "Cross Ouest-France",
+    "type": "5km",
+    "city": "Le Mans",
+    "dept": "72",
+    "lat": 47.98892,
+    "lon": 0.250448,
+    "date": "2027-01-16",
+    "dateNote": "Samedi 16 janvier 2027",
+    "start": "10 h 45",
+    "startLocation": "Arche de la Nature, Le Mans",
+    "finishLocation": "Arche de la Nature, Le Mans",
+    "distance": 5.6,
+    "course": "Le Mans — 1 boucle de 5,6 km",
+    "surface": "Chemins et sous-bois",
+    "terrain": "Course nature réservée aux hommes",
+    "gpxUrl": "data/gpx/5KM_LE_MANS_5KM_AU_MASCULIN.gpx",
+    "gpxYear": 2027,
+    "sources": [
+      {
+        "label": "Cross Ouest-France",
+        "url": "https://www.cross-ouestfrance.fr/"
+      },
+      {
+        "label": "Finishers",
+        "url": "https://www.finishers.com/course/cross-ouest-france-pays-de-la-loire"
       }
     ]
   }
